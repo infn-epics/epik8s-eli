@@ -18,6 +18,51 @@ baseIp: "10.96.240.0/22" ## valid service IPs are 10.43.240.1 to 10.43.243.254
 startIp: 1
 openshift: false
 epik8s_secrets: epik8s-secret
+
+## iocDefaults: per-template defaults merged into each IOC.
+## IOC-specific values always override these. 'template' key on each IOC is the lookup key.
+iocDefaults:
+  camera:
+    charturl: 'https://github.com/infn-epics/ioc-chart.git'
+    devgroup: cam
+    devtype: camera
+    autosave_enable: true
+    autosave_period: 60
+    pva: true
+    enable_ingress: true
+    autosync: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    service:
+      http:
+        enable: true
+        port: 8080
+    stream_enable: true
+    iocprefix: "LEL:CAM"
+    env:
+      - name: "EPICS_CAS_INTF_ADDR_LIST"
+        value: "0.0.0.0"
+      - name: "EPICS_PVAS_INTF_ADDR_LIST"
+        value: "0.0.0.0"
+    iocparam:
+      - name: "overlay_enable"
+        value: true
+      - name: "stats_enable"
+        value: true
+      - name: "proc_enable"
+        value: true
+      - name: "tiff_enable"
+        value: true
+      - name: "roi_enable"
+        value: true
+      - name: "stdarray_enable"
+        value: false
+
 epicsConfiguration:
   name: "epics-configuration" # name of existing configMap that set CA parameters
   address_list: 10.16.2.150
@@ -2884,6 +2929,7 @@ epicsConfiguration:
       asset: "https://servicedesk.infn.it/secure/ObjectSchema.jspa?id=44&typeId=2447&objectId=133401"
       charturl: 'https://github.com/infn-epics/ioc-chart.git'
       iocprefix: "LEL"
+      image: ghcr.io/infn-epics/infn-epics-ioc-runtime:v26.7.27b1
       # direct TCP to the Moxa (raw TCP server), as BTF/SPARC; no socat tty bridge
       server: scelimxa16001.int.eli-np.ro
       port: 4005
