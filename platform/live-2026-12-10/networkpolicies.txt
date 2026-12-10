@@ -1,0 +1,5 @@
+NAMESPACE          NAME                             POD-SELECTOR                                                                                                                                                  AGE
+backend            eph-kafka-entity-operator        strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-entity-operator                                                                  392d
+backend            eph-kafka-network-policy-kafka   strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka                                                                            392d
+calico-apiserver   allow-apiserver                  apiserver=true                                                                                                                                                658d
+eli                mysql                            app.kubernetes.io/instance=mysql,app.kubernetes.io/managed-by=Helm,app.kubernetes.io/name=mysql,app.kubernetes.io/version=8.0.36,helm.sh/chart=mysql-9.21.1   657d

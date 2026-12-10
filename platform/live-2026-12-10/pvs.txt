@@ -1,0 +1,22 @@
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                                   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-01a27290-f377-49fd-a2e0-a78220c2c836   1Gi        RWO            Delete           Bound    eli/autosave-volume-console-0                           longhorn       <unset>                          657d
+pvc-24197b7b-8847-43b9-b31d-86c2e38da4df   1Gi        RWO            Delete           Bound    eli/config-volume-pws-0                                 longhorn       <unset>                          657d
+pvc-247febc8-e4a3-4863-b573-c0e8c741ce33   100Gi      RWO            Delete           Bound    eli/archiver-lts-archiver-0                             longhorn       <unset>                          657d
+pvc-2a587520-1743-423c-84b9-a9522a5a3147   100Gi      RWO            Delete           Bound    eli/archiver-mts-archiver-0                             longhorn       <unset>                          657d
+pvc-342e4de7-7bdb-42e9-b0c7-bec298038c11   100Gi      RWO            Delete           Bound    eli/archiver-backup                                     longhorn       <unset>                          28d
+pvc-3a8f34d2-1d06-4486-90bf-e45fb835aa25   1Gi        RWO            Delete           Bound    eli/config-volume-dbwr-0                                longhorn       <unset>                          657d
+pvc-3da2f611-bb91-44c4-a6cd-98bd48a8a6bf   1Gi        RWO            Delete           Bound    eli/config-volume-webalarm-0                            longhorn       <unset>                          657d
+pvc-5043c824-f7d1-485a-af6c-588c58a6737a   1Gi        RWO            Delete           Bound    eli/config-volume-saveandrestore-0                      longhorn       <unset>                          657d
+pvc-5de71b07-9813-4ca7-83a5-b79c0f97f309   10Gi       RWO            Delete           Bound    eli/archiver-sts-archiver-0                             longhorn       <unset>                          657d
+pvc-62345993-cd62-42c3-811d-8d78689305e0   1Gi        RWO            Delete           Bound    eli/data-volume-console-0                               longhorn       <unset>                          657d
+pvc-634243aa-35c9-44c2-8544-0e3786548363   50Gi       RWO            Delete           Bound    backend/elasticsearch-data-elasticsearch-es-default-0   longhorn       <unset>                          392d
+pvc-64fac320-2d17-4c8e-b811-d29188bd8481   8Gi        RWO            Delete           Bound    backend/data-kafka-zookeeper-0                          longhorn       <unset>                          657d
+pvc-6b43f120-9574-460b-b190-48788ba4c504   1Gi        RWO            Delete           Bound    eli/config-volume-scanserver-0                          longhorn       <unset>                          546d
+pvc-8ff25308-7ce2-4f3f-b66e-5f3a446206a7   8Gi        RWO            Delete           Bound    eli/data-mysql-0                                        longhorn       <unset>                          657d
+pvc-90bde896-c698-4fe1-b118-24eb336c7ab3   50Gi       RWO            Delete           Bound    eli/archiver-logs-archiver-0                            longhorn       <unset>                          657d
+pvc-914d3309-b007-4f27-a43f-86a931a66ecf   1Gi        RWO            Delete           Bound    eli/config-volume-alarmserver-0                         longhorn       <unset>                          657d
+pvc-950d435b-f2bb-4456-a184-e85c901821a2   10Gi       RWO            Delete           Bound    backend/data-elasticsearch-master-0                     longhorn       <unset>                          657d
+pvc-c0c019f8-c352-46fb-8df1-ad987833830e   1Gi        RWO            Delete           Bound    eli/config-volume-alarmlogger-0                         longhorn       <unset>                          657d
+pvc-ecb4eea8-e870-42dc-bfa7-ae660dfc129a   10Gi       RWO            Delete           Bound    backend/mongodb-data                                    longhorn       <unset>                          392d
+pvc-f49a729f-80f9-400a-acf9-fd2b5075e72e   1Gi        RWO            Delete           Bound    eli/config-volume-olog-0                                longhorn       <unset>                          657d
+pvc-fb8462e6-61a2-4f55-8994-d7ac5d4937c2   8Gi        RWO            Delete           Bound    backend/data-kafka-0                                    longhorn       <unset>                          657d

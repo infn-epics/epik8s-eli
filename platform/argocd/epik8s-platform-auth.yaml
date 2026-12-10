@@ -1,0 +1,42 @@
+## ELI: epik8s-platform's auth domain - the cluster-internal CA (ClusterIssuer eli-internal-ca) and Keycloak
+## (realm epik8s, clients argus-librechat and argus-knowledge-hub).
+##
+## Two sources: the generic chart from infn-epics/epik8s-platform, and ELI's
+## own values from this repository (platform/values.yaml, as $values), so no
+## ELI setting lives in the chart's repository. Both follow main.
+## Its Secrets are made first, by hand (platform/README.md). Applied once:
+##
+##   kubectl --kubeconfig ~/kubeconfigs/kubeeli/config2 apply -f platform/argocd/epik8s-platform-auth.yaml
+##
+## Automated sync with self-heal, never pruning, no resources finalizer:
+## deleting the Application leaves what it made in place.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: epik8s-platform-auth
+  namespace: argocd
+  labels:
+    deploy: auth
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/infn-epics/epik8s-platform.git
+      path: .
+      targetRevision: main
+      helm:
+        releaseName: epik8s-platform
+        valueFiles:
+          - $values/platform/values.yaml
+          - values-domain-auth.yaml
+    - repoURL: https://github.com/infn-epics/epik8s-eli.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: keycloak
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false

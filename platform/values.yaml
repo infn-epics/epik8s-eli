@@ -1,0 +1,339 @@
+## ELI's values for the generic epik8s-platform chart
+## (github.com/infn-epics/epik8s-platform), on the ELI cluster
+## (kubectl --kubeconfig ~/kubeconfigs/kubeeli/config2, over the ELI VPN).
+## What ELI already has - MetalLB, Longhorn, HAProxy ingress,
+## cert-manager, Argo CD, kube-prometheus-stack, the backend namespace - was
+## installed by other means and is NOT taken over here: this file only adds
+## Keycloak (auth domain) and LibreChat + one ARGUS MCP server (ai-platform
+## domain). The live state this was written against, and how ELI differs from
+## k8sda, is in platform/live-2026-12-10/. Setup: platform/README.md.
+##
+## Used with one of the chart's domain overlays, as the Argo CD Applications in
+## platform/argocd/ do (from a checkout of epik8s-platform):
+##   helm template epik8s-platform . -f <epik8s-eli>/platform/values.yaml -f values-domain-auth.yaml
+##   helm template epik8s-platform . -f <epik8s-eli>/platform/values.yaml -f values-domain-ai-platform.yaml
+##
+## Hostnames: ELI's wildcard DNS *.srv.int.eli-np.ro points at HAProxy
+## (10.16.4.200), internal only. No public certificate can be issued for those
+## names, so certificates come from a cluster-internal CA (auth.internalCa)
+## that users import once.
+
+networking:
+  enabled: false
+storage:
+  enabled: false
+sysctlTuning:
+  enabled: false
+clusterBackup:
+  enabled: false
+monitoring:
+  kubePrometheusStack:
+    enabled: false
+  grafana:
+    enabled: false
+logging:
+  loki:
+    enabled: false
+  alloy:
+    enabled: false
+langfuse:
+  enabled: false
+backend:
+  enabled: false
+  eckOperator:
+    enabled: false
+  strimziOperator:
+    enabled: false
+  kibana:
+    enabled: false
+
+auth:
+  internalCa:
+    enabled: true
+    issuerName: eli-internal-ca
+    caSecretName: eli-internal-ca
+    commonName: ELI-NP EPIK8s internal CA
+    organization: ELI-NP
+
+  keycloak:
+    enabled: true
+    hostname: keycloak.srv.int.eli-np.ro
+    ingress:
+      className: haproxy
+      clusterIssuer: eli-internal-ca
+      tlsSecretName: keycloak-tls
+      annotations:
+        haproxy-ingress.github.io/ssl-redirect: "true"
+    ## Holds LIBRECHAT_CLIENT_SECRET, the "${...}" in extraClients below.
+    realmImportSecretName: keycloak-realm-import
+    ## Longhorn, the cluster default.
+    db:
+      storageClassName: ""
+    beamlines: [eli]
+    ## No INFN AAI at ELI: users are local accounts of the realm, made by an
+    ## administrator (platform/README.md). LDAP can be added later.
+    identityProviders:
+      infnAai:
+        clientId: ""
+    extraClients:
+      ## LibreChat (aiPlatform.librechat below): confidential, code + PKCE.
+      - clientId: argus-librechat
+        name: ARGUS LibreChat
+        enabled: true
+        protocol: openid-connect
+        publicClient: false
+        clientAuthenticatorType: client-secret
+        secret: "${LIBRECHAT_CLIENT_SECRET}"
+        standardFlowEnabled: true
+        implicitFlowEnabled: false
+        directAccessGrantsEnabled: false
+        serviceAccountsEnabled: false
+        redirectUris: ["https://argus.srv.int.eli-np.ro/oauth/openid/callback"]
+        webOrigins: ["https://argus.srv.int.eli-np.ro"]
+        attributes:
+          pkce.code.challenge.method: S256
+          post.logout.redirect.uris: "https://argus.srv.int.eli-np.ro/*"
+        defaultClientScopes: [web-origins, acr, profile, roles, email, basic]
+        optionalClientScopes: [offline_access]
+      ## The ARGUS Knowledge Hub web app (argus-knowledge-hub repo,
+      ## values-eli.yaml): a browser SPA, public client with PKCE. Its API
+      ## accepts this client's tokens and LibreChat's (OIDC_AUDIENCE).
+      - clientId: argus-knowledge-hub
+        name: ARGUS Knowledge Hub
+        enabled: true
+        protocol: openid-connect
+        publicClient: true
+        standardFlowEnabled: true
+        implicitFlowEnabled: false
+        directAccessGrantsEnabled: false
+        serviceAccountsEnabled: false
+        redirectUris: ["https://argus-hub.srv.int.eli-np.ro/*"]
+        webOrigins: ["https://argus-hub.srv.int.eli-np.ro"]
+        attributes:
+          pkce.code.challenge.method: S256
+          post.logout.redirect.uris: "https://argus-hub.srv.int.eli-np.ro/*"
+        defaultClientScopes: [web-origins, acr, profile, roles, email, basic]
+        optionalClientScopes: [offline_access]
+
+aiPlatform:
+  proxy:
+    enabled: false          # ELI's pods reach the internet directly
+  ingress:
+    className: haproxy
+    tlsSecretName: ""
+
+  ## Only LibreChat and the ARGUS MCP instances: ELI has no GPU (vllm), and
+  ## the LLMs are INFN's AI gateways, reached directly.
+  vllm:
+    enabled: false
+  litellm:
+    enabled: false
+  qdrant:
+    enabled: false
+  argusStt:
+    enabled: false
+  argusTts:
+    enabled: false
+  livekit:
+    enabled: false
+  voiceToken:
+    enabled: false
+  voiceAgent:
+    enabled: false
+  embeddings:
+    enabled: false
+  mcp:
+    enabled: false
+    kubernetesMcp:
+      enabled: false
+    ragMcp:
+      enabled: false
+    ## k8sda's http-echo placeholders: nothing to reproduce here.
+    placeholders:
+      epics-mcp:
+        enabled: false
+      git-mcp:
+        enabled: false
+  confluenceIngester:
+    enabled: false
+
+  librechat:
+    enabled: true
+    repoURL: https://github.com/infn-argus/argus-helm-chart.git
+    ## Made out of band (platform/setup-secrets.sh): the LibreChat
+    ## keys, the OpenID settings and the AI gateway keys.
+    existingSecret: argus-librechat-credentials
+    ## Longhorn (default). Meilisearch and uploaded images only: the
+    ## conversations are in ELI's backend MongoDB, outside this Application.
+    storageClass: ""
+    mongoUri: "mongodb://mongodb.backend.svc.cluster.local:27017/LibreChat"
+    publicUrl: "https://argus.srv.int.eli-np.ro"
+    allowSocialRegistration: true
+    auth:
+      mode: oauth2
+      oauth2:
+        issuer: "https://keycloak.srv.int.eli-np.ro/realms/epik8s"
+        clientId: "argus-librechat"
+        clientSecretKey: "OPENID_CLIENT_SECRET"
+        callbackURL: "/oauth/openid/callback"
+        scope: "openid profile email"
+        usePKCE: true
+        buttonLabel: "Sign in with ELI Keycloak"
+        autoRedirect: true
+        requiredRole: ""
+    ingress:
+      enabled: true
+      className: haproxy
+      annotations:
+        cert-manager.io/cluster-issuer: eli-internal-ca
+        haproxy-ingress.github.io/ssl-redirect: "true"
+      hosts:
+        - host: argus.srv.int.eli-np.ro
+          paths:
+            - path: /
+              pathType: ImplementationSpecific
+      tls:
+        - secretName: argus-librechat-tls
+          hosts: [argus.srv.int.eli-np.ro]
+    ## LibreChat reads Keycloak's discovery document over HTTPS: trust the
+    ## internal CA, taken from LibreChat's own certificate Secret (same CA).
+    extraConfigEnv:
+      NODE_EXTRA_CA_CERTS: /etc/eli-internal-ca/ca.crt
+    volumes:
+      - name: eli-internal-ca
+        secret:
+          secretName: argus-librechat-tls
+          items:
+            - key: ca.crt
+              path: ca.crt
+    volumeMounts:
+      - name: eli-internal-ca
+        mountPath: /etc/eli-internal-ca
+        readOnly: true
+
+    llmEndpoints:
+      - name: "AI-Gateway-90"
+        apiKeySecretKey: "AIGW_90_API_KEY"
+        baseURL: "https://ai-gateway.131.154.99.90.myip.cloud.infn.it/v1"
+        models:
+          default: ["qwen38-27b-fp8"]   # fallback only, shown if the fetch fails
+          fetch: true
+        modelDisplayLabel: "AI-Gateway-90"
+        tokenConfig:
+          qwen38-27b-fp8:
+            context: 262144
+            prompt: 0
+            completion: 0
+      - name: "AI-Gateway-WP6"
+        apiKeySecretKey: "AIGW_WP6_API_KEY"
+        baseURL: "https://ai-gateway.131.154.99.68.myip.cloud.infn.it/v1"
+        models:
+          default: ["qwen36-27b"]
+          fetch: true
+        modelDisplayLabel: "AI-Gateway-WP6"
+        tokenConfig:
+          qwen36-27b:
+            context: 128000
+            prompt: 0
+            completion: 0
+
+    modelSpecs:
+      enabled: true
+      list:
+        - name: "argus-eli"
+          label: "ARGUS ELI"
+          description: "ELI beamline: live PVs, archiver, ChannelFinder, Olog, IOCs and the deploy configuration."
+          softDefault: true
+          mcpServers: ["eli-argus"]
+          preset:
+            endpoint: "AI-Gateway-90"
+            model: "qwen38-27b-fp8"
+            maxContextTokens: 262144
+        - name: "argus-knowledge-hub"
+          label: "ARGUS Knowledge Hub"
+          description: "Equipment, tickets, documents and the knowledge graph of the ELI Knowledge Hub, read-only."
+          mcpServers: ["argus-hub"]
+          preset:
+            endpoint: "AI-Gateway-90"
+            model: "qwen38-27b-fp8"
+            maxContextTokens: 262144
+      addedEndpoints:
+        - "AI-Gateway-90"
+        - "AI-Gateway-WP6"
+
+    speech:
+      enabled: false
+
+    mcpServers:
+      kubernetes-observer:
+        enabled: false
+      rag-mcp:
+        enabled: false
+      loki-mcp:
+        enabled: false
+      ## ELI's own ARGUS Knowledge Hub (argus-knowledge-hub, values-eli.yaml),
+      ## reached inside the cluster. Called with the signed-in person's
+      ## Keycloak token (OPENID_REUSE_TOKENS=true in the credentials Secret),
+      ## so it answers with that person's roles in the hub.
+      argus-hub:
+        enabled: true
+        type: streamable-http
+        url: "http://argus-api.argus-hub.svc.cluster.local/mcp"
+        chatMenu: true
+        title: "ARGUS Knowledge Hub"
+        description: "Equipment, tickets, documents and the knowledge graph of a workspace; ibek IOC tools. Read-only."
+        serverInstructions: >-
+          ARGUS Knowledge Hub: equipment (assets), tickets and documents of an accelerator, and the
+          knowledge graph between them. Every record in a result has a `link`, a ready Markdown
+          link to its page in ARGUS (and its `url`): whenever you mention a record, write its
+          `link` exactly as given. Never invent a url.
+          Each tool works in one workspace; list_workspaces says which ones you may ask in, and the
+          optional `workspace` argument asks in another one. Use graph_neighbours for what spans
+          records, search_knowledge for what is written. Everything is read-only.
+        headers:
+          Authorization: "Bearer {{LIBRECHAT_OPENID_ACCESS_TOKEN}}"
+
+    argusMcpServers: []
+    argusMcp:
+      enabled: false
+
+    ## The ELI ARGUS MCP server, in ai-platform, reading the beamline from
+    ## its deploy YAML (github.com/infn-epics/epik8s-eli) and the live
+    ## services of the eli namespace. Once the ELI Knowledge Hub has a
+    ## workspace for ELI, a `source: knowledgeHub` instance can be added
+    ## beside it (url below).
+    argusMcpInstances:
+      knowledgeHub:
+        url: "http://argus-api.argus-hub.svc.cluster.local/mcp"
+      credentialsSecret: argus-mcp-instances-credentials
+      defaults:
+        backends:
+          prometheus:
+            baseUrl: "http://prometheus-kube-prometheus-prometheus.argocd.svc.cluster.local:9090"
+          kubernetes:
+            iocLabelSelectorTemplate: "app.kubernetes.io/instance={ioc_name}"
+        rbac:
+          ## check_connectivity pings an IOC's devices from inside its pod.
+          iocExec: true
+          ## Scaling IOCs and cleaning up leftovers stay off until wanted.
+          leftoverCleanup: false
+          iocControl: false
+      instances:
+        - name: eli-argus
+          source: yaml
+          ## ELI's Olog doesn't take Keycloak tokens: writes confirmed in two
+          ## steps (confirmWrites, the default), not done as the person.
+          forwardUserToken: false
+          title: "ELI ARGUS"
+          description: "ARGUS for ELI: live PVs, archiver, ChannelFinder, Olog, IOCs and the deploy YAML."
+          argusMcp:
+            backends:
+              epics: {caAddrList: "gateway.eli.svc.cluster.local", caAutoAddrList: false, pvaAddrList: "pvagateway.eli.svc.cluster.local"}
+              kubernetes: {namespaceDefault: "eli"}
+              channelfinder: {baseUrl: "http://channelfinder.eli.svc.cluster.local"}
+              archiver: {baseUrl: "http://archiver.eli.svc.cluster.local"}
+              saverestore: {baseUrl: "http://saveandrestore.eli.svc.cluster.local/save-restore"}
+              logbook: {baseUrl: "http://olog.eli.svc.cluster.local:8080"}
+              git:
+                defaultRepos: ["https://github.com/infn-epics/epik8s-eli.git"]
+                defaultRef: "main"

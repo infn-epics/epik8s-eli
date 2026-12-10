@@ -1,0 +1,23 @@
+clientVersion:
+  buildDate: "2026-11-10T19:24:50Z"
+  compiler: gc
+  gitCommit: 756939600b9a7180fc2df6550a4585b638875e67
+  gitTreeState: clean
+  gitVersion: v1.36.1
+  goVersion: go1.27.4
+  major: "1"
+  minor: "36"
+  platform: darwin/arm64
+kustomizeVersion: v5.8.1
+serverVersion:
+  buildDate: "2024-07-16T23:48:12Z"
+  compiler: gc
+  gitCommit: 6fc0a69044f1ac4c13841ec4391224a2df241460
+  gitTreeState: clean
+  gitVersion: v1.30.3
+  goVersion: go1.22.5
+  major: "1"
+  minor: "30"
+  platform: linux/amd64
+
+Warning: version difference between client (1.36) and server (1.30) exceeds the supported minor version skew of +/-1

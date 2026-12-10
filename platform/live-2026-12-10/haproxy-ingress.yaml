@@ -1,0 +1,274 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: haproxy-ingress:apps/Deployment:haproxy/haproxy-ingress
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"haproxy-ingress:apps/Deployment:haproxy/haproxy-ingress"},"labels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"haproxy-ingress","app.kubernetes.io/version":"v0.14.6","helm.sh/chart":"haproxy-ingress-0.14.6"},"name":"haproxy-ingress","namespace":"haproxy"},"spec":{"minReadySeconds":0,"replicas":1,"revisionHistoryLimit":null,"selector":{"matchLabels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/name":"haproxy-ingress"}},"strategy":{"rollingUpdate":{"maxUnavailable":1},"type":"RollingUpdate"},"template":{"metadata":{"annotations":null,"labels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/name":"haproxy-ingress"}},"spec":{"automountServiceAccountToken":true,"containers":[{"args":["--configmap=haproxy/haproxy-ingress","--ingress-class=haproxy","--sort-backends"],"env":[{"name":"POD_NAME","valueFrom":{"fieldRef":{"fieldPath":"metadata.name"}}},{"name":"POD_NAMESPACE","valueFrom":{"fieldRef":{"fieldPath":"metadata.namespace"}}}],"image":"quay.io/jcmoraisjr/haproxy-ingress:v0.14.6","imagePullPolicy":"IfNotPresent","livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":10253,"scheme":"HTTP"},"initialDelaySeconds":60,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1},"name":"haproxy-ingress","ports":[{"containerPort":80,"name":"http"},{"containerPort":443,"name":"https"},{"containerPort":1936,"hostPort":1936,"name":"stats","protocol":"TCP"},{"containerPort":10253,"name":"healthz"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":10253,"scheme":"HTTP"},"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1},"resources":{}}],"dnsPolicy":"ClusterFirst","hostNetwork":true,"serviceAccountName":"haproxy-ingress","terminationGracePeriodSeconds":60}}}}
+    creationTimestamp: "2025-02-20T00:39:19Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: haproxy-ingress
+      app.kubernetes.io/version: v0.14.6
+      helm.sh/chart: haproxy-ingress-0.14.6
+    name: haproxy-ingress
+    namespace: haproxy
+    resourceVersion: "283956082"
+    uid: 73a0f801-2421-4312-b6a4-b93ee07a246b
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app.kubernetes.io/instance: haproxy-ingress
+        app.kubernetes.io/name: haproxy-ingress
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/instance: haproxy-ingress
+          app.kubernetes.io/name: haproxy-ingress
+      spec:
+        automountServiceAccountToken: true
+        containers:
+        - args:
+          - --configmap=haproxy/haproxy-ingress
+          - --ingress-class=haproxy
+          - --sort-backends
+          env:
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.name
+          - name: POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          image: quay.io/jcmoraisjr/haproxy-ingress:v0.14.6
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 10253
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: haproxy-ingress
+          ports:
+          - containerPort: 80
+            name: http
+            protocol: TCP
+          - containerPort: 443
+            name: https
+            protocol: TCP
+          - containerPort: 1936
+            hostPort: 1936
+            name: stats
+            protocol: TCP
+          - containerPort: 10253
+            name: healthz
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 10253
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        hostNetwork: true
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: haproxy-ingress
+        serviceAccountName: haproxy-ingress
+        terminationGracePeriodSeconds: 60
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-02-20T00:39:19Z"
+      lastUpdateTime: "2025-02-20T00:39:19Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-02-20T00:39:19Z"
+      lastUpdateTime: "2025-02-20T00:39:29Z"
+      message: ReplicaSet "haproxy-ingress-695f8445cf" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: haproxy-ingress:/Service:haproxy/haproxy-ingress
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"haproxy-ingress:/Service:haproxy/haproxy-ingress"},"labels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"haproxy-ingress","app.kubernetes.io/version":"v0.14.6","helm.sh/chart":"haproxy-ingress-0.14.6"},"name":"haproxy-ingress","namespace":"haproxy"},"spec":{"externalTrafficPolicy":"Local","ports":[{"name":"http-80","port":80,"protocol":"TCP","targetPort":"http"},{"name":"https-443","port":443,"protocol":"TCP","targetPort":"https"}],"selector":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/name":"haproxy-ingress"},"type":"LoadBalancer"}}
+      metallb.universe.tf/ip-allocated-from-pool: first-pool
+    creationTimestamp: "2025-02-20T00:39:19Z"
+    labels:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: haproxy-ingress
+      app.kubernetes.io/version: v0.14.6
+      helm.sh/chart: haproxy-ingress-0.14.6
+    name: haproxy-ingress
+    namespace: haproxy
+    resourceVersion: "87599916"
+    uid: 3e909242-9f46-42f5-8e3e-b787f3a04809
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.106.190.209
+    clusterIPs:
+    - 10.106.190.209
+    externalTrafficPolicy: Local
+    healthCheckNodePort: 31639
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-80
+      nodePort: 30622
+      port: 80
+      protocol: TCP
+      targetPort: http
+    - name: https-443
+      nodePort: 31003
+      port: 443
+      protocol: TCP
+      targetPort: https
+    selector:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/name: haproxy-ingress
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 10.16.4.200
+        ipMode: VIP
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: haproxy-ingress:/Service:haproxy/haproxy-ingress-stats
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"haproxy-ingress:/Service:haproxy/haproxy-ingress-stats"},"labels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"haproxy-ingress","app.kubernetes.io/version":"v0.14.6","helm.sh/chart":"haproxy-ingress-0.14.6"},"name":"haproxy-ingress-stats","namespace":"haproxy"},"spec":{"ports":[{"name":"stats","port":1936,"targetPort":"stats"}],"selector":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/name":"haproxy-ingress"},"type":"ClusterIP"}}
+    creationTimestamp: "2025-02-20T00:39:19Z"
+    labels:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: haproxy-ingress
+      app.kubernetes.io/version: v0.14.6
+      helm.sh/chart: haproxy-ingress-0.14.6
+    name: haproxy-ingress-stats
+    namespace: haproxy
+    resourceVersion: "87599917"
+    uid: 03c97949-aaeb-4658-8426-0c89be6666dc
+  spec:
+    clusterIP: 10.109.232.15
+    clusterIPs:
+    - 10.109.232.15
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: stats
+      port: 1936
+      protocol: TCP
+      targetPort: stats
+    selector:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/name: haproxy-ingress
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    healthz-port: "10253"
+    stats-port: "1936"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: haproxy-ingress:/ConfigMap:haproxy/haproxy-ingress
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"healthz-port":"10253","stats-port":"1936"},"kind":"ConfigMap","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"haproxy-ingress:/ConfigMap:haproxy/haproxy-ingress"},"labels":{"app.kubernetes.io/instance":"haproxy-ingress","app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"haproxy-ingress","app.kubernetes.io/version":"v0.14.6","helm.sh/chart":"haproxy-ingress-0.14.6"},"name":"haproxy-ingress","namespace":"haproxy"}}
+    creationTimestamp: "2025-02-20T00:39:19Z"
+    labels:
+      app.kubernetes.io/instance: haproxy-ingress
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: haproxy-ingress
+      app.kubernetes.io/version: v0.14.6
+      helm.sh/chart: haproxy-ingress-0.14.6
+    name: haproxy-ingress
+    namespace: haproxy
+    resourceVersion: "87599904"
+    uid: 05d85a15-6dec-4209-9e25-87feb701acfb
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    annotations:
+      control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"haproxy-ingress-695f8445cf-744lq","leaseDurationSeconds":30,"acquireTime":"2025-06-10T16:27:52Z","renewTime":"2026-12-10T07:18:58Z","leaderTransitions":1}'
+    creationTimestamp: "2025-02-20T00:39:20Z"
+    name: ingress-controller-leader-haproxy
+    namespace: haproxy
+    resourceVersion: "305288615"
+    uid: 5bb4cc48-6e86-4292-9afb-ec9c9df53ed2
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIBbzCCARSgAwIBAgIUCwGmiIYeOmCRJK0nadByNFNjb9YwCgYIKoZIzj0EAwIw
+      FTETMBEGA1UEAxMKa3ViZXJuZXRlczAeFw0yNDEyMTcxNjM4MDBaFw0yOTEyMTYx
+      NjM4MDBaMBUxEzARBgNVBAMTCmt1YmVybmV0ZXMwWTATBgcqhkjOPQIBBggqhkjO
+      PQMBBwNCAATpciweqtcmjUNKG4N9j7CMmHHyzyB8OpvsX2ckzoMZm2ZFRW0/W5h/
+      hIFpcmyeqtFhag9dWN9750fst3hJM6E6o0IwQDAOBgNVHQ8BAf8EBAMCAQYwDwYD
+      VR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUJl6kXBqDLvtivU92YZh8IZQuUhcwCgYI
+      KoZIzj0EAwIDSQAwRgIhAMTjiQjKCIyFy0gZNx7aYNJyWH0a161UYE3wJuI9aOf+
+      AiEA50bX5jVf1V7rnNKf7cZJzimZKU2G9ZBdk06cKv4QEp8=
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-02-20T00:39:11Z"
+    name: kube-root-ca.crt
+    namespace: haproxy
+    resourceVersion: "7007"
+    uid: f1986f03-8b7e-4d53-b6f0-f8d709200d56
+kind: List
+metadata:
+  resourceVersion: ""
