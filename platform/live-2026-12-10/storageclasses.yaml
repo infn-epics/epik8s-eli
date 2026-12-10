@@ -1,0 +1,63 @@
+apiVersion: v1
+items:
+- allowVolumeExpansion: true
+  apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      longhorn.io/last-applied-configmap: |
+        kind: StorageClass
+        apiVersion: storage.k8s.io/v1
+        metadata:
+          name: longhorn
+          annotations:
+            storageclass.kubernetes.io/is-default-class: "true"
+        provisioner: driver.longhorn.io
+        allowVolumeExpansion: true
+        reclaimPolicy: "Delete"
+        volumeBindingMode: Immediate
+        parameters:
+          numberOfReplicas: "3"
+          staleReplicaTimeout: "30"
+          fromBackup: ""
+          fsType: "ext4"
+          dataLocality: "disabled"
+      storageclass.kubernetes.io/is-default-class: "true"
+    creationTimestamp: "2025-02-20T00:39:24Z"
+    name: longhorn
+    resourceVersion: "7917"
+    uid: fca84b65-9dd1-4222-a4a6-63dadc1010d2
+  parameters:
+    dataLocality: disabled
+    fromBackup: ""
+    fsType: ext4
+    numberOfReplicas: "3"
+    staleReplicaTimeout: "30"
+  provisioner: driver.longhorn.io
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+- allowVolumeExpansion: true
+  apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: nfs-subdir-external-provisioner:storage.k8s.io/StorageClass:nfs-provisioner/ssrip-sc01
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"allowVolumeExpansion":true,"apiVersion":"storage.k8s.io/v1","kind":"StorageClass","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"nfs-subdir-external-provisioner:storage.k8s.io/StorageClass:nfs-provisioner/ssrip-sc01"},"labels":{"app":"nfs-subdir-external-provisioner","chart":"nfs-subdir-external-provisioner-4.0.18","heritage":"Helm","release":"nfs-subdir-external-provisioner"},"name":"ssrip-sc01"},"parameters":{"archiveOnDelete":"true"},"provisioner":"cluster.local/nfs-subdir-external-provisioner","reclaimPolicy":"Delete","volumeBindingMode":"Immediate"}
+    creationTimestamp: "2025-06-11T12:17:24Z"
+    labels:
+      app: nfs-subdir-external-provisioner
+      chart: nfs-subdir-external-provisioner-4.0.18
+      heritage: Helm
+      release: nfs-subdir-external-provisioner
+    name: ssrip-sc01
+    resourceVersion: "86216288"
+    uid: 8e3a1ec9-9181-48ff-8cb7-e85e29af6a01
+  parameters:
+    archiveOnDelete: "true"
+  provisioner: cluster.local/nfs-subdir-external-provisioner
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+kind: List
+metadata:
+  resourceVersion: ""

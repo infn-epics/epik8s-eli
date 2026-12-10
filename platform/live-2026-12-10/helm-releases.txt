@@ -1,0 +1,8 @@
+NAME         	NAMESPACE            	REVISION	UPDATED                                	STATUS  	CHART                           	APP VERSION
+arc          	actions-runner-system	1       	2025-12-05 14:10:49.868757 +0200 +0200 	deployed	actions-runner-controller-0.23.7	0.27.6     
+argo-cd      	argocd               	1       	2025-02-20 00:33:04.963224172 +0000 UTC	deployed	argo-cd-6.2.1                   	v2.10.1    
+argocd       	argocd               	3       	2025-11-13 22:25:04.823751 +0100 CET   	deployed	argo-cd-9.1.2                   	v3.2.0     
+cert-manager 	cert-manager         	1       	2025-12-05 14:10:10.870911 +0200 +0200 	deployed	cert-manager-v1.19.1            	v1.19.1    
+gitlab-runner	gitlab               	1       	2025-06-11 16:02:20.153191 +0300 +0300 	deployed	gitlab-runner-0.77.2            	18.0.2     
+repo-gitlab  	argocd               	1       	2025-02-20 00:33:06.454018493 +0000 UTC	deployed	repo-gitlab-1.0.3               	           
+root-app     	argocd               	1       	2025-02-20 00:33:06.757286761 +0000 UTC	deployed	root-app-1.0.5                  	           

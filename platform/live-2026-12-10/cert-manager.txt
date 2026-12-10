@@ -1,0 +1,5 @@
+NAMESPACE               NAME                                                                     READY   STATUS   AGE
+actions-runner-system   issuer.cert-manager.io/arc-actions-runner-controller-selfsigned-issuer   True             369d
+
+NAMESPACE               NAME                                                                     READY   SECRET                                       ISSUER                                            STATUS                                          AGE
+actions-runner-system   certificate.cert-manager.io/arc-actions-runner-controller-serving-cert   True    arc-actions-runner-controller-serving-cert   arc-actions-runner-controller-selfsigned-issuer   Certificate is up to date and has not expired   369d

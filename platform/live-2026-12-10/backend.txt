@@ -1,0 +1,25 @@
+NAME                                             READY   STATUS    RESTARTS        AGE    IP               NODE            NOMINATED NODE   READINESS GATES
+pod/elastic-operator-0                           1/1     Running   15 (35d ago)    392d   10.244.65.17     plelinpdom004   <none>           <none>
+pod/elasticsearch-es-default-0                   1/1     Running   0               35d    10.244.65.47     plelinpdom004   <none>           <none>
+pod/eph-kafka-dual-0                             1/1     Running   2 (35d ago)     57d    10.244.65.5      plelinpdom004   <none>           <none>
+pod/eph-kafka-dual-1                             1/1     Running   2 (35d ago)     57d    10.244.65.57     plelinpdom004   <none>           <none>
+pod/eph-kafka-dual-2                             1/1     Running   2 (35d ago)     57d    10.244.65.37     plelinpdom004   <none>           <none>
+pod/eph-kafka-entity-operator-769d98db79-zws9h   2/2     Running   6 (35d ago)     57d    10.244.65.43     plelinpdom004   <none>           <none>
+pod/kibana-kb-755d87d9c7-d8wtj                   1/1     Running   444 (87m ago)   28d    10.244.222.130   plelinpdom003   <none>           <none>
+pod/mongodb-0                                    1/1     Running   0               35d    10.244.65.51     plelinpdom004   <none>           <none>
+pod/strimzi-cluster-operator-7dcc8bc7f7-tcvr4    1/1     Running   7 (35d ago)     392d   10.244.65.48     plelinpdom004   <none>           <none>
+
+NAME                                         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                               AGE    SELECTOR
+service/elastic-operator-webhook             ClusterIP      10.104.177.110   <none>        443/TCP                               392d   app.kubernetes.io/instance=eck-operator,app.kubernetes.io/name=elastic-operator
+service/elasticsearch-es-default             ClusterIP      None             <none>        9200/TCP                              392d   common.k8s.elastic.co/type=elasticsearch,elasticsearch.k8s.elastic.co/cluster-name=elasticsearch,elasticsearch.k8s.elastic.co/statefulset-name=elasticsearch-es-default
+service/elasticsearch-es-http                ClusterIP      10.102.231.179   <none>        9200/TCP                              392d   common.k8s.elastic.co/type=elasticsearch,elasticsearch.k8s.elastic.co/cluster-name=elasticsearch
+service/elasticsearch-es-internal-http       ClusterIP      10.111.33.21     <none>        9200/TCP                              392d   common.k8s.elastic.co/type=elasticsearch,elasticsearch.k8s.elastic.co/cluster-name=elasticsearch
+service/elasticsearch-es-transport           ClusterIP      None             <none>        9300/TCP                              392d   common.k8s.elastic.co/type=elasticsearch,elasticsearch.k8s.elastic.co/cluster-name=elasticsearch
+service/eph-kafka-dual-0                     LoadBalancer   10.104.160.244   10.16.4.205   9094:32154/TCP                        392d   strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka,strimzi.io/pod-name=eph-kafka-dual-0,strimzi.io/pool-name=dual
+service/eph-kafka-dual-1                     LoadBalancer   10.101.204.139   10.16.4.206   9094:31077/TCP                        392d   strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka,strimzi.io/pod-name=eph-kafka-dual-1,strimzi.io/pool-name=dual
+service/eph-kafka-dual-2                     LoadBalancer   10.108.11.11     10.16.4.207   9094:31857/TCP                        392d   strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka,strimzi.io/pod-name=eph-kafka-dual-2,strimzi.io/pool-name=dual
+service/eph-kafka-kafka-bootstrap            ClusterIP      10.108.75.147    <none>        9091/TCP,9092/TCP                     392d   strimzi.io/broker-role=true,strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka
+service/eph-kafka-kafka-brokers              ClusterIP      None             <none>        9090/TCP,9091/TCP,8443/TCP,9092/TCP   392d   strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka
+service/eph-kafka-kafka-external-bootstrap   LoadBalancer   10.103.24.19     10.16.4.204   9094:31112/TCP                        392d   strimzi.io/broker-role=true,strimzi.io/cluster=eph-kafka,strimzi.io/kind=Kafka,strimzi.io/name=eph-kafka-kafka
+service/kibana-kb-http                       ClusterIP      10.109.185.6     <none>        5601/TCP                              392d   common.k8s.elastic.co/type=kibana,kibana.k8s.elastic.co/name=kibana
+service/mongodb                              ClusterIP      10.111.26.121    <none>        27017/TCP                             392d   app=mongodb

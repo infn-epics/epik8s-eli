@@ -1,0 +1,21 @@
+NAME                          STATUS   ROLES           AGE    VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                      KERNEL-VERSION                 CONTAINER-RUNTIME
+plelinpdom001                 Ready    control-plane   658d   v1.30.13   10.16.4.99    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.21.1.el9_6.x86_64   containerd://1.7.20
+plelinpdom002.int.eli-np.ro   Ready    <none>          636d   v1.30.13   10.16.4.86    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.21.1.el9_6.x86_64   containerd://1.7.20
+plelinpdom003                 Ready    <none>          658d   v1.30.13   10.16.4.87    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.21.1.el9_6.x86_64   containerd://1.7.20
+plelinpdom004                 Ready    <none>          658d   v1.30.13   10.16.4.96    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.21.1.el9_6.x86_64   containerd://1.7.20
+plelinpdom005.int.eli-np.ro   Ready    control-plane   301d   v1.30.13   10.16.4.97    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.46.1.el9_6.x86_64   containerd://2.2.0
+plelinpdom006.int.eli-np.ro   Ready    control-plane   301d   v1.30.13   10.16.4.95    <none>        AlmaLinux 9.6 (Sage Margay)   5.14.0-570.49.1.el9_6.x86_64   containerd://2.2.0
+NAME                          CPU   MEM           GPU      TAINTS
+plelinpdom001                 48    131125316Ki   <none>   node-role.kubernetes.io/master
+plelinpdom002.int.eli-np.ro   48    131125300Ki   <none>   <none>
+plelinpdom003                 48    131125280Ki   <none>   <none>
+plelinpdom004                 48    131125296Ki   <none>   <none>
+plelinpdom005.int.eli-np.ro   64    263104624Ki   <none>   node-role.kubernetes.io/control-plane
+plelinpdom006.int.eli-np.ro   64    263104616Ki   <none>   node-role.kubernetes.io/control-plane
+NAME                          STATUS   ROLES           AGE    VERSION    LABELS
+plelinpdom001                 Ready    control-plane   658d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom001,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
+plelinpdom002.int.eli-np.ro   Ready    <none>          636d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,gigevision-client=multus-secondary-net,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom002.int.eli-np.ro,kubernetes.io/os=linux
+plelinpdom003                 Ready    <none>          658d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom003,kubernetes.io/os=linux
+plelinpdom004                 Ready    <none>          658d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,gigevision-client=multus-secondary-net,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom004,kubernetes.io/os=linux
+plelinpdom005.int.eli-np.ro   Ready    control-plane   301d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom005.int.eli-np.ro,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=
+plelinpdom006.int.eli-np.ro   Ready    control-plane   301d   v1.30.13   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=plelinpdom006.int.eli-np.ro,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
