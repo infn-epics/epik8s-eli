@@ -53,9 +53,9 @@ if len(vals) > 1:  # "NULL" (combo initialisation) has no "(ioc)" part
         # Model label only: never let it block the switch. If the IOC doesn't
         # answer, skip the second read so a dead camera costs one timeout.
         cam_model = ""
-        man = read_string("pva://" + mydev + ":" + cam_name + ":Manufacturer_RBV")
+        man = read_string(mydev + ":" + cam_name + ":Manufacturer_RBV")
         if man is not None:
-            mod = read_string("pva://" + mydev + ":" + cam_name + ":Model_RBV")
+            mod = read_string(mydev + ":" + cam_name + ":Model_RBV")
             if mod is not None:
                 cam_model = man + "-" + mod
         print("Camera: " + cam_name + " Model: " + cam_model)
@@ -69,4 +69,4 @@ if len(vals) > 1:  # "NULL" (combo initialisation) has no "(ioc)" part
 
         # Stop the previous camera only after the new one is loaded.
         if StopPrevAcq and old_cam:
-            stop_acquisition("pva://" + mydev + ":" + old_cam + ":Acquire")
+            stop_acquisition(mydev + ":" + old_cam + ":Acquire")
