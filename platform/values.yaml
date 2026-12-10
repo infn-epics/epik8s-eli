@@ -95,8 +95,7 @@ auth:
           post.logout.redirect.uris: "https://argus.srv.int.eli-np.ro/*"
         defaultClientScopes: [web-origins, acr, profile, roles, email, basic]
         optionalClientScopes: [offline_access]
-      ## The ARGUS Knowledge Hub web app (argus-knowledge-hub repo,
-      ## values-eli.yaml): a browser SPA, public client with PKCE. Its API
+      ## The ARGUS Knowledge Hub web app (argus-hub/values.yaml): a browser SPA, public client with PKCE. Its API
       ## accepts this client's tokens and LibreChat's (OIDC_AUDIENCE).
       - clientId: argus-knowledge-hub
         name: ARGUS Knowledge Hub
@@ -271,7 +270,7 @@ aiPlatform:
         enabled: false
       loki-mcp:
         enabled: false
-      ## ELI's own ARGUS Knowledge Hub (argus-knowledge-hub, values-eli.yaml),
+      ## ELI's own ARGUS Knowledge Hub (argus-hub/values.yaml),
       ## reached inside the cluster. Called with the signed-in person's
       ## Keycloak token (OPENID_REUSE_TOKENS=true in the credentials Secret),
       ## so it answers with that person's roles in the hub.

@@ -1,0 +1,75 @@
+# ELI's values for the ARGUS Knowledge Hub chart (github.com/infn-argus/argus-knowledge-hub, charts/argus-knowledge-hub),
+# kept here rather than in the chart's repository; argocd/argus-hub.yaml takes the chart from there and this file from
+# here. Namespace argus-hub, reached inside ELI only through the cluster's HAProxy ingress (wildcard DNS
+# *.srv.int.eli-np.ro). Sign-in is ELI's own Keycloak (../values.yaml: realm epik8s, client argus-knowledge-hub), not
+# INFN AAI, which ELI's people have no accounts in. Certificates come from the cluster's internal CA (eli-internal-ca).
+# No image tags: the chart's defaults are the latest release, so ELI follows each release.
+hosts:
+  web: argus-hub.srv.int.eli-np.ro
+  api: argus-hub-api.srv.int.eli-np.ro
+  keycloak: unused.invalid
+
+images:
+  # PostgreSQL with pgvector, as on INFN Cloud and k8sda (not bumped by releases).
+  postgres: ghcr.io/infn-argus/argus-knowledge-hub-postgres:1.35.24
+
+# Longhorn, replicated across ELI's workers: the volumes don't tie the pods to one node.
+storageClass: longhorn
+
+ingress:
+  className: haproxy
+  clusterIssuer: eli-internal-ca
+  annotations:
+    haproxy-ingress.github.io/ssl-redirect: "true"
+    # Ask's server-sent events and large imports: HAProxy's default server timeout is 50 s.
+    haproxy-ingress.github.io/timeout-server: "600s"
+    haproxy-ingress.github.io/timeout-tunnel: "600s"
+
+# ELI's Keycloak (../values.yaml) instead of the bundled one.
+keycloak:
+  enabled: false
+
+api:
+  oidc:
+    # The issuer as Keycloak advertises it (its public HTTPS address); the keys are read inside the cluster over plain
+    # HTTP, so the API needs no trust in the internal CA.
+    issuer: https://keycloak.srv.int.eli-np.ro/realms/epik8s
+    jwksUri: http://keycloak.keycloak.svc.cluster.local:8080/realms/epik8s/protocol/openid-connect/certs
+    # The web app's client, and LibreChat's: LibreChat (ai-platform) calls the hub's MCP with the person's own token.
+    audience: argus-knowledge-hub,argus-librechat
+  env:
+    ARGUS_INSTANCE_NAME: argus-eli
+    ARGUS_BOOTSTRAP_ADMINS: andrea.michelotti@lnf.infn.it
+    ARGUS_PORTABILITY_POLICY: trusted
+    ARGUS_PORTABILITY_POLICY_RETENTION_DAYS: "1"
+    ARGUS_PORTABILITY_UI_CONFIG: "on"
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 2Gi}
+
+web:
+  # The same web image as everywhere else, told where this installation's API and Keycloak are.
+  runtimeConfig:
+    apiBaseUrl: https://argus-hub-api.srv.int.eli-np.ro
+    oidcAuthority: https://keycloak.srv.int.eli-np.ro/realms/epik8s
+    oidcClientId: argus-knowledge-hub
+    oidcLabel: ELI login
+
+# No mail relay configured yet: notifications stay in the app.
+email:
+  host: ""
+
+security:
+  hardened: true
+
+# Off: LibreChat and the ARGUS MCP server (namespace ai-platform) call the API inside the cluster, and the API reads
+# Keycloak's keys from the keycloak namespace. Turning it on needs both opened (ingressFrom, allowedPrivateEgress).
+networkPolicy:
+  enabled: false
+
+# ELI's kube-prometheus-stack (release "prometheus", in the argocd namespace) picks PodMonitors labelled release: prometheus.
+metrics:
+  enabled: true
+
+quota:
+  enabled: false

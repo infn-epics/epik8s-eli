@@ -8,13 +8,14 @@ The ELI-NP cluster (`kubectl --kubeconfig ~/kubeconfigs/kubeeli/config2`, over t
 | Keycloak, realm `epik8s` | namespace `keycloak` | `https://keycloak.srv.int.eli-np.ro` | `argocd/epik8s-platform-auth.yaml` |
 | LibreChat | namespace `ai-platform`, app `epik8s-platform-librechat` | `https://argus.srv.int.eli-np.ro` | `argocd/epik8s-platform-ai-platform.yaml` |
 | ARGUS MCP for ELI | namespace `ai-platform`, app `epik8s-platform-eli-argus` | `eli-argus-argus-mcp.ai-platform:8000/sse` | `argocd/epik8s-platform-ai-platform.yaml` |
-| ARGUS Knowledge Hub | namespace `argus-hub`, app `argus-hub` | `https://argus-hub.srv.int.eli-np.ro` | `argus-knowledge-hub`: `deploy/eli/argus-hub.yaml` |
+| ARGUS Knowledge Hub | namespace `argus-hub`, app `argus-hub` | `https://argus-hub.srv.int.eli-np.ro` | `argocd/argus-hub.yaml` |
 
-The first four are the generic [epik8s-platform](https://github.com/infn-epics/epik8s-platform) chart with ELI's
-values, `values.yaml` in this folder: the Applications in `argocd/` take the chart from that repository and the values
-from this one, so nothing ELI-specific is kept in the chart's repository. The Knowledge Hub keeps its
-`charts/argus-knowledge-hub/values-eli.yaml` in argus-knowledge-hub, where each release sets its image tags. The
-cluster as it was before, and how it differs from k8sda: `live-2026-12-10/README.md`.
+Two generic charts, with ELI's values kept here: [epik8s-platform](https://github.com/infn-epics/epik8s-platform)
+with `values.yaml` (the first four), and the [ARGUS Knowledge Hub](https://github.com/infn-argus/argus-knowledge-hub)
+chart with `argus-hub/values.yaml`. Each Application in `argocd/` takes its chart from that chart's repository and
+its values from this one, so nothing ELI-specific lives in a chart's repository. The hub's values set no image tag:
+the chart's defaults are its latest release, so each release rolls out here by itself. The cluster as it was before,
+and how it differs from k8sda: `live-2026-12-10/README.md`.
 
 ## Choices
 
@@ -37,8 +38,8 @@ cluster as it was before, and how it differs from k8sda: `live-2026-12-10/README
 
 All from a machine on the ELI VPN, with `K="kubectl --kubeconfig $HOME/kubeconfigs/kubeeli/config2"`.
 
-1. **Merge** the changes in epik8s-platform (the chart options), argus-knowledge-hub (`values-eli.yaml`) and this
-   repository to `main`: the Applications follow `main`.
+1. **Merge** the changes in epik8s-platform (the chart options), argus-knowledge-hub (default tags follow
+   releases) and this repository to `main`: the Applications follow `main`.
 2. **Secrets.** `bash platform/setup-secrets.sh`. It makes the namespaces `keycloak`, `ai-platform`,
    `argus-hub` and their Secrets, generates every password, and asks for the INFN AI gateway keys. Nothing is printed;
    a Secret that exists is left alone.
@@ -52,8 +53,8 @@ All from a machine on the ELI VPN, with `K="kubectl --kubeconfig $HOME/kubeconfi
    `$K -n keycloak get secret keycloak-admin -o jsonpath='{.data.password}' | base64 -d`. In realm `epik8s`,
    *Users → Add user*: username, **email** (the hub knows people by it), *Email verified* on, group `eli`;
    then *Credentials → Set password*, temporary. The hub's first administrator is the address in
-   `ARGUS_BOOTSTRAP_ADMINS` (argus-knowledge-hub `values-eli.yaml`): give that person that email.
-6. **The Knowledge Hub:** from argus-knowledge-hub, `$K apply -f deploy/eli/argus-hub.yaml`.
+   `ARGUS_BOOTSTRAP_ADMINS` (`argus-hub/values.yaml`): give that person that email.
+6. **The Knowledge Hub:** `$K apply -f platform/argocd/argus-hub.yaml`.
 7. **LibreChat and ARGUS:** `$K apply -f platform/argocd/epik8s-platform-ai-platform.yaml`. It creates the
    Applications `epik8s-platform-librechat` and `epik8s-platform-eli-argus`.
 
@@ -66,6 +67,17 @@ All from a machine on the ELI VPN, with `K="kubectl --kubeconfig $HOME/kubeconfi
 - `https://argus.srv.int.eli-np.ro` redirects to Keycloak and back; the tile "ARGUS ELI" lists PVs
   (ask it for "the IOCs of ELI and their state").
 - `https://argus-hub.srv.int.eli-np.ro` signs in with the same account.
+
+## The Knowledge Hub on ELI, compared with k8sda
+
+- Sign-in is ELI's Keycloak: the API accepts the web's client and LibreChat's (`api.oidc.audience`), and reads
+  Keycloak's keys inside the cluster over plain HTTP; the issuer it checks is Keycloak's public address. The hub
+  knows people by their Keycloak e-mail.
+- Longhorn volumes (replicated): the pods are not tied to a node, no `nodeSelector`.
+- No public entry and no proxy; no mail relay yet (notifications stay in the app).
+- Network policies off: LibreChat and ARGUS (namespace `ai-platform`) call `argus-api.argus-hub` inside the cluster.
+- Metrics on: ELI's kube-prometheus-stack (release `prometheus`, namespace `argocd`) scrapes the API and PostgreSQL.
+- `argus-secrets` holds new random values (`setup-secrets.sh`): no data moved from another installation.
 
 ## Later
 

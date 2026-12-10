@@ -1,0 +1,41 @@
+## ELI: the ARGUS Knowledge Hub. Two sources: the chart from
+## infn-argus/argus-knowledge-hub (charts/argus-knowledge-hub), and ELI's values
+## from this repository (platform/argus-hub/values.yaml, as $values), so no ELI
+## setting lives in the chart's repository. The chart's default image tags are
+## its latest release, so a release rolls out here by itself.
+## Needs the auth domain (Keycloak, the CA) and the Secret argus-hub/argus-secrets
+## first (platform/README.md). Applied once:
+##
+##   kubectl --kubeconfig ~/kubeconfigs/kubeeli/config2 apply -f platform/argocd/argus-hub.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argus-hub
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/infn-argus/argus-knowledge-hub.git
+      path: charts/argus-knowledge-hub
+      targetRevision: main
+      helm:
+        releaseName: argus
+        valueFiles:
+          - $values/platform/argus-hub/values.yaml
+    - repoURL: https://github.com/infn-epics/epik8s-eli.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argus-hub
+  syncPolicy:
+    # The database and file volumes are never pruned (their own annotations say so too).
+    automated:
+      prune: false
+      selfHeal: true
+    # The namespace is made by setup-secrets.sh, with its Secret.
+    syncOptions:
+      - CreateNamespace=false
+    retry:
+      limit: 5
+      backoff: {duration: 30s, factor: 2, maxDuration: 5m}

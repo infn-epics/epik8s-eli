@@ -82,7 +82,7 @@ if ! exists ai-platform argus-mcp-instances-credentials; then
   echo "created ai-platform/argus-mcp-instances-credentials"
 fi
 
-# --- argus-hub: ARGUS Knowledge Hub (argus-knowledge-hub, docs/eli.md) ------------------------------------------
+# --- argus-hub: ARGUS Knowledge Hub (argus-hub/values.yaml) -----------------------------------------------------
 if ! exists argus-hub argus-secrets; then
   PG=$(rnd 24)
   k -n argus-hub create secret generic argus-secrets \
