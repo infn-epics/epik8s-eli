@@ -34,10 +34,10 @@ iocDefaults:
     resources:
       limits:
         cpu: 500m
-        memory: 512Mi
+        memory: 1Gi
       requests:
         cpu: 100m
-        memory: 128Mi
+        memory: 256Mi
     service:
       http:
         enable: true
@@ -49,6 +49,11 @@ iocDefaults:
         value: "0.0.0.0"
       - name: "EPICS_PVAS_INTF_ADDR_LIST"
         value: "0.0.0.0"
+    iocinit:
+      - name: TriggerMode
+        value: "On"
+      - name: TriggerSource
+        value: Line2
     iocparam:
       - name: "overlay_enable"
         value: true
@@ -614,63 +619,63 @@ epicsConfiguration:
       autosync: false ## restart automatically on changes
       usegateway: false
 
-    camerasim:
-      name: "camerasim"
-      asset: "https://servicedesk.infn.it/secure/ObjectSchema.jspa?id=44&typeId=2748&objectId=126655"
-      charturl: 'https://github.com/infn-epics/ioc-chart.git'     
-      devtype: camerasim
-      devgroup: cam
-      template: "adcamera"
-      pva: true
-      enable_ingress: true
-      service:   
-        http:
-          enable: true
-          port: 8082
-      stream_enable: true
-      roi_enable: true
-      stats_enable: true
-      proc_enable: true
-      overlay_enable: true
-      iocprefix: "LEL"
-      autosync: true ## restart automatically on changes
-      iocinit:
-        - name: "AcquirePeriod"
-          value: "1"
-        - name: "FrameRate"
-          value: "1"
-        - name: "FrameRateEnable"
-          value: "Yes"
-      iocparam:
-        - name: "overlay_enable"
-          value: true
-        - name: "stats_enable"
-          value: true
-        - name: "proc_enable"
-          value: true
-        - name: "tiff_enable"
-          value: true
-        - name: "roi_enable"
-          value: true
-      devices:
-        - name: "SIM01"
-          iocinit:
-          - name: "AcquirePeriod"
-            value: "1"
-          - name: "Gain"
-            value: "255"
-          - name: "SimMode"
-            value: "Peaks"
-          - name: "PeakStartX"
-            value: "250"
-          - name: "PeakStartY"
-            value: "200"
-          - name: "PeakWidthX"
-            value: "70"
-          - name: "PeakWidthY"
-            value: "50"
-          - name: "PeakVariation"
-            value: "10"     
+    # camerasim:
+    #   name: "camerasim"
+    #   asset: "https://servicedesk.infn.it/secure/ObjectSchema.jspa?id=44&typeId=2748&objectId=126655"
+    #   charturl: 'https://github.com/infn-epics/ioc-chart.git'     
+    #   devtype: camerasim
+    #   devgroup: cam
+    #   template: "adcamera"
+    #   pva: true
+    #   enable_ingress: true
+    #   service:   
+    #     http:
+    #       enable: true
+    #       port: 8082
+    #   stream_enable: true
+    #   roi_enable: true
+    #   stats_enable: true
+    #   proc_enable: true
+    #   overlay_enable: true
+    #   iocprefix: "LEL"
+    #   autosync: true ## restart automatically on changes
+    #   iocinit:
+    #     - name: "AcquirePeriod"
+    #       value: "1"
+    #     - name: "FrameRate"
+    #       value: "1"
+    #     - name: "FrameRateEnable"
+    #       value: "Yes"
+    #   iocparam:
+    #     - name: "overlay_enable"
+    #       value: true
+    #     - name: "stats_enable"
+    #       value: true
+    #     - name: "proc_enable"
+    #       value: true
+    #     - name: "tiff_enable"
+    #       value: true
+    #     - name: "roi_enable"
+    #       value: true
+    #   devices:
+    #     - name: "SIM01"
+    #       iocinit:
+    #       - name: "AcquirePeriod"
+    #         value: "1"
+    #       - name: "Gain"
+    #         value: "255"
+    #       - name: "SimMode"
+    #         value: "Peaks"
+    #       - name: "PeakStartX"
+    #         value: "250"
+    #       - name: "PeakStartY"
+    #         value: "200"
+    #       - name: "PeakWidthX"
+    #         value: "70"
+    #       - name: "PeakWidthY"
+    #         value: "50"
+    #       - name: "PeakVariation"
+    #         value: "10"     
     
         
     cam01:
@@ -702,13 +707,7 @@ epicsConfiguration:
       devices:
         - name: "SCN01:CAM01"
           id: "10.16.4.21" # Basler-a2A1920-51gmBAS-40458493
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
         
     cam02:
       name: "cam02"
@@ -741,13 +740,7 @@ epicsConfiguration:
         - name: "SCN02:CAM01"
           id: "10.16.4.22" ## Basler-a2A1920-51gmBAS-40458497
           
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
 
     
     cam03:
@@ -782,13 +775,7 @@ epicsConfiguration:
         - name: "SCN03:CAM01"
           id: "10.16.4.36" ## Basler-a2A1920-51gmBAS-40458491
           
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
 
 
     cam04:
@@ -823,13 +810,7 @@ epicsConfiguration:
         - name: "SCN04:CAM01"
           id: "10.16.4.37"  # Basler-a2A1920-51gmBAS-40458491
           
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
 
     cam05:
       name: "cam05"
@@ -863,14 +844,7 @@ epicsConfiguration:
         - name: "SCN05:CAM01"
           id: "10.16.4.38" ## Basler-a2A1920-51gmBAS-40458491
           
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
-    
+          
     cam06:
       name: "cam06"
       asset: "https://servicedesk.infn.it/secure/ObjectSchema.jspa?id=44&typeId=2748&mode=object&objectId=128744"
@@ -902,13 +876,7 @@ epicsConfiguration:
         - name: "SCN06:CAM01"
           id: "10.16.4.41" ## Basler-a2A1920-51gmBAS-40458491
           
-          iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
     cam07:
       name: "cam07"
       asset: "https://servicedesk.infn.it/secure/ObjectSchema.jspa?id=44&typeId=2748&objectId=126655"
@@ -939,12 +907,28 @@ epicsConfiguration:
         - name: "SCN07:CAM01"
           id: "10.16.4.28" # 
           iocinit:
-            - name: "AcquirePeriod"
-              value: "1"
-            - name: "FrameRate"
-              value: "1"
-            - name: "FrameRateEnable"
-              value: "Yes"
+          
+          - name: "FrameRateEnable"
+            value: "No"
+          - name: PixelFormat
+            value: Mono12
+          ## 2x2 binning (960x600): full 1920x1200 Mono12 frames at 10 Hz (46 MB/s) lose
+          ## packets on the camera-switch path and never complete; binned they run at 10 Hz (2026-11-26)
+          - name: BinX
+            value: "2"
+          - name: BinY
+            value: "2"
+          - name: GC_BinHorizontalMode
+            value: Average
+          - name: GC_BinVerticalMode
+            value: Average
+          ## inter-packet delay (1 ns ticks): paces bursts the switch path cannot buffer
+          - name: GC_GevSCPD
+            value: "40000"
+          - name: TriggerMode
+            value: "On"
+          - name: TriggerSource
+            value: Line2 
               
     plelievr001-laser-delay:
       name: "plelievr001-laser-delay"
