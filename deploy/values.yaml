@@ -22,7 +22,7 @@ epik8s_secrets: epik8s-secret
 ## iocDefaults: per-template defaults merged into each IOC.
 ## IOC-specific values always override these. 'template' key on each IOC is the lookup key.
 iocDefaults:
-  camera:
+  adcamera:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devgroup: cam
     devtype: camera

@@ -114,11 +114,23 @@
     - ansible_pkg_mgr == 'apt'
     - (openjdk_check.rc | default(1)) != 0
 
+# Always refresh the key: a stale/empty keyring (old key, failed download)
+# otherwise breaks every later apt update with NO_PUBKEY.
 - name: Add Adoptium GPG key
   shell: |
-    wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/adoptium.gpg
+    set -o pipefail
+    tmp=$(mktemp)
+    wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor --yes -o "$tmp"
+    test -s "$tmp"
+    if cmp -s "$tmp" /usr/share/keyrings/adoptium.gpg; then
+      rm -f "$tmp"; echo unchanged
+    else
+      install -m 0644 "$tmp" /usr/share/keyrings/adoptium.gpg; rm -f "$tmp"; echo updated
+    fi
   args:
-    creates: /usr/share/keyrings/adoptium.gpg
+    executable: /bin/bash
+  register: adoptium_key
+  changed_when: "'updated' in adoptium_key.stdout"
   when:
     - ansible_pkg_mgr == 'apt'
     - (openjdk_check.rc | default(1)) != 0
