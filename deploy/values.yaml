@@ -82,6 +82,9 @@ epicsConfiguration:
       template: "gateway"
       autosync: true ## restart automatically on changes
       keepOnDelete: true
+      service:
+        ## see pvagateway: avoid the cross-node hop that resets CA clients
+        externalTrafficPolicy: Local
       svcparams:
         - name: "disconnect_timeout"
           value: 60
@@ -100,7 +103,10 @@ epicsConfiguration:
       template: "pvagateway"
       replicaCount: 1
       auto_security: true
-      
+      service:
+        ## see pvagateway: avoid the cross-node hop that resets CA clients
+        externalTrafficPolicy: Local
+      staticIp: true
       autosync: true ## restart automatically on changes
       keepOnDelete: true
       resources:
