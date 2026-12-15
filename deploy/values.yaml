@@ -905,30 +905,8 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN07:CAM01"
-          id: "10.16.4.28" # 
-          iocinit:
+          id: "10.16.4.29" #sostituita  
           
-          - name: "FrameRateEnable"
-            value: "No"
-          - name: PixelFormat
-            value: Mono12
-          ## 2x2 binning (960x600): full 1920x1200 Mono12 frames at 10 Hz (46 MB/s) lose
-          ## packets on the camera-switch path and never complete; binned they run at 10 Hz (2026-11-26)
-          - name: BinX
-            value: "2"
-          - name: BinY
-            value: "2"
-          - name: GC_BinHorizontalMode
-            value: Average
-          - name: GC_BinVerticalMode
-            value: Average
-          ## inter-packet delay (1 ns ticks): paces bursts the switch path cannot buffer
-          - name: GC_GevSCPD
-            value: "40000"
-          - name: TriggerMode
-            value: "On"
-          - name: TriggerSource
-            value: Line2 
               
     plelievr001-laser-delay:
       name: "plelievr001-laser-delay"
