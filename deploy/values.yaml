@@ -1301,15 +1301,45 @@ epicsConfiguration:
             devtype: "m9210"
             dev: "PCI::INSTR0"
             buffer: 2059
-            eventpv: ":Event-1-Cnt-I"
-            iocinit: []
+            eventpv: "LEL:TIM:EVR-BPMCAM:Event-2-Cnt-I"
+            iocinit:
+              - name: "AI0:ACDC_SP"
+                value: "DC"
+              - name: "AI0:RNG_SP"
+                value: "0.05"
+              - name: "AI0:SET_START_IDX"
+                value: "100"
+              - name: "AI0:SET_END_IDX"
+                value: "200"
+              - name: "AI0:SET_BASE_START_IDX"
+                value: "300"
+              - name: "AI0:SET_BASE_END_IDX"
+                value: "400"
+              - name: "K_OFFSET_CALC"
+                value: "5"
           - name: "DIA:FCT02"
             devtype: "m9210"
             dev: "PCI::INSTR1"
             buffer: 2059
-            iocinit: []
+            eventpv: "LEL:TIM:EVR-BPMCAM:Event-2-Cnt-I"
+            iocinit:
+              - name: "AI0:ACDC_SP"
+                value: "AC"
+              - name: "AI0:RNG_SP"
+                value: "0.05"
+              - name: "AI0:SET_START_IDX"
+                value: "100"
+              - name: "AI0:SET_END_IDX"
+                value: "200"
+              - name: "AI0:SET_BASE_START_IDX"
+                value: "300"
+              - name: "AI0:SET_BASE_END_IDX"
+                value: "400"
+              - name: "K_OFFSET_CALC"
+                value: "5"
           - name: "TIM:EVR-BPMCAM"
             devtype: evr230
+            event_counters: [2]
             bus: 9
             slot: 9
             func: 0
