@@ -1,3 +1,0 @@
-cothread
-numpy
-softioc
