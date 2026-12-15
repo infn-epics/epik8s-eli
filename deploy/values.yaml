@@ -22,6 +22,12 @@ epik8s_secrets: epik8s-secret
 ## iocDefaults: per-template defaults merged into each IOC.
 ## IOC-specific values always override these. 'template' key on each IOC is the lookup key.
 iocDefaults:
+  bpmorbit: ## Python IOC, see https://github.com/infn-epics/epik8s-pyioc
+    charturl: 'https://github.com/infn-epics/ioc-chart.git'
+    devtype: bpmorbit
+    devgroup: diag
+    image: ghcr.io/infn-epics/bpm-orbit:0.1.0
+    start: pyioc-run
   adcamera:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devgroup: cam
@@ -607,17 +613,20 @@ epicsConfiguration:
       exec: "start.sh"
       autosync: false ## restart automatically on changes
 
-    orbit:
+    orbit: ## https://github.com/infn-epics/bpm-orbit
       name: "orbit"
-      charturl: 'https://github.com/infn-epics/ioc-chart.git'
-      image: ghcr.io/infn-epics/epics-py-base
+      devtype: bpmorbit
       iocprefix: "LEL:ORBIT"
-      devtype: softioc
-      devgroup: diag
-      start: "start.sh"
-      gitinit: true
       autosync: false ## restart automatically on changes
       usegateway: false
+      trigger: "LEL:TIM:EVR-BPMCAM:Event-1-Cnt-I"
+      ## in beam order; s [m] from the linac drawing, good to a few tens of cm
+      devices:
+        - {name: BPM01, pv: "LEL:DIA:BPM01:BPM01", zone: M1, s: 1.499}
+        - {name: BPM02, pv: "LEL:DIA:BPM01:BPM02", zone: M3, s: 5.334}
+        - {name: BPM03, pv: "LEL:DIA:BPM01:BPM03", zone: M4, s: 8.636}
+        - {name: BPM04, pv: "LEL:DIA:BPM01:BPM04", zone: M4, s: 11.176}
+        - {name: BPM05, pv: "LEL:DIA:BPM02:BPM05", zone: M4, s: 12.522}
 
     # camerasim:
     #   name: "camerasim"
