@@ -26,7 +26,7 @@ iocDefaults:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devtype: bpmorbit
     devgroup: diag
-    image: ghcr.io/infn-epics/bpm-orbit:0.1.0
+    image: ghcr.io/infn-epics/bpm-orbit:0.1.1
     start: pyioc-run
   adcamera:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'

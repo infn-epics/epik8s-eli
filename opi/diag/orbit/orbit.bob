@@ -955,6 +955,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM01:X</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM01 X none</name>
+    <x>375</x>
+    <y>230</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM01:X</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM01 Y</name>
@@ -976,24 +1010,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM01:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>BPM01 last</name>
-    <x>600</x>
+  <widget type="label" version="2.0.0">
+    <name>BPM01 Y none</name>
+    <x>475</x>
     <y>230</y>
-    <width>210</width>
+    <width>90</width>
     <height>26</height>
-    <pv_name>$(P):BPM01:LAST</pv_name>
+    <text>--</text>
     <font>
-      <font family="Liberation Sans" style="REGULAR" size="13"/>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
     </font>
     <foreground_color>
-      <color red="40" green="44" blue="52"/>
+      <color red="110" green="116" blue="126"/>
     </foreground_color>
-    <transparent>true</transparent>
-    <horizontal_alignment>0</horizontal_alignment>
+    <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM01:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM01 adc</name>
@@ -1015,6 +1065,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM01:ADC</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM01 adc none</name>
+    <x>830</x>
+    <y>230</y>
+    <width>80</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM01:ADC</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM01 threshold</name>
@@ -1036,6 +1120,58 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM01:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM01 threshold none</name>
+    <x>920</x>
+    <y>230</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM01:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 last</name>
+    <x>600</x>
+    <y>230</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>BPM01 details</name>
@@ -1189,6 +1325,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM02:X</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM02 X none</name>
+    <x>375</x>
+    <y>261</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM02:X</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM02 Y</name>
@@ -1210,24 +1380,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM02:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>BPM02 last</name>
-    <x>600</x>
+  <widget type="label" version="2.0.0">
+    <name>BPM02 Y none</name>
+    <x>475</x>
     <y>261</y>
-    <width>210</width>
+    <width>90</width>
     <height>26</height>
-    <pv_name>$(P):BPM02:LAST</pv_name>
+    <text>--</text>
     <font>
-      <font family="Liberation Sans" style="REGULAR" size="13"/>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
     </font>
     <foreground_color>
-      <color red="40" green="44" blue="52"/>
+      <color red="110" green="116" blue="126"/>
     </foreground_color>
-    <transparent>true</transparent>
-    <horizontal_alignment>0</horizontal_alignment>
+    <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM02:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM02 adc</name>
@@ -1249,6 +1435,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM02:ADC</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM02 adc none</name>
+    <x>830</x>
+    <y>261</y>
+    <width>80</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM02:ADC</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM02 threshold</name>
@@ -1270,6 +1490,58 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM02:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM02 threshold none</name>
+    <x>920</x>
+    <y>261</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM02:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 last</name>
+    <x>600</x>
+    <y>261</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>BPM02 details</name>
@@ -1423,6 +1695,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM03:X</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM03 X none</name>
+    <x>375</x>
+    <y>292</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM03:X</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM03 Y</name>
@@ -1444,24 +1750,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM03:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>BPM03 last</name>
-    <x>600</x>
+  <widget type="label" version="2.0.0">
+    <name>BPM03 Y none</name>
+    <x>475</x>
     <y>292</y>
-    <width>210</width>
+    <width>90</width>
     <height>26</height>
-    <pv_name>$(P):BPM03:LAST</pv_name>
+    <text>--</text>
     <font>
-      <font family="Liberation Sans" style="REGULAR" size="13"/>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
     </font>
     <foreground_color>
-      <color red="40" green="44" blue="52"/>
+      <color red="110" green="116" blue="126"/>
     </foreground_color>
-    <transparent>true</transparent>
-    <horizontal_alignment>0</horizontal_alignment>
+    <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM03:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM03 adc</name>
@@ -1483,6 +1805,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM03:ADC</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM03 adc none</name>
+    <x>830</x>
+    <y>292</y>
+    <width>80</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM03:ADC</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM03 threshold</name>
@@ -1504,6 +1860,58 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM03:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM03 threshold none</name>
+    <x>920</x>
+    <y>292</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM03:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 last</name>
+    <x>600</x>
+    <y>292</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>BPM03 details</name>
@@ -1657,6 +2065,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM04:X</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM04 X none</name>
+    <x>375</x>
+    <y>323</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM04:X</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM04 Y</name>
@@ -1678,24 +2120,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM04:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>BPM04 last</name>
-    <x>600</x>
+  <widget type="label" version="2.0.0">
+    <name>BPM04 Y none</name>
+    <x>475</x>
     <y>323</y>
-    <width>210</width>
+    <width>90</width>
     <height>26</height>
-    <pv_name>$(P):BPM04:LAST</pv_name>
+    <text>--</text>
     <font>
-      <font family="Liberation Sans" style="REGULAR" size="13"/>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
     </font>
     <foreground_color>
-      <color red="40" green="44" blue="52"/>
+      <color red="110" green="116" blue="126"/>
     </foreground_color>
-    <transparent>true</transparent>
-    <horizontal_alignment>0</horizontal_alignment>
+    <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM04:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM04 adc</name>
@@ -1717,6 +2175,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM04:ADC</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM04 adc none</name>
+    <x>830</x>
+    <y>323</y>
+    <width>80</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM04:ADC</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM04 threshold</name>
@@ -1738,6 +2230,58 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM04:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM04 threshold none</name>
+    <x>920</x>
+    <y>323</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM04:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 last</name>
+    <x>600</x>
+    <y>323</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>BPM04 details</name>
@@ -1891,6 +2435,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM05:X</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM05 X none</name>
+    <x>375</x>
+    <y>354</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM05:X</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM05 Y</name>
@@ -1912,24 +2490,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM05:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>BPM05 last</name>
-    <x>600</x>
+  <widget type="label" version="2.0.0">
+    <name>BPM05 Y none</name>
+    <x>475</x>
     <y>354</y>
-    <width>210</width>
+    <width>90</width>
     <height>26</height>
-    <pv_name>$(P):BPM05:LAST</pv_name>
+    <text>--</text>
     <font>
-      <font family="Liberation Sans" style="REGULAR" size="13"/>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
     </font>
     <foreground_color>
-      <color red="40" green="44" blue="52"/>
+      <color red="110" green="116" blue="126"/>
     </foreground_color>
-    <transparent>true</transparent>
-    <horizontal_alignment>0</horizontal_alignment>
+    <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM05:Y</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM05 adc</name>
@@ -1951,6 +2545,40 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM05:ADC</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM05 adc none</name>
+    <x>830</x>
+    <y>354</y>
+    <width>80</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM05:ADC</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>BPM05 threshold</name>
@@ -1972,6 +2600,58 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <border_alarm_sensitive>false</border_alarm_sensitive>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):BPM05:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM05 threshold none</name>
+    <x>920</x>
+    <y>354</y>
+    <width>90</width>
+    <height>26</height>
+    <text>--</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <visible>false</visible>
+    <rules>
+      <rule name="no value" prop_id="visible" out_exp="false">
+        <exp bool_exp="not (pv0 &gt; -1e300)">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):BPM05:THR</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 last</name>
+    <x>600</x>
+    <y>354</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>BPM05 details</name>
