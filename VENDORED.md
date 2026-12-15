@@ -13,7 +13,6 @@ commit below. Do not reintroduce submodules.
 
 | Path | Source | Commit |
 |---|---|---|
-| `config/iocs/orbit/scripts` | https://baltig.infn.it/infn-epics/py-ioc-collector.git | `645a01da4a` |
 | `opi/ansible/ansible-epics-console-role` | https://baltig.infn.it/lnf-da-control/ansible-epics-console-role.git | `97ac2c4cc0` |
 | `opi/common/camera` | https://baltig.infn.it/infn-epics/camera-opi.git | `8e027d3f61` |
 | `opi/common/motor-tml` | https://baltig.infn.it/infn-epics/motor-tml-opi.git | `f8bdcb8ab8` |
