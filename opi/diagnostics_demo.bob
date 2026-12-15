@@ -410,7 +410,7 @@
             <name>Action Button_OpenOrbitSingle</name>
             <actions>
               <action type="open_display">
-                <file>epik8s-opi/unibpm-opi/orbitSingle.bob</file>
+                <file>diag/orbit/orbit.bob</file>
                 <macros>
                   <P>$(P=LEL:ORBIT)</P>
                 </macros>
@@ -418,7 +418,7 @@
                 <description>Open Display</description>
               </action>
             </actions>
-            <text>ORBIT Single</text>
+            <text>Linac Orbit</text>
             <x>49</x>
             <y>38</y>
             <width>180</width>

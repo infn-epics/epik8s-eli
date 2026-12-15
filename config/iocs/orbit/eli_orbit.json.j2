@@ -1,34 +1,14 @@
 {
-    "prefix":"{{iocprefix}}",
-    "collect":[
-    {
-        "pvname":"x",
-        "src":["LEL:DIA:BPM01:BPM01:spe.x","LEL:DIA:BPM01:BPM02:spe.x","LEL:DIA:BPM01:BPM03:spe.x","LEL:DIA:BPM01:BPM04:spe.x","LEL:DIA:BPM02:BPM05:spe.x"],
-        "coeff":1.0,
-        "type":"float",
-        "update":1000
-    },
-    {
-        "pvname":"y",
-        "src":["LEL:DIA:BPM01:BPM01:spe.y","LEL:DIA:BPM01:BPM02:spe.y","LEL:DIA:BPM01:BPM03:spe.y","LEL:DIA:BPM01:BPM04:spe.y","LEL:DIA:BPM02:BPM05:spe.y"],
-        "coeff":1.0,
-        "type":"float",
-        "update":1000
-    },
-    {
-        "pvname":"coord",
-        "const":[0,1000,2000,3000,4000],
-        "update":0
-    },
-    {
-        "pvname":"bpm",
-        "type": "string",
-        "const":["BPM01","BPM02","BPM03","BPM04","BPM05"],
-        "update":0
-    }
-
-
-]
+    "prefix": "{{iocprefix}}",
+    "coeff": 1e-6,
+    "units": "mm",
+    "stale": 5,
+    "trigger": "LEL:TIM:EVR-BPMCAM:Event-1-Cnt-I",
+    "bpms": [
+        {"name": "BPM01", "pv": "LEL:DIA:BPM01:BPM01", "zone": "M1", "s": 1.499},
+        {"name": "BPM02", "pv": "LEL:DIA:BPM01:BPM02", "zone": "M3", "s": 5.334},
+        {"name": "BPM03", "pv": "LEL:DIA:BPM01:BPM03", "zone": "M4", "s": 8.636},
+        {"name": "BPM04", "pv": "LEL:DIA:BPM01:BPM04", "zone": "M4", "s": 11.176},
+        {"name": "BPM05", "pv": "LEL:DIA:BPM02:BPM05", "zone": "M4", "s": 12.522}
+    ]
 }
-
-

@@ -1,0 +1,2560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>ELI-NP Linac Orbit</name>
+  <macros>
+    <P>LEL:ORBIT</P>
+    <SDIRPATH>./</SDIRPATH>
+    <DIRPATH>./eli-orbit.txt</DIRPATH>
+  </macros>
+  <width>1280</width>
+  <height>860</height>
+  <background_color>
+    <color red="237" green="239" blue="242"/>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>44</height>
+    <text>ELI-NP Linac Orbit</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="22"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="207" green="151" blue="207"/>
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Summary panel</name>
+    <x>10</x>
+    <y>54</y>
+    <width>1260</width>
+    <height>44</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Summary</name>
+    <x>22</x>
+    <y>58</y>
+    <width>360</width>
+    <height>36</height>
+    <pv_name>$(P):MSG</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Trigger label</name>
+    <x>400</x>
+    <y>58</y>
+    <width>90</width>
+    <height>36</height>
+    <text>BPM trigger</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Trigger rate</name>
+    <x>492</x>
+    <y>58</y>
+    <width>90</width>
+    <height>36</height>
+    <pv_name>$(P):TRIG_RATE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Mode label</name>
+    <x>640</x>
+    <y>58</y>
+    <width>55</width>
+    <height>36</height>
+    <text>Source</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Mode</name>
+    <x>697</x>
+    <y>62</y>
+    <width>120</width>
+    <height>28</height>
+    <pv_name>$(P):CMD</pv_name>
+    <tooltip>HW = real BPMs. RNDSIM and SINSIM draw invented positions, for tests only.</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>History label</name>
+    <x>860</x>
+    <y>58</y>
+    <width>90</width>
+    <height>36</height>
+    <text>Average over</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>History</name>
+    <x>952</x>
+    <y>62</y>
+    <width>60</width>
+    <height>28</height>
+    <pv_name>$(P):HIST</pv_name>
+    <tooltip>Number of positions in the average (updated while the BPM is acquiring)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>History units</name>
+    <x>1018</x>
+    <y>58</y>
+    <width>70</width>
+    <height>36</height>
+    <text>positions</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Strip title</name>
+    <x>12</x>
+    <y>104</y>
+    <width>200</width>
+    <height>20</height>
+    <text>Linac zones</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Zone M1</name>
+    <x>10</x>
+    <y>126</y>
+    <width>145</width>
+    <height>62</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="232" green="238" blue="247"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Zone M1 name</name>
+    <x>18</x>
+    <y>128</y>
+    <width>110</width>
+    <height>20</height>
+    <text>M1</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Zone M2</name>
+    <x>158</x>
+    <y>126</y>
+    <width>305</width>
+    <height>62</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="248" green="249" blue="251"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Zone M2 name</name>
+    <x>166</x>
+    <y>128</y>
+    <width>110</width>
+    <height>20</height>
+    <text>M2  (no BPM)</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Zone M3</name>
+    <x>466</x>
+    <y>126</y>
+    <width>312</width>
+    <height>62</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="232" green="238" blue="247"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Zone M3 name</name>
+    <x>474</x>
+    <y>128</y>
+    <width>110</width>
+    <height>20</height>
+    <text>M3</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Zone M4</name>
+    <x>781</x>
+    <y>126</y>
+    <width>486</width>
+    <height>62</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="248" green="249" blue="251"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Zone M4 name</name>
+    <x>789</x>
+    <y>128</y>
+    <width>110</width>
+    <height>20</height>
+    <text>M4</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="ellipse" version="2.0.0">
+    <name>BPM01 lamp</name>
+    <x>117</x>
+    <y>146</y>
+    <width>18</width>
+    <height>18</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="110" green="116" blue="126"/>
+    </line_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM01:STATUS</pv_name>
+      </rule>
+    </rules>
+    <tooltip>BPM01</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM01 lamp name</name>
+    <x>98</x>
+    <y>165</y>
+    <width>56</width>
+    <height>18</height>
+    <text>BPM01</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="ellipse" version="2.0.0">
+    <name>BPM02 lamp</name>
+    <x>503</x>
+    <y>146</y>
+    <width>18</width>
+    <height>18</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="110" green="116" blue="126"/>
+    </line_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM02:STATUS</pv_name>
+      </rule>
+    </rules>
+    <tooltip>BPM02</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM02 lamp name</name>
+    <x>484</x>
+    <y>165</y>
+    <width>56</width>
+    <height>18</height>
+    <text>BPM02</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="ellipse" version="2.0.0">
+    <name>BPM03 lamp</name>
+    <x>813</x>
+    <y>146</y>
+    <width>18</width>
+    <height>18</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="110" green="116" blue="126"/>
+    </line_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM03:STATUS</pv_name>
+      </rule>
+    </rules>
+    <tooltip>BPM03</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM03 lamp name</name>
+    <x>794</x>
+    <y>165</y>
+    <width>56</width>
+    <height>18</height>
+    <text>BPM03</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="ellipse" version="2.0.0">
+    <name>BPM04 lamp</name>
+    <x>1052</x>
+    <y>146</y>
+    <width>18</width>
+    <height>18</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="110" green="116" blue="126"/>
+    </line_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM04:STATUS</pv_name>
+      </rule>
+    </rules>
+    <tooltip>BPM04</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM04 lamp name</name>
+    <x>1033</x>
+    <y>165</y>
+    <width>56</width>
+    <height>18</height>
+    <text>BPM04</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="ellipse" version="2.0.0">
+    <name>BPM05 lamp</name>
+    <x>1178</x>
+    <y>146</y>
+    <width>18</width>
+    <height>18</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="110" green="116" blue="126"/>
+    </line_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM05:STATUS</pv_name>
+      </rule>
+    </rules>
+    <tooltip>BPM05</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM05 lamp name</name>
+    <x>1159</x>
+    <y>165</y>
+    <width>56</width>
+    <height>18</height>
+    <text>BPM05</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Table panel</name>
+    <x>10</x>
+    <y>200</y>
+    <width>1260</width>
+    <height>192</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head BPM</name>
+    <x>22</x>
+    <y>204</y>
+    <width>60</width>
+    <height>24</height>
+    <text>BPM</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head Zone</name>
+    <x>90</x>
+    <y>204</y>
+    <width>50</width>
+    <height>24</height>
+    <text>Zone</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head s [m]</name>
+    <x>145</x>
+    <y>204</y>
+    <width>60</width>
+    <height>24</height>
+    <text>s [m]</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head Status</name>
+    <x>215</x>
+    <y>204</y>
+    <width>140</width>
+    <height>24</height>
+    <text>Status</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head X [mm]</name>
+    <x>375</x>
+    <y>204</y>
+    <width>90</width>
+    <height>24</height>
+    <text>X [mm]</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head Y [mm]</name>
+    <x>475</x>
+    <y>204</y>
+    <width>90</width>
+    <height>24</height>
+    <text>Y [mm]</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head Last position measured</name>
+    <x>600</x>
+    <y>204</y>
+    <width>210</width>
+    <height>24</height>
+    <text>Last position measured</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head ADC peak</name>
+    <x>830</x>
+    <y>204</y>
+    <width>80</width>
+    <height>24</height>
+    <text>ADC peak</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Head Needs above</name>
+    <x>920</x>
+    <y>204</y>
+    <width>90</width>
+    <height>24</height>
+    <text>Needs above</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM01</name>
+    <x>22</x>
+    <y>230</y>
+    <width>60</width>
+    <height>26</height>
+    <text>BPM01</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 zone</name>
+    <x>90</x>
+    <y>230</y>
+    <width>50</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:ZONE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 s</name>
+    <x>145</x>
+    <y>230</y>
+    <width>60</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:S</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 status</name>
+    <x>215</x>
+    <y>231</y>
+    <width>140</width>
+    <height>24</height>
+    <pv_name>$(P):BPM01:STATUS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM01:STATUS</pv_name>
+      </rule>
+    </rules>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 X</name>
+    <x>375</x>
+    <y>230</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 Y</name>
+    <x>475</x>
+    <y>230</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 last</name>
+    <x>600</x>
+    <y>230</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 adc</name>
+    <x>830</x>
+    <y>230</y>
+    <width>80</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:ADC</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM01 threshold</name>
+    <x>920</x>
+    <y>230</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM01:THR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BPM01 details</name>
+    <x>1060</x>
+    <y>230</y>
+    <width>190</width>
+    <height>26</height>
+    <text>BPM01 details</text>
+    <actions>
+      <action type="open_display">
+        <description>Open Libera SPE</description>
+        <file>../libera-bpm-opi/libera-spe/signal_processing.bob</file>
+        <target>window</target>
+        <macros>
+          <P>LEL:DIA:BPM01</P>
+          <BPM>BPM01</BPM>
+          <BOARD>BPM01</BOARD>
+        </macros>
+      </action>
+    </actions>
+    <tooltip>Open BPM01 on its Libera</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM02</name>
+    <x>22</x>
+    <y>261</y>
+    <width>60</width>
+    <height>26</height>
+    <text>BPM02</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 zone</name>
+    <x>90</x>
+    <y>261</y>
+    <width>50</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:ZONE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 s</name>
+    <x>145</x>
+    <y>261</y>
+    <width>60</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:S</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 status</name>
+    <x>215</x>
+    <y>262</y>
+    <width>140</width>
+    <height>24</height>
+    <pv_name>$(P):BPM02:STATUS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM02:STATUS</pv_name>
+      </rule>
+    </rules>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 X</name>
+    <x>375</x>
+    <y>261</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 Y</name>
+    <x>475</x>
+    <y>261</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 last</name>
+    <x>600</x>
+    <y>261</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 adc</name>
+    <x>830</x>
+    <y>261</y>
+    <width>80</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:ADC</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM02 threshold</name>
+    <x>920</x>
+    <y>261</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM02:THR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BPM02 details</name>
+    <x>1060</x>
+    <y>261</y>
+    <width>190</width>
+    <height>26</height>
+    <text>BPM02 details</text>
+    <actions>
+      <action type="open_display">
+        <description>Open Libera SPE</description>
+        <file>../libera-bpm-opi/libera-spe/signal_processing.bob</file>
+        <target>window</target>
+        <macros>
+          <P>LEL:DIA:BPM01</P>
+          <BPM>BPM02</BPM>
+          <BOARD>BPM02</BOARD>
+        </macros>
+      </action>
+    </actions>
+    <tooltip>Open BPM02 on its Libera</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM03</name>
+    <x>22</x>
+    <y>292</y>
+    <width>60</width>
+    <height>26</height>
+    <text>BPM03</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 zone</name>
+    <x>90</x>
+    <y>292</y>
+    <width>50</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:ZONE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 s</name>
+    <x>145</x>
+    <y>292</y>
+    <width>60</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:S</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 status</name>
+    <x>215</x>
+    <y>293</y>
+    <width>140</width>
+    <height>24</height>
+    <pv_name>$(P):BPM03:STATUS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM03:STATUS</pv_name>
+      </rule>
+    </rules>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 X</name>
+    <x>375</x>
+    <y>292</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 Y</name>
+    <x>475</x>
+    <y>292</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 last</name>
+    <x>600</x>
+    <y>292</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 adc</name>
+    <x>830</x>
+    <y>292</y>
+    <width>80</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:ADC</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM03 threshold</name>
+    <x>920</x>
+    <y>292</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM03:THR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BPM03 details</name>
+    <x>1060</x>
+    <y>292</y>
+    <width>190</width>
+    <height>26</height>
+    <text>BPM03 details</text>
+    <actions>
+      <action type="open_display">
+        <description>Open Libera SPE</description>
+        <file>../libera-bpm-opi/libera-spe/signal_processing.bob</file>
+        <target>window</target>
+        <macros>
+          <P>LEL:DIA:BPM01</P>
+          <BPM>BPM03</BPM>
+          <BOARD>BPM03</BOARD>
+        </macros>
+      </action>
+    </actions>
+    <tooltip>Open BPM03 on its Libera</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM04</name>
+    <x>22</x>
+    <y>323</y>
+    <width>60</width>
+    <height>26</height>
+    <text>BPM04</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 zone</name>
+    <x>90</x>
+    <y>323</y>
+    <width>50</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:ZONE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 s</name>
+    <x>145</x>
+    <y>323</y>
+    <width>60</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:S</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 status</name>
+    <x>215</x>
+    <y>324</y>
+    <width>140</width>
+    <height>24</height>
+    <pv_name>$(P):BPM04:STATUS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM04:STATUS</pv_name>
+      </rule>
+    </rules>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 X</name>
+    <x>375</x>
+    <y>323</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 Y</name>
+    <x>475</x>
+    <y>323</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 last</name>
+    <x>600</x>
+    <y>323</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 adc</name>
+    <x>830</x>
+    <y>323</y>
+    <width>80</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:ADC</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM04 threshold</name>
+    <x>920</x>
+    <y>323</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM04:THR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BPM04 details</name>
+    <x>1060</x>
+    <y>323</y>
+    <width>190</width>
+    <height>26</height>
+    <text>BPM04 details</text>
+    <actions>
+      <action type="open_display">
+        <description>Open Libera SPE</description>
+        <file>../libera-bpm-opi/libera-spe/signal_processing.bob</file>
+        <target>window</target>
+        <macros>
+          <P>LEL:DIA:BPM01</P>
+          <BPM>BPM04</BPM>
+          <BOARD>BPM04</BOARD>
+        </macros>
+      </action>
+    </actions>
+    <tooltip>Open BPM04 on its Libera</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BPM05</name>
+    <x>22</x>
+    <y>354</y>
+    <width>60</width>
+    <height>26</height>
+    <text>BPM05</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 zone</name>
+    <x>90</x>
+    <y>354</y>
+    <width>50</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:ZONE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 s</name>
+    <x>145</x>
+    <y>354</y>
+    <width>60</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:S</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 status</name>
+    <x>215</x>
+    <y>355</y>
+    <width>140</width>
+    <height>24</height>
+    <pv_name>$(P):BPM05:STATUS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="204" blue="210"/>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <rules>
+      <rule name="status colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="214" green="48" blue="49"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="240" green="160" blue="30"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="200" green="204" blue="210"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 4">
+          <value>
+            <color red="60" green="180" blue="75"/>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 5">
+          <value>
+            <color red="150" green="90" blue="200"/>
+          </value>
+        </exp>
+        <pv_name>$(P):BPM05:STATUS</pv_name>
+      </rule>
+    </rules>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 X</name>
+    <x>375</x>
+    <y>354</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 Y</name>
+    <x>475</x>
+    <y>354</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 last</name>
+    <x>600</x>
+    <y>354</y>
+    <width>210</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:LAST</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 adc</name>
+    <x>830</x>
+    <y>354</y>
+    <width>80</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:ADC</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BPM05 threshold</name>
+    <x>920</x>
+    <y>354</y>
+    <width>90</width>
+    <height>26</height>
+    <pv_name>$(P):BPM05:THR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <transparent>true</transparent>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <border_alarm_sensitive>false</border_alarm_sensitive>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BPM05 details</name>
+    <x>1060</x>
+    <y>354</y>
+    <width>190</width>
+    <height>26</height>
+    <text>BPM05 details</text>
+    <actions>
+      <action type="open_display">
+        <description>Open Libera SPE</description>
+        <file>../libera-bpm-opi/libera-spe/signal_processing.bob</file>
+        <target>window</target>
+        <macros>
+          <P>LEL:DIA:BPM02</P>
+          <BPM>BPM05</BPM>
+          <BOARD>BPM05</BOARD>
+        </macros>
+      </action>
+    </actions>
+    <tooltip>Open BPM05 on its Libera</tooltip>
+  </widget>
+  <widget type="xyplot" version="3.0.0">
+    <name>aggregator_graph_2</name>
+    <x>10</x>
+    <y>402</y>
+    <width>960</width>
+    <height>448</height>
+    <title>Beam position along the linac</title>
+    <show_toolbar>true</show_toolbar>
+    <show_legend>true</show_legend>
+    <x_axis>
+      <title>s from the gun [m] (approximate)</title>
+      <autoscale>false</autoscale>
+      <log_scale>false</log_scale>
+      <minimum>0.0</minimum>
+      <maximum>13.5</maximum>
+      <show_grid>true</show_grid>
+      <visible>true</visible>
+    </x_axis>
+    <y_axes>
+      <y_axis>
+        <title>Position [mm]</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>-10.0</minimum>
+        <maximum>10.0</maximum>
+        <show_grid>true</show_grid>
+        <visible>true</visible>
+        <on_right>false</on_right>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>X</name>
+        <x_pv>$(P):PLOT:live_s</x_pv>
+        <y_pv>$(P):PLOT:live_x</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="214" green="60" blue="50"/>
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>2</point_type>
+        <point_size>12</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>Y</name>
+        <x_pv>$(P):PLOT:live_s</x_pv>
+        <y_pv>$(P):PLOT:live_y</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="45" green="105" blue="190"/>
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>1</point_type>
+        <point_size>10</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>X last measured</name>
+        <x_pv>$(P):PLOT:last_s</x_pv>
+        <y_pv>$(P):PLOT:last_x</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="226" green="140" blue="132"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>2</line_style>
+        <point_type>2</point_type>
+        <point_size>8</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>Y last measured</name>
+        <x_pv>$(P):PLOT:last_s</x_pv>
+        <y_pv>$(P):PLOT:last_y</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="130" green="165" blue="215"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>2</line_style>
+        <point_type>1</point_type>
+        <point_size>8</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>X average</name>
+        <x_pv>$(P):PLOT:avg_s</x_pv>
+        <y_pv>$(P):PLOT:avg_x</y_pv>
+        <err_pv>$(P):PLOT:std_x</err_pv>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="240" green="140" blue="40"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>0</line_style>
+        <point_type>4</point_type>
+        <point_size>9</point_size>
+        <visible>false</visible>
+      </trace>
+      <trace>
+        <name>Y average</name>
+        <x_pv>$(P):PLOT:avg_s</x_pv>
+        <y_pv>$(P):PLOT:avg_y</y_pv>
+        <err_pv>$(P):PLOT:std_y</err_pv>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="0" green="150" blue="170"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>0</line_style>
+        <point_type>4</point_type>
+        <point_size>9</point_size>
+        <visible>false</visible>
+      </trace>
+      <trace>
+        <name>X stored</name>
+        <x_pv>$(P):coord</x_pv>
+        <y_pv>loc://stored_x&lt;VDoubleArray&gt;(0)</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="120" green="40" blue="40"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>1</line_style>
+        <point_type>3</point_type>
+        <point_size>9</point_size>
+        <visible>false</visible>
+      </trace>
+      <trace>
+        <name>Y stored</name>
+        <x_pv>$(P):coord</x_pv>
+        <y_pv>loc://stored_y&lt;VDoubleArray&gt;(0)</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="20" green="50" blue="110"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>1</line_style>
+        <point_type>3</point_type>
+        <point_size>9</point_size>
+        <visible>false</visible>
+      </trace>
+      <trace>
+        <name>X to save</name>
+        <x_pv>$(P):coord</x_pv>
+        <y_pv>$(P):x</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="214" green="60" blue="50"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>0</line_style>
+        <point_type>0</point_type>
+        <point_size>1</point_size>
+        <visible>false</visible>
+      </trace>
+      <trace>
+        <name>Y to save</name>
+        <x_pv>$(P):coord</x_pv>
+        <y_pv>$(P):y</y_pv>
+        <err_pv/>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="45" green="105" blue="190"/>
+        </color>
+        <line_width>1</line_width>
+        <line_style>0</line_style>
+        <point_type>0</point_type>
+        <point_size>1</point_size>
+        <visible>false</visible>
+      </trace>
+    </traces>
+    <rules>
+      <rule name="trace 0" prop_id="traces[0].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_live&lt;VLong&gt;(1)</pv_name>
+      </rule>
+      <rule name="trace 1" prop_id="traces[1].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_live&lt;VLong&gt;(1)</pv_name>
+      </rule>
+      <rule name="trace 2" prop_id="traces[2].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_last&lt;VLong&gt;(1)</pv_name>
+      </rule>
+      <rule name="trace 3" prop_id="traces[3].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_last&lt;VLong&gt;(1)</pv_name>
+      </rule>
+      <rule name="trace 4" prop_id="traces[4].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_avg&lt;VLong&gt;(0)</pv_name>
+      </rule>
+      <rule name="trace 5" prop_id="traces[5].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_avg&lt;VLong&gt;(0)</pv_name>
+      </rule>
+      <rule name="trace 6" prop_id="traces[6].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_stored&lt;VLong&gt;(0)</pv_name>
+      </rule>
+      <rule name="trace 7" prop_id="traces[7].visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 == 0">
+          <value>false</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_stored&lt;VLong&gt;(0)</pv_name>
+      </rule>
+      <rule name="zone minimum" prop_id="x_axis.minimum" out_exp="false">
+        <exp bool_exp="pvInt0 == 0">
+          <value>0.0</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 1">
+          <value>0.0</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 2">
+          <value>1.57</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 3">
+          <value>4.85</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 4">
+          <value>8.2</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_zone&lt;VEnum&gt;(0,"All","M1","M2","M3","M4")</pv_name>
+      </rule>
+      <rule name="zone maximum" prop_id="x_axis.maximum" out_exp="false">
+        <exp bool_exp="pvInt0 == 0">
+          <value>13.5</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 1">
+          <value>1.57</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 2">
+          <value>4.85</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 3">
+          <value>8.2</value>
+        </exp>
+        <exp bool_exp="pvInt0 == 4">
+          <value>13.4</value>
+        </exp>
+        <pv_name>loc://$(DID)orbit_zone&lt;VEnum&gt;(0,"All","M1","M2","M3","M4")</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>View panel</name>
+    <x>980</x>
+    <y>402</y>
+    <width>290</width>
+    <height>190</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>View title</name>
+    <x>992</x>
+    <y>408</y>
+    <width>120</width>
+    <height>22</height>
+    <text>View</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Zone label</name>
+    <x>992</x>
+    <y>434</y>
+    <width>50</width>
+    <height>28</height>
+    <text>Zone</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13"/>
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Zone</name>
+    <x>1042</x>
+    <y>434</y>
+    <width>212</width>
+    <height>28</height>
+    <pv_name>loc://$(DID)orbit_zone&lt;VEnum&gt;(0,"All","M1","M2","M3","M4")</pv_name>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Live X and Y</name>
+    <x>992</x>
+    <y>470</y>
+    <width>266</width>
+    <height>24</height>
+    <pv_name>loc://$(DID)orbit_live&lt;VLong&gt;(1)</pv_name>
+    <label>Live X and Y</label>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Last measured (kept without beam)</name>
+    <x>992</x>
+    <y>498</y>
+    <width>266</width>
+    <height>24</height>
+    <pv_name>loc://$(DID)orbit_last&lt;VLong&gt;(1)</pv_name>
+    <label>Last measured (kept without beam)</label>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Average and spread</name>
+    <x>992</x>
+    <y>526</y>
+    <width>266</width>
+    <height>24</height>
+    <pv_name>loc://$(DID)orbit_avg&lt;VLong&gt;(0)</pv_name>
+    <label>Average and spread</label>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Stored trajectory</name>
+    <x>992</x>
+    <y>554</y>
+    <width>266</width>
+    <height>24</height>
+    <pv_name>loc://$(DID)orbit_stored&lt;VLong&gt;(0)</pv_name>
+    <label>Stored trajectory</label>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>File panel</name>
+    <x>980</x>
+    <y>602</y>
+    <width>290</width>
+    <height>248</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210"/>
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255"/>
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Save title</name>
+    <x>992</x>
+    <y>608</y>
+    <width>200</width>
+    <height>22</height>
+    <text>Save trajectory</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>file_path_save</name>
+    <x>992</x>
+    <y>634</y>
+    <width>228</width>
+    <height>26</height>
+    <pv_name>loc://file_path_save("$(SDIRPATH)")</pv_name>
+    <tooltip>Folder</tooltip>
+  </widget>
+  <widget type="fileselector" version="2.0.0">
+    <name>Folder</name>
+    <x>1224</x>
+    <y>632</y>
+    <width>34</width>
+    <height>30</height>
+    <pv_name>loc://file_path_save("$(SDIRPATH)")</pv_name>
+    <component>1</component>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Filename Save</name>
+    <x>992</x>
+    <y>664</y>
+    <width>160</width>
+    <height>26</height>
+    <pv_name>loc://saveFile("eli-orbit.txt")</pv_name>
+    <tooltip>File name: press Enter after a change</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Save</name>
+    <x>1158</x>
+    <y>664</y>
+    <width>100</width>
+    <height>26</height>
+    <text>Save</text>
+    <actions>
+      <action type="execute">
+        <description>Save</description>
+        <script file="../../epik8s-opi/unibpm-opi/scripts/SaveToFileSingle.py"/>
+      </action>
+    </actions>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Load title</name>
+    <x>992</x>
+    <y>708</y>
+    <width>200</width>
+    <height>22</height>
+    <text>Load trajectory</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14"/>
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52"/>
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>file_path</name>
+    <x>992</x>
+    <y>734</y>
+    <width>228</width>
+    <height>26</height>
+    <pv_name>loc://file_path("$(DIRPATH)")</pv_name>
+    <tooltip>File</tooltip>
+  </widget>
+  <widget type="fileselector" version="2.0.0">
+    <name>File</name>
+    <x>1224</x>
+    <y>732</y>
+    <width>34</width>
+    <height>30</height>
+    <pv_name>loc://file_path("$(DIRPATH)")</pv_name>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Load</name>
+    <x>1158</x>
+    <y>766</y>
+    <width>100</width>
+    <height>26</height>
+    <text>Load</text>
+    <actions>
+      <action type="execute">
+        <description>Load</description>
+        <script file="../../epik8s-opi/unibpm-opi/scripts/LoadFromFileSingle.py"/>
+      </action>
+    </actions>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AcquiredDate</name>
+    <x>992</x>
+    <y>798</y>
+    <width>266</width>
+    <height>44</height>
+    <pv_name>loc://acquired_date("")</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="12"/>
+    </font>
+    <transparent>true</transparent>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Check Box X Stored</name>
+    <x>980</x>
+    <y>402</y>
+    <width>10</width>
+    <height>10</height>
+    <visible>false</visible>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Check Box Y Stored</name>
+    <x>980</x>
+    <y>402</y>
+    <width>10</width>
+    <height>10</height>
+    <visible>false</visible>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Check Box X Difference</name>
+    <x>980</x>
+    <y>402</y>
+    <width>10</width>
+    <height>10</height>
+    <visible>false</visible>
+  </widget>
+  <widget type="checkbox" version="2.0.0">
+    <name>Check Box Y Difference</name>
+    <x>980</x>
+    <y>402</y>
+    <width>10</width>
+    <height>10</height>
+    <visible>false</visible>
+  </widget>
+</display>
