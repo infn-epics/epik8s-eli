@@ -1302,6 +1302,11 @@ epicsConfiguration:
                 value: "5.04"
               - name: "AI0:BASELINE_ENBL"
                 value: "1"
+              # must stay last: the digitizer only reads range and sampling rate when it is switched on
+              - name: "MSGS"
+                value: "OFF"
+              - name: "MSGS"
+                value: "ON"
           - name: "DIA:FCT02"
             devtype: "m9210"
             dev: "PCI::INSTR1"
@@ -1327,6 +1332,11 @@ epicsConfiguration:
                 value: "540"
               - name: "K_OFFSET_CALC"
                 value: "10"
+              # must stay last: the digitizer only reads range and sampling rate when it is switched on
+              - name: "MSGS"
+                value: "OFF"
+              - name: "MSGS"
+                value: "ON"
           - name: "TIM:EVR-BPMCAM"
             devtype: evr230
             event_counters: [1]
