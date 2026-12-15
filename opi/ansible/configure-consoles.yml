@@ -48,6 +48,10 @@
             path: /epik8s_data/config
             mountPath: /nfs/config
 
+        ## ELI local NTP server
+        ntpServers:
+          - "10.13.200.4"
+
         dnsnames:
           - name: "eli-docs.int.eli-np.ro"
             ip: 10.16.4.200
