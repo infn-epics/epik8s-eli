@@ -186,6 +186,10 @@ aiPlatform:
       annotations:
         cert-manager.io/cluster-issuer: eli-internal-ca
         haproxy-ingress.github.io/ssl-redirect: "true"
+        ## Chat's server-sent events: HAProxy's default server timeout is 50 s,
+        ## and the model can be silent longer while it writes a long tool call.
+        haproxy-ingress.github.io/timeout-server: "600s"
+        haproxy-ingress.github.io/timeout-tunnel: "600s"
       hosts:
         - host: argus.srv.int.eli-np.ro
           paths:
