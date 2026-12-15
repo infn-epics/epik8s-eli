@@ -1,0 +1,21 @@
+# Camera network for the IOC pods (net1).
+# - whereabouts: cluster-wide address allocation (host-local gave the same address on different nodes)
+# - tuning: the nodes' own addresses are in 10.16.4.0/23 too, so with strict rp_filter the pod
+#   drops the node's ARP requests on eth0 and becomes unreachable from the gateways
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: multus-secondary-net
+  namespace: eli
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "multus-secondary-net",
+      "plugins": [
+        { "type": "macvlan", "master": "enp65s0f3", "mode": "bridge",
+          "ipam": { "type": "whereabouts", "range": "10.16.4.0/23",
+                    "range_start": "10.16.5.120", "range_end": "10.16.5.150" } },
+        { "type": "tuning", "sysctl": { "net.ipv4.conf.eth0.rp_filter": "2" } }
+      ]
+    }
