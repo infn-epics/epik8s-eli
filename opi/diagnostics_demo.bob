@@ -219,19 +219,18 @@
             </widget>
           </widget>
           <widget type="action_button" version="3.0.0">
-            <name>cameraInterfaceBase_2</name>
+            <name>Action Button_BeamImageCamera</name>
             <actions>
               <action type="open_display">
-                <file>epik8s-opi/unicam-opi-v2/CameraV2.bob</file>
+                <file>diag/beam-image/beam-image.bob</file>
                 <macros>
-                  <DEVICE>LEL</DEVICE>
                   <CONFFILE>../../../deploy/values.yaml</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Camera2 Screen APP</description>
+                <description>Beam image: real and virtual</description>
               </action>
             </actions>
-            <text>CAMERA2 Screen</text>
+            <text>Beam image</text>
             <x>342</x>
             <y>58</y>
             <width>190</width>
