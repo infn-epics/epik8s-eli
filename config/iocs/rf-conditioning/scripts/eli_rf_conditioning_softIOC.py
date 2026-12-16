@@ -2,15 +2,19 @@ from softioc import softioc, builder
 import json
 import argparse
 import cothread
-from cothread.catools import caget, caput
+from cothread.catools import caget, caput, FORMAT_TIME
 import time
 import os
 
+from vacuum_guard import VacuumGuard
+
+INVALID_ALARM = 3
+
 def safe_caget(pv, timeout=0.3):
     try:
-        return caget(pv, timeout=timeout)
+        return caget(pv, timeout=timeout, format=FORMAT_TIME)
     except Exception as e:
-        pumps_status.set(f"[WARNING] caget failed for {pv}: {e}")
+        print(f"caget failed for {pv}: {e}", flush=True)    # PUMPS_STATUS is set by the caller
         return None
 
 # ============================================================================
@@ -61,12 +65,9 @@ def main(prefix_rf_conditioning: str, prefix_LLRF: str):
     last_wf_sel = None
     wf_intlk_holdoff_s = 10.0
     wf_intlk_time = None
-    missing_counts = [0] * len(vacuum_pumps.get())
-    MAX_MISSING = 50   # 5 secondi
+    vacuum = VacuumGuard(len(vacuum_pumps.get()))
 
     while True:
-        all_pumps_ok = True 
-
         # --- Waveform interlock hold-off timer management
         if wf_intlk_time is not None:
             elapsed = time.time() - wf_intlk_time
@@ -96,49 +97,37 @@ def main(prefix_rf_conditioning: str, prefix_LLRF: str):
         if conditioning_status.get():
             wf_min_valid_amp = caget(prefix_LLRF + ":vm:dsp:sp_amp:power") * 0.5
 
-            # Check vacuum status across all pump stations
-            vac_id_trigger = 0
-            vac_id_reenable = 0
-
+            # Check vacuum status across all pump stations (rules in vacuum_guard.py)
+            missing_pv = None
             for i in range(len(vacuum_pumps.get())):
-
                 pv_name = prefix_pumps.get()[i] + vacuum_pumps.get()[i] + suffix_pumps.get()[i]
                 pv_val = safe_caget(pv_name)
-
+                tsh = vacuum_tsh.get()[i]
                 if pv_val is None:
-                    missing_counts[i] += 1
-                    pumps_status.set(f"[WARNING] {pv_name} ({missing_counts[i]}) missing")
-                    all_pumps_ok = False  # found a problem
-                    if missing_counts[i] < MAX_MISSING:
-                        continue
-                    else:
-                        pumps_status.set(f"[ERROR] {pv_name} disconnected")
-                        vac_id_trigger = i + 1
-                        continue
+                    missing_pv = pv_name
+                    vacuum.update(i, None, False, None, tsh, tsh * vac_threshold_reenable.get(), time.time())
                 else:
-                    missing_counts[i] = 0
+                    vacuum.update(i, float(pv_val), pv_val.severity < INVALID_ALARM, pv_val.timestamp,
+                                  tsh, tsh * vac_threshold_reenable.get(), time.time())
 
-                if pv_val > 0.01:
-                    all_pumps_ok = False  # consider nominal >0.01 as "not fully ready" if needed
-                    continue
-                if pv_val > vacuum_tsh.get()[i]:
-                    vac_id_trigger = i + 1
-                    all_pumps_ok = False
-                elif pv_val > vacuum_tsh.get()[i] * vac_threshold_reenable.get():
-                    vac_id_reenable = i + 1
-                    all_pumps_ok = False
-
-            # at the very end of the same loop
-            if all_pumps_ok:
+            vac_trip, vac_doubtful = vacuum.trip, vacuum.doubtful
+            # 39 characters at most: an EPICS string
+            if vac_trip is not None:
+                pumps_status.set(f"[ERROR] {vacuum_pumps.get()[vac_trip]} {vacuum.pumps[vac_trip].reason}"[:39])
+            elif vac_doubtful is not None:
+                pumps_status.set(f"[WARNING] {vacuum_pumps.get()[vac_doubtful]} very high?"[:39])
+            elif missing_pv is not None:
+                pumps_status.set(f"[WARNING] {missing_pv} missing"[:39])
+            else:
                 pumps_status.set("All pumps connected")
 
             # Trigger vacuum interlock when pressure exceeds threshold
-            if vac_id_trigger != 0 and not vacuum_over_tsh:
+            if vac_trip is not None and not vacuum_over_tsh:
                 power_raise_status.set(0)
                 llrf_fbk_level = caget(prefix_LLRF + ":vm:dsp:sp_amp:power")
                 caput(prefix_LLRF + ":app:rf_ctrl", "0")
                 conditioning_setpoint.set(llrf_fbk_level * 1e-6 * intlk_hysteresis.get())
-                last_intlk_source.set(vacuum_pumps.get()[vac_id_trigger - 1])
+                last_intlk_source.set(vacuum_pumps.get()[vac_trip])
                 last_intlk_datetime.set(str(time.time()))
 
                 # Reset waveform mask to prevent contamination of vacuum interlock record
@@ -146,9 +135,9 @@ def main(prefix_rf_conditioning: str, prefix_LLRF: str):
                 wf_interlock.set(0)
                 vacuum_over_tsh = True
 
-            # Re-enable RF when pressure returns below hysteresis threshold
-            elif vac_id_trigger == 0 and vacuum_over_tsh:
-                if vac_id_reenable == 0:
+            # Re-enable RF when every pump is confirmed below its hysteresis threshold
+            elif vac_trip is None and vacuum_over_tsh:
+                if vacuum.may_reenable:
                     power_raise_status.set(1)
                     caput(prefix_LLRF + ":vm:dsp:sp_amp:power", str(conditioning_setpoint.get() * 1e6))
                     caput(prefix_LLRF + ":app:rf_ctrl", "1")
@@ -159,7 +148,7 @@ def main(prefix_rf_conditioning: str, prefix_LLRF: str):
             step = power_raise_step.get() * 1e3
             target = conditioning_target.get() * 1e6
 
-            if power_raise_status.get() and current < target:
+            if power_raise_status.get() and current < target and vac_doubtful is None:
 
                 if (raise_count.get() % (power_raise_wait.get() * 600) == 0 and raise_count.get() != 0):
 
