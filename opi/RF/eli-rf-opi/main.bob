@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2026-02-20 14:14:43 by beatr-->
+<!--Saved on 2026-12-16 09:45:34 by beatr-->
 <display version="2.0.0">
   <name>Display</name>
   <width>2404</width>
@@ -298,7 +298,7 @@ if value == 0:
           <ph_average>ph_average:LLRF1</ph_average>
           <stdev_mask>stdev_mask:LLRF1</stdev_mask>
           <phase_mask>phase_mask:LLRF1</phase_mask>
-          <ch_vswr>ch6</ch_vswr>
+          <ch_vswr>ch4</ch_vswr>
           <boolean_decrease_power>boolean_decrease_power:LLRF1</boolean_decrease_power>
           <ch_VM>ch8</ch_VM>
           <NAME>LLRF1</NAME>
@@ -1148,7 +1148,7 @@ if value == 0:
           <ph_average>ph_average:LLRF3</ph_average>
           <stdev_mask>stdev_mask:LLRF3</stdev_mask>
           <phase_mask>phase_mask:LLRF3</phase_mask>
-          <ch_vswr>ch6</ch_vswr>
+          <ch_vswr>ch4</ch_vswr>
           <boolean_decrease_power>boolean_decrease_power:LLRF3</boolean_decrease_power>
           <ch_VM>ch8</ch_VM>
           <NAME>LLRF3</NAME>
@@ -1573,7 +1573,7 @@ if value=="Off":
           <ph_average>ph_average:LLRF4</ph_average>
           <stdev_mask>stdev_mask:LLRF4</stdev_mask>
           <phase_mask>phase_mask:LLRF4</phase_mask>
-          <ch_vswr>ch6</ch_vswr>
+          <ch_vswr>ch4</ch_vswr>
           <boolean_decrease_power>boolean_decrease_power:LLRF4</boolean_decrease_power>
           <ch_VM>ch8</ch_VM>
           <NAME>LLRF4</NAME>
