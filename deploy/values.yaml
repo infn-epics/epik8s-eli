@@ -396,10 +396,10 @@ epicsConfiguration:
       mongodb: "eli-ologAttachments"
       disable: false ##
       usegateway: true
-      # ELI's Keycloak: ARGUS saves snapshots as the signed-in person. Anyone with an account there can write. The
-      # other logins (Phoebus) stay as they are. After the Keycloak certificate is renewed, restart the service.
+      # ELI's Keycloak, for ARGUS to save snapshots as the signed-in person. Off: with it on, the service answers 500 to
+      # every save with a username and password (Phoebus). Turn it on only with an image where both logins work.
       oauth2:
-        enabled: true
+        enabled: false
         issueUri: "https://keycloak.srv.int.eli-np.ro/realms/epik8s"
         claimsName: "preferred_username"
 
