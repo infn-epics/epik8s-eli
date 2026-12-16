@@ -367,10 +367,11 @@ epicsConfiguration:
         origins: "http://eli-webolog.srv.int.eli-np.ro"
       user: epics
       password: epics
-      # ELI's Keycloak: ARGUS reads and writes the logbook as the signed-in person. Basic-auth accounts stay as they are.
+      # ELI's Keycloak, for ARGUS to use the logbook as the signed-in person. Off: when on, this Olog build ignores the
+      # login sessions of the web logbook (403 on the entries). Turn on once Olog accepts both.
       # trustIssuer: its certificate is from ELI's internal CA; after its renewal, restart Olog.
       oauth2:
-        enabled: true
+        enabled: false
         issueUri: "https://keycloak.srv.int.eli-np.ro/realms/epik8s"
         claimsName: "preferred_username"
         trustIssuer: true
