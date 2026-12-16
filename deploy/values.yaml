@@ -28,6 +28,12 @@ iocDefaults:
     devgroup: diag
     image: ghcr.io/infn-epics/bpm-orbit:0.1.1
     start: pyioc-run
+  beamimage: ## Python IOC, see https://github.com/infn-epics/epik8s-pyioc
+    charturl: 'https://github.com/infn-epics/ioc-chart.git'
+    devtype: beamimage
+    devgroup: diag
+    image: ghcr.io/infn-epics/beam-image:0.1.0
+    start: pyioc-run
   adcamera:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devgroup: cam
@@ -634,6 +640,16 @@ epicsConfiguration:
         - {name: BPM03, pv: "LEL:DIA:BPM01:BPM03", zone: M4, s: 8.636}
         - {name: BPM04, pv: "LEL:DIA:BPM01:BPM04", zone: M4, s: 11.176}
         - {name: BPM05, pv: "LEL:DIA:BPM02:BPM05", zone: M4, s: 12.522}
+
+    beamimage: ## real and virtual beam image, reads the cameras only: https://github.com/infn-epics/beam-image
+      name: "beamimage"
+      devtype: beamimage
+      iocprefix: "LEL:BEAM"
+      autosync: false ## restart automatically on changes
+      usegateway: false
+      devices:
+        ## aperture [px]: inside the bright ring of the screen, from the image of 16 Dec 2026
+        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 596, aperture_r: 500}
 
     # camerasim:
     #   name: "camerasim"
