@@ -45,6 +45,11 @@ interfaces:
     acquiring: "{pv}:Acquire_RBV"
     frame_rate: "{pv}:ArrayRate_RBV"
     exposure: "{pv}:AcquireTime_RBV"
+    total: "{pv}:Stats1:Total_RBV"            # sum of the image
+    centroid_x: "{pv}:Stats1:CentroidX_RBV"   # px; 0 while the camera's ComputeCentroid is off
+    centroid_y: "{pv}:Stats1:CentroidY_RBV"
+    sigma_x: "{pv}:Stats1:SigmaX_RBV"
+    sigma_y: "{pv}:Stats1:SigmaY_RBV"
   vacuum:                 # agilent xgs600 gauges and 4uhv ion pumps
     pressure: "{pv}:PRES_RB"
   chiller:                # smc; the polyscience one has the same PVs
@@ -120,6 +125,7 @@ key_pvs:
   beam_on:
     pv: LEL:ORBIT:NACQ                  # BPMs acquiring, 0 to 5
     above: 1
+    s: 1.499                            # BPM01, the first one: not counted while SCN01 is in
   charge: [LEL:DIA:FCT01:AI0:CHARGE_FINAL, LEL:DIA:FCT02:AI0:CHARGE_FINAL]   # pC, per shot at 10 Hz
   energy: LEL:CALC:ENERGY:E_KIN         # MeV, from the dipole current: meaningful only with beam on the dump line
   orbit:
@@ -129,6 +135,32 @@ key_pvs:
     modulators: RUF-MPS-A-001:ILK:MOD
     vacuum_corridor: RUF-MPS-A-001:ILK:VAC_COR
     vacuum_roof: RUF-MPS-A-001:ILK:VAC_RUF
+
+# A screen in the beam makes its camera the measurement, and nothing after it sees the beam: each camera
+# counts only while its screen is in and none before it is, each reading only while no screen before it is in.
+# Order and s (m from the cathode) from mad-x/eli_linac_approx.madx.
+screens:
+  inserted: high_limit                  # confirm: switch .HLS (about 3.51e6 steps) = in the beam,
+  extracted: low_limit                  #          .LLS (0 steps) = out. Neither = moving, still in the way
+  line:
+    - {motor: "SCN01:MOT01", camera: "SCN01:CAM01", s: 1.270}
+    - {motor: "SCN02:MOT01", camera: "SCN02:CAM01", s: 4.953}
+    - {motor: "SCN03:MOT01", camera: "SCN03:CAM01", s: 8.865}
+    - {motor: "SCN04:MOT01", camera: "SCN04:CAM01", s: 10.973}
+    - {motor: "SCN05:MOT01", camera: "SCN05:CAM01", s: 12.725}
+    - {motor: "SCN06:MOT01", camera: "SCN06:CAM01", s: 14.618}   # after DIP01, on the dump line
+    - {motor: "SCN07:MOT01", camera: "SCN07:CAM01"}              # confirm: position unknown, so it masks nothing
+  readings:                             # the BPMs publish nm; FCT01 and FCT02 to add once their positions are known
+    - {name: BPM01 x, pv: "LEL:DIA:BPM01:BPM01:spe.x", s: 1.499, scale: 1.0e-6, unit: mm}
+    - {name: BPM01 y, pv: "LEL:DIA:BPM01:BPM01:spe.y", s: 1.499, scale: 1.0e-6, unit: mm}
+    - {name: BPM02 x, pv: "LEL:DIA:BPM01:BPM02:spe.x", s: 5.334, scale: 1.0e-6, unit: mm}
+    - {name: BPM02 y, pv: "LEL:DIA:BPM01:BPM02:spe.y", s: 5.334, scale: 1.0e-6, unit: mm}
+    - {name: BPM03 x, pv: "LEL:DIA:BPM01:BPM03:spe.x", s: 8.636, scale: 1.0e-6, unit: mm}
+    - {name: BPM03 y, pv: "LEL:DIA:BPM01:BPM03:spe.y", s: 8.636, scale: 1.0e-6, unit: mm}
+    - {name: BPM04 x, pv: "LEL:DIA:BPM01:BPM04:spe.x", s: 11.176, scale: 1.0e-6, unit: mm}
+    - {name: BPM04 y, pv: "LEL:DIA:BPM01:BPM04:spe.y", s: 11.176, scale: 1.0e-6, unit: mm}
+    - {name: BPM05 x, pv: "LEL:DIA:BPM02:BPM05:spe.x", s: 12.522, scale: 1.0e-6, unit: mm}
+    - {name: BPM05 y, pv: "LEL:DIA:BPM02:BPM05:spe.y", s: 12.522, scale: 1.0e-6, unit: mm}
 
 # Four RF lines, one LLRF, one modulator and one conditioning IOC each. LLRF to line is from the
 # conditioning IOCs of values.yaml (gun, s1, s2, c1); MODn = LLRFn as drawn in opi/RF/eli-rf-opi/main.bob.

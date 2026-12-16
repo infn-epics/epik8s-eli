@@ -347,6 +347,13 @@ epicsConfiguration:
         image: "ghcr.io/infn-epics/org-phoebus-service-olog:infn-2026-10"
         # Every signed-in user (here the basic-auth account) reads and writes every logbook
         authenticatedPermissions: "READ,WRITE"
+        # Robot account of the ARGUS daily report. Only the bcrypt hash is here; the password is in the
+        # Secret argus-olog-report (namespace ai-platform).
+        extraUsers:
+          - uid: argus
+            passwordHash: "$2b$12$.YAGd4raphW2EQ2xwAX1pe9/uXUjaUdKC5riRjnoGMhSrRP7Q9446"
+            description: ARGUS automatic reports
+            groups: [olog-logs]
       service:
         loglevel: "DEBUG"
       cors:

@@ -330,6 +330,10 @@ aiPlatform:
           title: "ELI ARGUS"
           description: "ARGUS for ELI: live PVs, archiver, ChannelFinder, Olog, IOCs and the deploy YAML."
           argusMcp:
+            ## Yesterday's operations report (deploy/argus-report.yaml), posted to Olog at 01:30 UTC as the
+            ## robot account of the Secret argus-olog-report (username, password); user in deploy/values.yaml.
+            dailyReport:
+              enabled: true
             backends:
               epics: {caAddrList: "gateway.eli.svc.cluster.local", caAutoAddrList: false, pvaAddrList: "pvagateway.eli.svc.cluster.local"}
               kubernetes: {namespaceDefault: "eli"}
