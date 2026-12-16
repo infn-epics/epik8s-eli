@@ -1,0 +1,246 @@
+# ARGUS beamline description for ELI-NP: first approximation, 2026-12-16.
+#
+# Drafted from deploy/values.yaml, the IOC templates and the Phoebus screens, and checked on the
+# live PVs and the archiver (run of 2026-12-15). To be reviewed with the operators: every
+# "confirm:" comment marks a guess.
+#
+# The device inventory stays in values.yaml. This file only says how to read and judge
+# each class of device (rules), plus what values.yaml does not know: paths, the RF and
+# timing settings and the key PVs of the machine. A device added to values.yaml is picked
+# up by its group's rule without editing this file.
+
+version: 1
+beamline: ELI
+namespace: eli
+values_files: [deploy/values.yaml]
+# No schedule: a report every day. To skip weekends: schedule: {days: [mon, tue, wed, thu, fri]}
+logbooks:
+  read: [operations]      # confirm: the logbook names of the ELI Olog
+  report: TEST            # move to operations after the trial period
+
+# PV fields per device class. {pv} = iocprefix[:iocroot]:device as built from values.yaml.
+interfaces:
+  magnet:                 # common to sigmaphi (solenoids, quadrupoles, dipole) and bilt-itest (correctors)
+    readback: "{pv}:CURRENT_RB"
+    setpoint: "{pv}:CURRENT_SP"
+    state: "{pv}:STATE_RB"
+    state_setpoint: "{pv}:STATE_SP"
+  modulator:              # ScandiNova. Its state and interlock are in rf.stations below
+    setpoint: "{pv}:CCPS:V_SP"               # V, charging voltage
+    readback: "{pv}:CCPS1:VOLT_RB"           # V
+    pulse_voltage: "{pv}:PLS:VOLT_RB"        # kV
+    pulse_current: "{pv}:PLS:CURR_RB"        # A
+    pulse_width: "{pv}:PLS:WDTH_RB"          # us
+    repetition_rate: "{pv}:PLS:REPR_RB"      # Hz
+    filament_current: "{pv}:FILPS:CURR_RB"   # A
+    klystron_ion_pump: "{pv}:IONPMP:R_RB"    # nA, warning 8000, alarm 9000 (values.yaml)
+    oil_temperature: "{pv}:OIL:TEMP_RB"      # C
+  motor:                  # EPICS motor record (technosoft)
+    readback: "{pv}.RBV"
+    setpoint: "{pv}.VAL"
+    done_moving: "{pv}.DMOV"
+    high_limit: "{pv}.HLS"
+    low_limit: "{pv}.LLS"
+  camera:                 # areaDetector
+    acquiring: "{pv}:Acquire_RBV"
+    frame_rate: "{pv}:ArrayRate_RBV"
+    exposure: "{pv}:AcquireTime_RBV"
+  vacuum:                 # agilent xgs600 gauges and 4uhv ion pumps
+    pressure: "{pv}:PRES_RB"
+  chiller:                # smc; the polyscience one has the same PVs
+    state: "{pv}:STATE_RB"
+    temperature: "{pv}:TEMP_RB"
+    alarm: "{pv}:STATUS:ALARM"
+    warning: "{pv}:STATUS:WARN"
+
+# Device names are <type><nn>[:<part>], e.g. HCOR01, SOL02:COIL0103, MOD01.
+naming:
+  pattern: '^(?P<type>[A-Z]+)\d'
+
+groups:
+  magnets:
+    select: {devgroup: mag}
+    interface: magnet
+    function_from: type
+    functions:
+      SOL: solenoid
+      HCOR: horizontal corrector
+      VCOR: vertical corrector
+      QUAD: quadrupole
+      DIP: dipole
+    checks:
+      state_changes: true               # on, off, fault, with time
+      setpoint_changes: true            # what changed and when: working point changes
+      readback_vs_setpoint: {abs: 0.05, rel: 0.005}   # A; confirm per supply type
+    working_point: true                 # snapshot of all setpoints at start and end of day
+
+  modulators:
+    select: {devgroup: modulator}
+    interface: modulator
+    function_from: type
+    functions: {MOD: klystron modulator}
+    checks: {setpoint_changes: true, interlocks: true}
+    working_point: true
+
+  motors:                 # screens
+    select: {devgroup: mot}
+    interface: motor
+    function_from: type
+    functions: {SCN: screen}
+    checks:
+      moves: true
+      stuck: {not_done_for_s: 300}
+      limit_switches: true
+
+  cameras:                # cameras of the same screens
+    select: {devgroup: cam, exclude_devtype: [camerasim]}
+    interface: camera
+    checks:
+      acquiring_time: true
+      frame_rate_drop: {below_fraction_of_median: 0.5}
+
+  # Off until fixed: PRES_RB sometimes loses its exponent (8.7e-10 arrives as 8.7, in alarm) and the
+  # report does not skip such samples, so most of the table would be false. Checked on 2026-12-15.
+  # vacuum:
+  #   select: {devgroup: vac}
+  #   interface: vacuum
+  #   checks: {max_pressure: true, spikes: {factor_over_baseline: 10}}
+
+  chillers:
+    select: {devgroup: cool}
+    interface: chiller
+    checks: {alarms: true, state_changes: true}
+
+# What values.yaml does not know.
+
+key_pvs:
+  # Beam is when at least one BPM measures a position. Not the charge: it is negative at ELI (-80 to
+  # -250 pC on FCT01 on 2026-12-15) and the report only knows "above". A BPM needs its ADC peak above
+  # its threshold, so weak beam is missed.
+  beam_on:
+    pv: LEL:ORBIT:NACQ                  # BPMs acquiring, 0 to 5
+    above: 1
+  charge: [LEL:DIA:FCT01:AI0:CHARGE_FINAL, LEL:DIA:FCT02:AI0:CHARGE_FINAL]   # pC, per shot at 10 Hz
+  energy: LEL:CALC:ENERGY:E_KIN         # MeV, from the dipole current: meaningful only with beam on the dump line
+  orbit:
+    trigger_rate: LEL:ORBIT:TRIG_RATE   # Hz
+  machine_protection:                   # interlock words (bits); confirm the polarity before making them a trip
+    llrf: RUF-MPS-A-001:ILK:LLRF
+    modulators: RUF-MPS-A-001:ILK:MOD
+    vacuum_corridor: RUF-MPS-A-001:ILK:VAC_COR
+    vacuum_roof: RUF-MPS-A-001:ILK:VAC_RUF
+
+# Four RF lines, one LLRF, one modulator and one conditioning IOC each. LLRF to line is from the
+# conditioning IOCs of values.yaml (gun, s1, s2, c1); MODn = LLRFn as drawn in opi/RF/eli-rf-opi/main.bob.
+rf:
+  stations:
+    LLRF01 (gun):
+      rf_on: LEL-RF-LLRF01:app:rf_ctrl
+      interlock: LEL-RF-LLRF01:app:interlock:state
+      power_setpoint: LEL-RF-LLRF01:vm:dsp:sp_amp:power
+      phase_setpoint: LEL-RF-LLRF01:vm:dsp:sp_ph:phase
+    LLRF02 (S1):
+      rf_on: LEL-RF-LLRF02:app:rf_ctrl
+      interlock: LEL-RF-LLRF02:app:interlock:state
+      power_setpoint: LEL-RF-LLRF02:vm:dsp:sp_amp:power
+      phase_setpoint: LEL-RF-LLRF02:vm:dsp:sp_ph:phase
+    LLRF03 (S2):
+      rf_on: LEL-RF-LLRF03:app:rf_ctrl
+      interlock: LEL-RF-LLRF03:app:interlock:state
+      power_setpoint: LEL-RF-LLRF03:vm:dsp:sp_amp:power
+      phase_setpoint: LEL-RF-LLRF03:vm:dsp:sp_ph:phase
+    LLRF04 (C1):
+      rf_on: LEL-RF-LLRF04:app:rf_ctrl
+      interlock: LEL-RF-LLRF04:app:interlock:state
+      power_setpoint: LEL-RF-LLRF04:vm:dsp:sp_amp:power
+      phase_setpoint: LEL-RF-LLRF04:vm:dsp:sp_ph:phase
+    # The modulators are listed as stations because the report has no modulator table yet: the "RF on"
+    # column is the share of the day in each state, the interlock is the high-voltage one.
+    # States as archived (mbbi index): 0 Error, 1 Initialize, 2 Off, 3 StandByInterlock,
+    # 4 StandByOffRequested, 5 StandByOnRequested, 6 StandBy, 7 HvInterlock, 8 HvOffRequested,
+    # 9 HvOnRequested, 10 Hv, 11 TrigInterlock, 12 TrigOffRequested, 13 TrigOnRequested, 14 Trig.
+    MOD01 (gun): {rf_on: "LEL:MOD:SCAT:MOD01:STATE_RB", interlock: "LEL:MOD:SCAT:MOD01:STATUS:HV_ILCK"}
+    MOD02 (S1): {rf_on: "LEL:MOD:SCAT:MOD02:STATE_RB", interlock: "LEL:MOD:SCAT:MOD02:STATUS:HV_ILCK"}
+    MOD03 (S2): {rf_on: "LEL:MOD:SCAT:MOD03:STATE_RB", interlock: "LEL:MOD:SCAT:MOD03:STATUS:HV_ILCK"}
+    MOD04 (C1): {rf_on: "LEL:MOD:SCAT:MOD04:STATE_RB", interlock: "LEL:MOD:SCAT:MOD04:STATUS:HV_ILCK"}
+  # To fill with the RF team: the signal on each LLRF input ({ch} -> {ch}:amp_average_s), then the
+  # reflected ones to watch for spikes and breakdowns. The names are not in the repository.
+  #   channels:
+  #     LEL-RF-LLRF01:ad1:ch1: GUN_FORWARD
+  #   reflected: [GUN_REVERSE]
+  conditioning:
+    - SSRIP:RF:CONDITIONING01:CONDITIONING_STATUS   # gun
+    - SSRIP:RF:CONDITIONING02:CONDITIONING_STATUS   # S1
+    - SSRIP:RF:CONDITIONING03:CONDITIONING_STATUS   # S2
+    - SSRIP:RF:CONDITIONING04:CONDITIONING_STATUS   # C1
+  checks:
+    rf_on_changes: true
+    interlock_changes: true
+    setpoint_changes: true              # power and phase setpoint changes: working point
+    reflected_power_spikes: {factor_over_baseline: 3}
+    conditioning_sessions: true
+  working_point: [power_setpoint, phase_setpoint]
+
+# MRF event receivers. Delays and widths are setpoints: a change during the day moves the working
+# point. Names are the pulser labels of values.yaml.
+timing:
+  modulator_hv:                         # LEL:TIM:EVR-RFD
+    MOD1: {delay: "LEL:TIM:EVR-RFD:Pul0-Delay-SP", width: "LEL:TIM:EVR-RFD:Pul0-Width-SP"}
+    MOD2: {delay: "LEL:TIM:EVR-RFD:Pul1-Delay-SP", width: "LEL:TIM:EVR-RFD:Pul1-Width-SP"}
+    MOD3: {delay: "LEL:TIM:EVR-RFD:Pul2-Delay-SP", width: "LEL:TIM:EVR-RFD:Pul2-Width-SP"}
+    MOD4: {delay: "LEL:TIM:EVR-RFD:Pul3-Delay-SP", width: "LEL:TIM:EVR-RFD:Pul3-Width-SP"}
+  modulator_driver:                     # LEL:TIM:EVR-RFM
+    MOD1: {delay: "LEL:TIM:EVR-RFM:Pul0-Delay-SP", width: "LEL:TIM:EVR-RFM:Pul0-Width-SP"}
+    MOD2: {delay: "LEL:TIM:EVR-RFM:Pul1-Delay-SP", width: "LEL:TIM:EVR-RFM:Pul1-Width-SP"}
+    MOD3: {delay: "LEL:TIM:EVR-RFM:Pul2-Delay-SP", width: "LEL:TIM:EVR-RFM:Pul2-Width-SP"}
+    MOD4: {delay: "LEL:TIM:EVR-RFM:Pul3-Delay-SP", width: "LEL:TIM:EVR-RFM:Pul3-Width-SP"}
+  llrf:                                 # LEL:TIM:EVR-LLRF
+    LLRF1: {delay: "LEL:TIM:EVR-LLRF:Pul0-Delay-SP", width: "LEL:TIM:EVR-LLRF:Pul0-Width-SP"}
+    LLRF2: {delay: "LEL:TIM:EVR-LLRF:Pul1-Delay-SP", width: "LEL:TIM:EVR-LLRF:Pul1-Width-SP"}
+    LLRF3: {delay: "LEL:TIM:EVR-LLRF:Pul2-Delay-SP", width: "LEL:TIM:EVR-LLRF:Pul2-Width-SP"}
+    LLRF4: {delay: "LEL:TIM:EVR-LLRF:Pul3-Delay-SP", width: "LEL:TIM:EVR-LLRF:Pul3-Width-SP"}
+  laser:                                # LEL:TIM:EVR-LAS; confirm what each pulser triggers
+    Pul0: {delay: "LEL:TIM:EVR-LAS:Pul0-Delay-SP", width: "LEL:TIM:EVR-LAS:Pul0-Width-SP"}
+    Pul1: {delay: "LEL:TIM:EVR-LAS:Pul1-Delay-SP", width: "LEL:TIM:EVR-LAS:Pul1-Width-SP"}
+    Pul2: {delay: "LEL:TIM:EVR-LAS:Pul2-Delay-SP", width: "LEL:TIM:EVR-LAS:Pul2-Width-SP"}
+    Pul3: {delay: "LEL:TIM:EVR-LAS:Pul3-Delay-SP", width: "LEL:TIM:EVR-LAS:Pul3-Width-SP"}
+  checks:
+    setpoint_changes: true
+  working_point: true
+
+# A trip is counted each time a watched PV changes to a value other than 0.
+trips:
+  - name: LLRF interlock
+    watch: ["LEL-RF-LLRF01:app:interlock:state", "LEL-RF-LLRF02:app:interlock:state",
+            "LEL-RF-LLRF03:app:interlock:state", "LEL-RF-LLRF04:app:interlock:state"]
+    context: ["RUF-MPS-A-001:ILK:LLRF"]
+  - name: modulator high-voltage interlock
+    watch: ["LEL:MOD:SCAT:MOD01:STATUS:HV_ILCK", "LEL:MOD:SCAT:MOD02:STATUS:HV_ILCK",
+            "LEL:MOD:SCAT:MOD03:STATUS:HV_ILCK", "LEL:MOD:SCAT:MOD04:STATUS:HV_ILCK"]
+    context: ["RUF-MPS-A-001:ILK:MOD"]
+  - name: modulator trigger interlock
+    watch: ["LEL:MOD:SCAT:MOD01:STATUS:TRIG_ILCK", "LEL:MOD:SCAT:MOD02:STATUS:TRIG_ILCK",
+            "LEL:MOD:SCAT:MOD03:STATUS:TRIG_ILCK", "LEL:MOD:SCAT:MOD04:STATUS:TRIG_ILCK"]
+  - name: modulator error
+    watch: ["LEL:MOD:SCAT:MOD01:STATUS:ERR_COND", "LEL:MOD:SCAT:MOD02:STATUS:ERR_COND",
+            "LEL:MOD:SCAT:MOD03:STATUS:ERR_COND", "LEL:MOD:SCAT:MOD04:STATUS:ERR_COND"]
+  - name: chiller alarm
+    watch: ["LEL:CHL:GUN:STATUS:ALARM", "LEL:CHL:ACC01:STATUS:ALARM", "LEL:CHL:ACC02:STATUS:ALARM",
+            "LEL:CHL:ACC03:STATUS:ALARM", "LEL:CHL:MOD:STATUS:ALARM"]
+
+# Zones of the linac. The magnets are placed from the drawing (approximate positions).
+# confirm, not yet in any path: screens, cameras and chillers.
+paths:
+  M1: {devices: ["SOL01:COIL01", "SOL01:COIL02", HCOR01, VCOR01]}
+  M2: {devices: ["SOL02:COIL0103", "SOL02:COIL0406", "SOL02:COIL0709", "SOL02:COIL1012",
+                 HCOR02, VCOR02, HCOR03, VCOR03]}
+  M3: {devices: [HCOR04, VCOR04, HCOR05, VCOR05]}
+  M4: {devices: [HCOR06, VCOR06, HCOR07, VCOR07, QUAD01, QUAD02, QUAD03, DIP01]}
+  rf: {devices: [MOD01, MOD02, MOD03, MOD04]}
+
+modes:
+  detect: operator
+  list:
+    linac: {paths: [M1, M2, M3, M4, rf], description: "beam along the linac"}
+
+experiments: {}           # to fill when scheduled
