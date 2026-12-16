@@ -431,35 +431,14 @@
               <action type="open_display">
                 <file>diag/beam-image/beam-image.bob</file>
                 <macros>
-                  <P>LEL:BEAM</P>
-                  <S>SCN01</S>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
                 </macros>
                 <target>window</target>
                 <description>Open Display</description>
               </action>
             </actions>
-            <text>Beam image SCN01</text>
+            <text>Beam image</text>
             <x>249</x>
-            <y>38</y>
-            <width>180</width>
-            <height>80</height>
-            <tooltip>$(actions)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_OpenBeamImage06</name>
-            <actions>
-              <action type="open_display">
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <P>LEL:BEAM</P>
-                  <S>SCN06</S>
-                </macros>
-                <target>window</target>
-                <description>Open Display</description>
-              </action>
-            </actions>
-            <text>Beam image SCN06</text>
-            <x>449</x>
             <y>38</y>
             <width>180</width>
             <height>80</height>
