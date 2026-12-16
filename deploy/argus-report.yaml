@@ -119,16 +119,16 @@ groups:
 # What values.yaml does not know.
 
 key_pvs:
-  # Beam is when at least one BPM measures a position. Not the charge: it is negative at ELI (-80 to
-  # -250 pC on FCT01 on 2026-12-15) and the report only knows "above". A BPM needs its ADC peak above
-  # its threshold, so weak beam is missed.
+  # Beam is when FCT01 measures charge: it is before every screen, so nothing hides it, and the charge is
+  # negative. Without beam it stays within a few pC of 0, with beam it was -80 to -250 pC (2026-12-15).
   beam_on:
-    pv: LEL:ORBIT:NACQ                  # BPMs acquiring, 0 to 5
-    above: 1
-    s: 1.499                            # BPM01, the first one: not counted while SCN01 is in
+    pv: LEL:DIA:FCT01:AI0:CHARGE_FINAL
+    below: -30                          # pC, minute average; weaker beam is missed
+    s: 0.7
   charge: [LEL:DIA:FCT01:AI0:CHARGE_FINAL, LEL:DIA:FCT02:AI0:CHARGE_FINAL]   # pC, per shot at 10 Hz
   energy: LEL:CALC:ENERGY:E_KIN         # MeV, from the dipole current: meaningful only with beam on the dump line
   orbit:
+    bpms_acquiring: LEL:ORBIT:NACQ      # 0 to 5
     trigger_rate: LEL:ORBIT:TRIG_RATE   # Hz
   machine_protection:                   # interlock words (bits); confirm the polarity before making them a trip
     llrf: RUF-MPS-A-001:ILK:LLRF
@@ -142,6 +142,7 @@ key_pvs:
 screens:
   inserted: high_limit                  # .HLS = the drive's LSP (MER:LSP), about 3.51e6 steps: in the beam
   extracted: low_limit                  # .LLS = LSN, 0 steps: out. Neither = moving, still in the way
+  only_with_beam: true                  # the centroid of a dark image is noise
   line:
     - {motor: "SCN01:MOT01", camera: "SCN01:CAM01", s: 1.270}
     - {motor: "SCN02:MOT01", camera: "SCN02:CAM01", s: 4.953}
