@@ -648,8 +648,10 @@ epicsConfiguration:
       autosync: false ## restart automatically on changes
       usegateway: false
       devices:
-        ## aperture [px]: inside the bright ring of the screen, from the image of 16 Dec 2026
-        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 596, aperture_r: 500}
+        ## aperture [px]: inside the bright ring of the screen, measured on the images of 16 Dec 2026 (ring radius:
+        ## SCN01 550, SCN06 528). um_per_px is missing: it is the size of a pixel on the screen, not the 3.45 um of the sensor
+        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 597, aperture_r: 500}
+        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500}
 
     # camerasim:
     #   name: "camerasim"
