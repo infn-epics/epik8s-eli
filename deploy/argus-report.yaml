@@ -45,11 +45,21 @@ interfaces:
     acquiring: "{pv}:Acquire_RBV"
     frame_rate: "{pv}:ArrayRate_RBV"
     exposure: "{pv}:AcquireTime_RBV"
+    gain: "{pv}:Gain_RBV"                     # dB; intensities compare only at the same gain and exposure
     total: "{pv}:Stats1:Total_RBV"            # sum of the image
     centroid_x: "{pv}:Stats1:CentroidX_RBV"   # px; 0 while the camera's ComputeCentroid is off
     centroid_y: "{pv}:Stats1:CentroidY_RBV"
     sigma_x: "{pv}:Stats1:SigmaX_RBV"
     sigma_y: "{pv}:Stats1:SigmaY_RBV"
+  beam_image:             # beamimage IOC: a fit inside the screen, see opi/diag/beam-image/README.md
+    total: "{pv}:LIGHT"                       # counts, light inside the screen, without background
+    peak: "{pv}:PEAK"                         # counts, brightest point above the background
+    centroid_x: "{pv}:FIT:X"                  # px of the camera image
+    centroid_y: "{pv}:FIT:Y"
+    sigma_x: "{pv}:FIT:SX"
+    sigma_y: "{pv}:FIT:SY"
+    match: "{pv}:FIT:MATCH"                   # %, light shared by the image and the fitted spot
+    saturated: "{pv}:SATURATED"               # % of the screen
   vacuum:                 # agilent xgs600 gauges and 4uhv ion pumps
     pressure: "{pv}:PRES_RB"
   chiller:                # smc; the polyscience one has the same PVs
@@ -104,6 +114,10 @@ groups:
       acquiring_time: true
       frame_rate_drop: {below_fraction_of_median: 0.5}
 
+  beam_images:            # the same cameras, seen by the beamimage IOC: no checks of its own, used by screens.line
+    select: {devtype: beamimage}
+    interface: beam_image
+
   # Off until fixed: PRES_RB sometimes loses its exponent (8.7e-10 arrives as 8.7, in alarm) and the
   # report does not skip such samples, so most of the table would be false. Checked on 2026-12-15.
   # vacuum:
@@ -143,16 +157,18 @@ screens:
   inserted: high_limit                  # .HLS = the drive's LSP (MER:LSP), about 3.51e6 steps: in the beam
   extracted: low_limit                  # .LLS = LSN, 0 steps: out. Neither = moving, still in the way
   only_with_beam: true                  # the centroid of a dark image is noise
+  # spot: the beamimage device that gives centroid and size. The camera's own statistics include the bright ring of
+  # the screen and reflections: on 2026-12-16 they were hundreds of px wrong on SCN06. Archived since that day, 12:26 UTC.
   line:
-    - {motor: "SCN01:MOT01", camera: "SCN01:CAM01", s: 1.270}
-    - {motor: "SCN02:MOT01", camera: "SCN02:CAM01", s: 4.953}
-    - {motor: "SCN03:MOT01", camera: "SCN03:CAM01", s: 8.865}
-    - {motor: "SCN04:MOT01", camera: "SCN04:CAM01", s: 10.973}
-    - {motor: "SCN05:MOT01", camera: "SCN05:CAM01", s: 12.725}
-    - {motor: "SCN06:MOT01", camera: "SCN06:CAM01", s: 14.618}   # after DIP01, on the dump line
+    - {motor: "SCN01:MOT01", camera: "SCN01:CAM01", spot: SCN01, s: 1.270}
+    - {motor: "SCN02:MOT01", camera: "SCN02:CAM01", spot: SCN02, s: 4.953}
+    - {motor: "SCN03:MOT01", camera: "SCN03:CAM01", spot: SCN03, s: 8.865}
+    - {motor: "SCN04:MOT01", camera: "SCN04:CAM01", spot: SCN04, s: 10.973}
+    - {motor: "SCN05:MOT01", camera: "SCN05:CAM01", spot: SCN05, s: 12.725}
+    - {motor: "SCN06:MOT01", camera: "SCN06:CAM01", spot: SCN06, s: 14.618}   # after DIP01, on the dump line
     # Last one, just before the experiment target; the exact s is not measured. Same s as SCN06 on purpose: after
     # DIP01 neither hides the other. If the target is on the dump line, after SCN06, put a larger s (confirm).
-    - {motor: "SCN07:MOT01", camera: "SCN07:CAM01", s: 14.618}
+    - {motor: "SCN07:MOT01", camera: "SCN07:CAM01", spot: SCN07, s: 14.618}
   readings:                             # the BPMs publish nm; charges are negative
     # between SOL01 (0.485) and HCOR01 (0.927), before every screen: never masked; the exact s is not measured
     - {name: FCT01 charge, pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", s: 0.7, unit: pC}
