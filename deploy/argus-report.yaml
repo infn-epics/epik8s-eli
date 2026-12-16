@@ -150,7 +150,9 @@ screens:
     - {motor: "SCN04:MOT01", camera: "SCN04:CAM01", s: 10.973}
     - {motor: "SCN05:MOT01", camera: "SCN05:CAM01", s: 12.725}
     - {motor: "SCN06:MOT01", camera: "SCN06:CAM01", s: 14.618}   # after DIP01, on the dump line
-    - {motor: "SCN07:MOT01", camera: "SCN07:CAM01"}              # confirm: position unknown, so it masks nothing
+    # Last one, just before the experiment target; the exact s is not measured. Same s as SCN06 on purpose: after
+    # DIP01 neither hides the other. If the target is on the dump line, after SCN06, put a larger s (confirm).
+    - {motor: "SCN07:MOT01", camera: "SCN07:CAM01", s: 14.618}
   readings:                             # the BPMs publish nm; charges are negative
     # between SOL01 (0.485) and HCOR01 (0.927), before every screen: never masked; the exact s is not measured
     - {name: FCT01 charge, pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", s: 0.7, unit: pC}
