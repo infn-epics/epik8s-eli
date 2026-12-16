@@ -5,8 +5,8 @@ question: **can I trust the centroid and sigma of this screen?**
 
 ![The panel on SCN06](doc/panel.png)
 
-In this picture the camera's numbers are wrong (match 6 %): the virtual image is a wide, faint band, while the real spot
-is small. The fit finds the right place, but the spot is not a Gaussian (match 60 %).
+In this picture the camera's numbers are wrong (match 10 %): the virtual image is a wide, faint band, while the real spot
+is small. The fit finds the right place, but the spot is not a Gaussian (match 64 %).
 
 **For display, not for protection or feedback.** The numbers come from the `beamimage` IOC, which only reads the cameras.
 How it calculates them: <https://github.com/infn-epics/beam-image>.
@@ -39,6 +39,8 @@ The panel does not insert screens, start cameras or change gain and exposure: us
 | Difference | red where the real image is brighter, blue where the virtual one is |
 | Profile X, Y | projections of the two images |
 | Centroid, Sigma, Tilt | from the camera's statistics and from the fit. Sigmas are along x and y of the image |
+| Peak above background | the brightest point. It also changes when the beam is only focused differently |
+| Total light | sum of the light inside the screen, without background: the one to use as beam intensity. In camera counts, not pC: compare it only at the same gain and exposure, and not when saturated. The laser and reflections count too. For the charge use the FCTs |
 | Saturated pixels | above 0.01 % the status becomes `SATURATED`: lower gain or exposure |
 
 ## Controls

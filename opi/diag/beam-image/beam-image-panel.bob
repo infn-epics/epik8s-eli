@@ -357,9 +357,25 @@
     <pv_name>$(P):$(S):PEAK</pv_name><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>true</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words>
   </widget>
   <widget type="label" version="2.0.0">
+    <name>Total light</name>
+    <x>868</x>
+    <y>638</y>
+    <width>190</width>
+    <height>28</height>
+    <text>Total light</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>LIGHT</name>
+    <x>1080</x>
+    <y>638</y>
+    <width>180</width>
+    <height>28</height>
+    <pv_name>$(P):$(S):LIGHT</pv_name><tooltip>Sum of the light inside the screen, without background. Compare it only at the same gain and exposure.</tooltip><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>true</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words>
+  </widget>
+  <widget type="label" version="2.0.0">
     <name>Saturated pixels</name>
     <x>868</x>
-    <y>640</y>
+    <y>666</y>
     <width>190</width>
     <height>28</height>
     <text>Saturated pixels</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
@@ -367,7 +383,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>SATURATED</name>
     <x>1080</x>
-    <y>640</y>
+    <y>666</y>
     <width>180</width>
     <height>28</height>
     <pv_name>$(P):$(S):SATURATED</pv_name><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>true</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words>
@@ -375,7 +391,7 @@
   <widget type="label" version="2.0.0">
     <name>Dark image</name>
     <x>868</x>
-    <y>676</y>
+    <y>698</y>
     <width>90</width>
     <height>28</height>
     <text>Dark image</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
@@ -383,7 +399,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>DARK:MSG</name>
     <x>960</x>
-    <y>676</y>
+    <y>698</y>
     <width>300</width>
     <height>28</height>
     <pv_name>$(P):$(S):DARK:MSG</pv_name><font><font family="Liberation Sans" style="REGULAR" size="13"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>false</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words>
@@ -391,7 +407,7 @@
   <widget type="action_button" version="3.0.0">
     <name>Take dark</name>
     <x>868</x>
-    <y>710</y>
+    <y>728</y>
     <width>190</width>
     <height>32</height>
     <actions><action type="write_pv"><pv_name>$(P):$(S):DARK:TAKE</pv_name><value>1</value><description>Use this image as dark</description></action></actions><text>Use this image as dark</text><tooltip>Take it with the beam off and the screen inserted. Lost when the IOC restarts.</tooltip><confirm_message/>
@@ -399,7 +415,7 @@
   <widget type="label" version="2.0.0">
     <name>Subtract it</name>
     <x>1080</x>
-    <y>710</y>
+    <y>728</y>
     <width>80</width>
     <height>32</height>
     <text>Subtract it</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
@@ -407,7 +423,7 @@
   <widget type="combo" version="2.0.0">
     <name>Dark use</name>
     <x>1170</x>
-    <y>712</y>
+    <y>730</y>
     <width>90</width>
     <height>28</height>
     <pv_name>$(P):$(S):DARK:USE</pv_name>
@@ -415,7 +431,7 @@
   <widget type="label" version="2.0.0">
     <name>For display only: not for prot</name>
     <x>868</x>
-    <y>758</y>
+    <y>764</y>
     <width>390</width>
     <height>28</height>
     <text>For display only: not for protection or feedback.</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
