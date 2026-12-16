@@ -157,6 +157,7 @@ screens:
   inserted: high_limit                  # .HLS = the drive's LSP (MER:LSP), about 3.51e6 steps: in the beam
   extracted: low_limit                  # .LLS = LSN, 0 steps: out. Neither = moving, still in the way
   only_with_beam: true                  # the centroid of a dark image is noise
+  readings_only_with_beam: true         # and so is the position of a BPM without beam
   # spot: the beamimage device that gives centroid and size. The camera's own statistics include the bright ring of
   # the screen and reflections: on 2026-12-16 they were hundreds of px wrong on SCN06. Archived since that day, 12:26 UTC.
   line:
