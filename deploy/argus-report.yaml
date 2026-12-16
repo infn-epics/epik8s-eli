@@ -140,8 +140,8 @@ key_pvs:
 # counts only while its screen is in and none before it is, each reading only while no screen before it is in.
 # Order and s (m from the cathode) from mad-x/eli_linac_approx.madx.
 screens:
-  inserted: high_limit                  # confirm: switch .HLS (about 3.51e6 steps) = in the beam,
-  extracted: low_limit                  #          .LLS (0 steps) = out. Neither = moving, still in the way
+  inserted: high_limit                  # .HLS = the drive's LSP (MER:LSP), about 3.51e6 steps: in the beam
+  extracted: low_limit                  # .LLS = LSN, 0 steps: out. Neither = moving, still in the way
   line:
     - {motor: "SCN01:MOT01", camera: "SCN01:CAM01", s: 1.270}
     - {motor: "SCN02:MOT01", camera: "SCN02:CAM01", s: 4.953}
@@ -150,7 +150,7 @@ screens:
     - {motor: "SCN05:MOT01", camera: "SCN05:CAM01", s: 12.725}
     - {motor: "SCN06:MOT01", camera: "SCN06:CAM01", s: 14.618}   # after DIP01, on the dump line
     - {motor: "SCN07:MOT01", camera: "SCN07:CAM01"}              # confirm: position unknown, so it masks nothing
-  readings:                             # the BPMs publish nm; FCT01 and FCT02 to add once their positions are known
+  readings:                             # the BPMs publish nm; FCT01 to add once its position is known
     - {name: BPM01 x, pv: "LEL:DIA:BPM01:BPM01:spe.x", s: 1.499, scale: 1.0e-6, unit: mm}
     - {name: BPM01 y, pv: "LEL:DIA:BPM01:BPM01:spe.y", s: 1.499, scale: 1.0e-6, unit: mm}
     - {name: BPM02 x, pv: "LEL:DIA:BPM01:BPM02:spe.x", s: 5.334, scale: 1.0e-6, unit: mm}
@@ -159,6 +159,8 @@ screens:
     - {name: BPM03 y, pv: "LEL:DIA:BPM01:BPM03:spe.y", s: 8.636, scale: 1.0e-6, unit: mm}
     - {name: BPM04 x, pv: "LEL:DIA:BPM01:BPM04:spe.x", s: 11.176, scale: 1.0e-6, unit: mm}
     - {name: BPM04 y, pv: "LEL:DIA:BPM01:BPM04:spe.y", s: 11.176, scale: 1.0e-6, unit: mm}
+    # between QUAD03 (11.963) and BPM05 (12.522), before SCN05; the exact s is not measured. Charge is negative.
+    - {name: FCT02 charge, pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", s: 12.4, unit: pC}
     - {name: BPM05 x, pv: "LEL:DIA:BPM02:BPM05:spe.x", s: 12.522, scale: 1.0e-6, unit: mm}
     - {name: BPM05 y, pv: "LEL:DIA:BPM02:BPM05:spe.y", s: 12.522, scale: 1.0e-6, unit: mm}
 
