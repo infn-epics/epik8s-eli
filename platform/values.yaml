@@ -324,9 +324,9 @@ aiPlatform:
       instances:
         - name: eli-argus
           source: yaml
-          ## ELI's Olog doesn't take Keycloak tokens: writes confirmed in two
-          ## steps (confirmWrites, the default), not done as the person.
-          forwardUserToken: false
+          ## Save-and-restore takes the person's Keycloak token (oauth2 in deploy/values.yaml), so snapshots are saved
+          ## in their name. ELI's Olog doesn't yet. Writes are still confirmed in two steps (confirmWrites, the default).
+          forwardUserToken: true
           title: "ELI ARGUS"
           description: "ARGUS for ELI: live PVs, archiver, ChannelFinder, Olog, IOCs and the deploy YAML."
           argusMcp:
