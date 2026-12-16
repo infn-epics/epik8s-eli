@@ -648,10 +648,18 @@ epicsConfiguration:
       autosync: false ## restart automatically on changes
       usegateway: false
       devices:
-        ## aperture [px]: inside the bright ring of the screen, measured on the images of 16 Dec 2026 (ring radius:
-        ## SCN01 550, SCN06 528). um_per_px is missing: it is the size of a pixel on the screen, not the 3.45 um of the sensor
+        ## aperture [px]: the part of the image looked at, inside the bright ring of the screen (its radius is about 525).
+        ## Measured on the images of 16 Dec 2026, SCN02 on one of 24 June. Measure again if a camera or lens is moved.
+        ## um_per_px is missing: it is the size of a pixel on the screen, not the 3.45 um of the sensor. The marks engraved
+        ## on the screen holder are 92.2 px apart on SCN05 and 45.4 px on SCN07 (camera binned 2x2)
         - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 597, aperture_r: 500}
+        - {name: SCN02, pv: "LEL:SCN02:CAM01", inserted_pv: "LEL:SCN02:MOT01.HLS", aperture_x: 1041, aperture_y: 518, aperture_r: 490}
+        ## SCN03, SCN04: ring never seen. Smaller circle, inside the ring at every position found on the other cameras
+        - {name: SCN03, pv: "LEL:SCN03:CAM01", inserted_pv: "LEL:SCN03:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420}
+        - {name: SCN04, pv: "LEL:SCN04:CAM01", inserted_pv: "LEL:SCN04:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420}
+        - {name: SCN05, pv: "LEL:SCN05:CAM01", inserted_pv: "LEL:SCN05:MOT01.HLS", aperture_x: 980, aperture_y: 537, aperture_r: 470}
         - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500}
+        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095}
 
     # camerasim:
     #   name: "camerasim"
