@@ -32,7 +32,7 @@ iocDefaults:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devtype: beamimage
     devgroup: diag
-    image: ghcr.io/infn-epics/beam-image:0.3.0
+    image: ghcr.io/infn-epics/beam-image:0.4.0
     start: pyioc-run
     resources: ## 0.1.0 peaked at 236 Mi of the default 256 Mi; the simulation (beamimage-sim) needs about 600 Mi
       limits:

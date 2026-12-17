@@ -2,7 +2,7 @@
 <display version="2.0.0">
   <name>Automatic scan</name>
   <width>1200</width>
-  <height>732</height>
+  <height>834</height>
   <background_color>
     <color red="237" green="239" blue="242" />
   </background_color>
@@ -31,7 +31,7 @@
     <x>10</x>
     <y>54</y>
     <width>340</width>
-    <height>488</height>
+    <height>556</height>
     <line_width>1</line_width>
     <line_color>
       <color red="200" green="204" blue="210" />
@@ -99,19 +99,22 @@
     <horizontal_alignment>0</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="textentry" version="3.0.0">
+  <widget type="combo" version="2.0.0">
     <name>ELEMENT</name>
     <x>196</x>
     <y>125</y>
     <width>142</width>
     <height>28</height>
     <pv_name>$(P):SCAN:ELEMENT</pv_name>
-    <font>
-      <font family="Liberation Sans" style="REGULAR" size="14" />
-    </font>
-    <show_units>true</show_units>
-    <horizontal_alignment>2</horizontal_alignment>
-    <tooltip>Name of a magnet listed for that screen in values.yaml (Scan button of its row)</tooltip>
+    <items_from_pv>false</items_from_pv>
+    <items>
+    </items>
+    <scripts>
+      <script file="Scripts/scan_magnets.py" check_connections="false">
+        <pv_name>$(P):SCAN:ELEMENTS</pv_name>
+      </script>
+    </scripts>
+    <tooltip>The magnets listed for this screen in values.yaml (also the Scan button of a magnet's row)</tooltip>
   </widget>
   <widget type="label" version="2.0.0">
     <name>From</name>
@@ -291,7 +294,7 @@
   <widget type="action_button" version="3.0.0">
     <name>Start</name>
     <x>22</x>
-    <y>436</y>
+    <y>504</y>
     <width>150</width>
     <height>40</height>
     <actions>
@@ -323,7 +326,7 @@
   <widget type="action_button" version="3.0.0">
     <name>Stop</name>
     <x>188</x>
-    <y>436</y>
+    <y>504</y>
     <width>150</width>
     <height>40</height>
     <actions>
@@ -345,7 +348,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>BLOCK</name>
     <x>22</x>
-    <y>482</y>
+    <y>550</y>
     <width>316</width>
     <height>54</height>
     <pv_name>$(P):SCAN:BLOCK</pv_name>
@@ -377,9 +380,9 @@
   <widget type="rectangle" version="2.0.0">
     <name>State panel</name>
     <x>10</x>
-    <y>552</y>
+    <y>620</y>
     <width>340</width>
-    <height>170</height>
+    <height>204</height>
     <line_width>1</line_width>
     <line_color>
       <color red="200" green="204" blue="210" />
@@ -393,7 +396,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>STATE</name>
     <x>22</x>
-    <y>558</y>
+    <y>626</y>
     <width>120</width>
     <height>30</height>
     <pv_name>$(P):SCAN:STATE</pv_name>
@@ -440,7 +443,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>WHAT</name>
     <x>150</x>
-    <y>558</y>
+    <y>626</y>
     <width>188</width>
     <height>30</height>
     <pv_name>$(P):SCAN:WHAT</pv_name>
@@ -459,7 +462,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>MSG</name>
     <x>22</x>
-    <y>592</y>
+    <y>660</y>
     <width>316</width>
     <height>28</height>
     <pv_name>$(P):SCAN:MSG</pv_name>
@@ -479,7 +482,7 @@
   <widget type="progressbar" version="2.0.0">
     <name>PROGRESS</name>
     <x>22</x>
-    <y>626</y>
+    <y>694</y>
     <width>316</width>
     <height>22</height>
     <pv_name>$(P):SCAN:PROGRESS</pv_name>
@@ -490,7 +493,7 @@
   <widget type="label" version="2.0.0">
     <name>Step label</name>
     <x>22</x>
-    <y>654</y>
+    <y>722</y>
     <width>120</width>
     <height>26</height>
     <text>Steps done</text>
@@ -506,7 +509,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>STEP</name>
     <x>150</x>
-    <y>654</y>
+    <y>722</y>
     <width>188</width>
     <height>26</height>
     <pv_name>$(P):SCAN:STEP</pv_name>
@@ -525,9 +528,9 @@
   <widget type="rectangle" version="2.0.0">
     <name>Results panel</name>
     <x>360</x>
-    <y>552</y>
+    <y>620</y>
     <width>830</width>
-    <height>170</height>
+    <height>204</height>
     <line_width>1</line_width>
     <line_color>
       <color red="200" green="204" blue="210" />
@@ -541,7 +544,7 @@
   <widget type="label" version="2.0.0">
     <name>Results</name>
     <x>372</x>
-    <y>556</y>
+    <y>624</y>
     <width>400</width>
     <height>26</height>
     <text>Results of the last scan</text>
@@ -557,7 +560,7 @@
   <widget type="label" version="2.0.0">
     <name>Centroid X per unit</name>
     <x>372</x>
-    <y>586</y>
+    <y>654</y>
     <width>200</width>
     <height>28</height>
     <text>Centroid X per unit</text>
@@ -574,7 +577,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>DX_DI</name>
     <x>572</x>
-    <y>586</y>
+    <y>654</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:DX_DI</pv_name>
@@ -594,7 +597,7 @@
   <widget type="label" version="2.0.0">
     <name>Centroid Y per unit</name>
     <x>782</x>
-    <y>586</y>
+    <y>654</y>
     <width>200</width>
     <height>28</height>
     <text>Centroid Y per unit</text>
@@ -611,7 +614,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>DY_DI</name>
     <x>982</x>
-    <y>586</y>
+    <y>654</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:DY_DI</pv_name>
@@ -631,7 +634,7 @@
   <widget type="label" version="2.0.0">
     <name>Waist X at</name>
     <x>372</x>
-    <y>618</y>
+    <y>686</y>
     <width>200</width>
     <height>28</height>
     <text>Waist X at</text>
@@ -648,7 +651,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>BEST_X</name>
     <x>572</x>
-    <y>618</y>
+    <y>686</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:BEST_X</pv_name>
@@ -668,7 +671,7 @@
   <widget type="label" version="2.0.0">
     <name>Waist Y at</name>
     <x>782</x>
-    <y>618</y>
+    <y>686</y>
     <width>200</width>
     <height>28</height>
     <text>Waist Y at</text>
@@ -685,7 +688,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>BEST_Y</name>
     <x>982</x>
-    <y>618</y>
+    <y>686</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:BEST_Y</pv_name>
@@ -705,7 +708,7 @@
   <widget type="label" version="2.0.0">
     <name>Smallest sigma X</name>
     <x>372</x>
-    <y>650</y>
+    <y>718</y>
     <width>200</width>
     <height>28</height>
     <text>Smallest sigma X</text>
@@ -722,7 +725,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>MIN_SX</name>
     <x>572</x>
-    <y>650</y>
+    <y>718</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:MIN_SX</pv_name>
@@ -742,7 +745,7 @@
   <widget type="label" version="2.0.0">
     <name>Smallest sigma Y</name>
     <x>782</x>
-    <y>650</y>
+    <y>718</y>
     <width>200</width>
     <height>28</height>
     <text>Smallest sigma Y</text>
@@ -759,7 +762,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>MIN_SY</name>
     <x>982</x>
-    <y>650</y>
+    <y>718</y>
     <width>190</width>
     <height>28</height>
     <pv_name>$(P):SCAN:MIN_SY</pv_name>
@@ -781,7 +784,7 @@
     <x>360</x>
     <y>54</y>
     <width>410</width>
-    <height>488</height>
+    <height>556</height>
     <title>Centroid</title>
     <show_toolbar>false</show_toolbar>
     <show_legend>true</show_legend>
@@ -846,7 +849,7 @@
     <x>780</x>
     <y>54</y>
     <width>410</width>
-    <height>488</height>
+    <height>556</height>
     <title>Sigma</title>
     <show_toolbar>false</show_toolbar>
     <show_legend>true</show_legend>
@@ -1035,7 +1038,7 @@
   <widget type="label" version="2.0.0">
     <name>Images label</name>
     <x>372</x>
-    <y>682</y>
+    <y>750</y>
     <width>200</width>
     <height>28</height>
     <text>Images saved in</text>
@@ -1052,7 +1055,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>TIFF:DIR</name>
     <x>572</x>
-    <y>682</y>
+    <y>750</y>
     <width>480</width>
     <height>28</height>
     <pv_name>$(P):SCAN:TIFF:DIR</pv_name>
@@ -1073,7 +1076,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>TIFF:FILES</name>
     <x>1060</x>
-    <y>682</y>
+    <y>750</y>
     <width>112</width>
     <height>28</height>
     <pv_name>$(P):SCAN:TIFF:FILES</pv_name>
@@ -1089,5 +1092,38 @@
     <vertical_alignment>1</vertical_alignment>
     <wrap_words>false</wrap_words>
     <tooltip>Images written</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Save file label</name><x>22</x><y>430</y><width>170</width><height>30</height>
+    <text>Write the scan to a file</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>SAVE</name><x>196</x><y>431</y><width>142</width><height>28</height>
+    <pv_name>$(P):SCAN:SAVE</pv_name>
+    <tooltip>At the end of each scan, done, stopped or failed: a CSV file with the settings, every magnet of the screen at the start, each step (setpoint, readback, x, y, sigmas, fitted sigmas) and the results</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Save folder label</name><x>22</x><y>464</y><width>60</width><height>30</height>
+    <text>Folder</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>SAVE:PATH</name><x>86</x><y>465</y><width>252</width><height>28</height>
+    <pv_name>$(P):SCAN:SAVE:PATH</pv_name><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><format>6</format>
+    <tooltip>As the beam image IOC sees it; files are named e.g. 20261217-101552_SCN01_QUAD01.csv</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>File label</name><x>372</x><y>782</y><width>200</width><height>28</height>
+    <text>File</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SAVE:FILE</name><x>572</x><y>782</y><width>480</width><height>28</height>
+    <pv_name>$(P):SCAN:SAVE:FILE</pv_name><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><format>6</format><transparent>true</transparent><vertical_alignment>1</vertical_alignment>
+    <tooltip>The last scan file written</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Dump</name><x>1060</x><y>782</y><width>112</width><height>28</height>
+    <actions><action type="write_pv"><pv_name>$(P):SCAN:DUMP</pv_name><value>1</value><description>Write to file</description></action></actions>
+    <text>Write to file</text>
+    <tooltip>Write the last scan to a file now, also if it was not saved: in the folder above</tooltip>
   </widget>
 </display>

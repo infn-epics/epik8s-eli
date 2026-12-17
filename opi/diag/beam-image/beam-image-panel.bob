@@ -88,7 +88,7 @@
     <name>Real image</name>
     <x>22</x>
     <y>58</y>
-    <width>396</width>
+    <width>96</width>
     <height>26</height>
     <text>Real image</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
@@ -618,5 +618,24 @@
     <width>128</width>
     <height>26</height>
     <actions><action type="open_display"><file>spectrometer.bob</file><target>window</target><description>Spectrometer</description></action></actions><text>Spectrometer...</text><visible>$(SPEC=false)</visible><tooltip>Beam energy and energy spread on this screen, and centring the spot with the dipole</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SNAP:MSG</name><x>120</x><y>58</y><width>146</width><height>26</height>
+    <pv_name>$(P):$(S):SNAP:MSG</pv_name><font><font family="Liberation Sans" style="REGULAR" size="11"/></font><format>6</format>
+    <foreground_color><color red="110" green="116" blue="126"/></foreground_color><transparent>true</transparent><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+    <tooltip>$(pv_value)</tooltip>
+    <rules><rule name="Failed in red" prop_id="foreground_color" out_exp="false"><exp bool_exp="pv0==3"><value><color red="200" green="40" blue="40"/></value></exp><pv_name>$(P):$(S):SNAP:STATE</pv_name></rule></rules>
+  </widget>
+  <widget type="spinner" version="2.0.0">
+    <name>SNAP:SHOTS</name><x>270</x><y>58</y><width>52</width><height>26</height>
+    <pv_name>$(P):$(S):SNAP:SHOTS</pv_name><format>1</format><precision>0</precision><minimum>1</minimum><maximum>100</maximum><limits_from_pv>false</limits_from_pv>
+    <tooltip>Images saved each time</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Save image</name><x>326</x><y>57</y><width>92</width><height>28</height>
+    <actions><action type="write_pv"><pv_name>$(P):$(S):SNAP</pv_name><value>1</value><description>Save image</description></action></actions>
+    <text>Save image</text>
+    <tooltip>The camera's TIFF plugin writes the next images, full size and raw, in &lt;scan TIFF folder&gt;/snapshots/&lt;day&gt;, as &lt;screen&gt;_&lt;time&gt;_001.tiff, with a row in index.csv (fit, charge, magnets). Not while a scan writes images.</tooltip>
+    <rules><rule name="Not while saving" prop_id="enabled" out_exp="false"><exp bool_exp="pv0==1"><value>false</value></exp><pv_name>$(P):$(S):SNAP:STATE</pv_name></rule></rules>
   </widget>
 </display>

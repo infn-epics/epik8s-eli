@@ -53,6 +53,11 @@ They act on the IOC, so they change what **every** console sees.
 - **Virtual image from**: `CAMERA` or `FIT`. It changes the pictures and profiles; both columns of numbers stay.
 - **Use this image as dark**: takes the image shown as background. Do it with the beam off and the screen inserted.
 - **Subtract it**: uses the dark image or not. The dark image is lost when the IOC restarts.
+- **Save image** (in the *Real image* box): the camera writes the next images (how many: the number beside it) as
+  TIFF, full size and raw, in `snapshots/<yyyymmdd>/` inside the scans' camera image folder (by default
+  `/nfs/data/scans`), named `<screen>_<hhmmss>_001.tiff`; `index.csv` there gets a row with the time, the fit, the
+  charge and every magnet's readback. The text beside it says when it saved, or why not (red). It works without beam
+  too, but not while a scan is saving images.
 
 ## Charge and magnets (right column)
 
@@ -78,8 +83,9 @@ Switching a power supply on or off is not done here: use its own panel.
 
 ## Automatic scans
 
-*Scans...* (or *Scan* in a magnet row) opens the scan window. The scan steps one magnet from *From* to *To* and measures
-the beam on the screen at each step; the plots fill in as it goes.
+*Scans...* (or *Scan* in a magnet row) opens the scan window. Choose the *Screen*, then the *Magnet* from the menu of
+that screen's magnets. The scan steps the magnet from *From* to *To* and measures the beam on the screen at each step;
+the plots fill in as it goes.
 
 - It moves a magnet, for every console: *Start* asks for a confirmation.
 - *Stop* stops it and puts the magnet back where it was. A failed scan (beam lost, screen pulled out, magnet off or not
@@ -88,6 +94,11 @@ the beam on the screen at each step; the plots fill in as it goes.
 - *Save camera images* = YES: the camera writes every image of each step as TIFF, full size, in a new folder of the
   scan inside *Folder* (a path as the camera IOCs see it, by default `/nfs/data/scans`), with `index.csv` giving
   each step's setpoint and fit. *Images saved in* shows where the last scan put them, and how many.
+- *Write the scan to a file* = YES (the default at ELI): every scan, finished, stopped or failed, is written as a CSV
+  file in *Folder* (as the beam image IOC sees it: at ELI `/nfs/data/beamimage/scans`), named
+  `<yyyymmdd-hhmmss>_<screen>_<magnet>.csv`. `#` lines at the top give the settings, the outcome, every magnet of the
+  screen at the start and the results; then one row per step with setpoint, readback, x, y, the sigmas and the fitted
+  sigmas. *File* shows the last one; *Write to file* writes the last scan again, also if it was not saved.
 - **Any fault or error blocks it**: the red text under *Start* lists every reason (the screen without a usable spot,
   not inserted, charge not answering, any magnet of the screen off, in interlock, not answering, outside its limits, or
   with readback away from setpoint), and *Start* stays greyed out until it is empty. A fault during a scan stops it at
@@ -158,6 +169,7 @@ State on 16 December 2026:
 | `scan.bob` | the automatic scan window. Macro `P` |
 | `Scripts/select_screen.py` | reads `values.yaml`, fills the menu and loads the panel |
 | `Scripts/magnet_rows.py` | builds the magnet rows from `ELEM:JSON` of the screen shown |
+| `Scripts/scan_magnets.py` | fills the scan window's *Magnet* menu from `SCAN:ELEMENTS` |
 
 Macros of `beam-image.bob`: `CONFFILE`, the path of `values.yaml` relative to this folder (`../../../deploy/values.yaml`),
 and `SCREEN`, the screen shown first (optional, otherwise the first of the list).
