@@ -544,33 +544,41 @@
     <name>Header Name</name>
     <x>1297</x>
     <y>248</y>
-    <width>70</width>
+    <width>76</width>
     <height>22</height>
     <text>Name</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Header State</name>
-    <x>1369</x>
+    <x>1375</x>
     <y>248</y>
-    <width>74</width>
+    <width>50</width>
     <height>22</height>
     <text>State</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Header Readback</name>
-    <x>1447</x>
+    <x>1427</x>
     <y>248</y>
-    <width>80</width>
+    <width>76</width>
     <height>22</height>
     <text>Readback</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Header Setpoint</name>
-    <x>1531</x>
+    <x>1505</x>
     <y>248</y>
-    <width>110</width>
+    <width>92</width>
     <height>22</height>
     <text>Setpoint</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Header Step</name>
+    <x>1599</x>
+    <y>248</y>
+    <width>44</width>
+    <height>22</height>
+    <text>Step</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Magnets</name>
@@ -620,22 +628,27 @@
     <actions><action type="open_display"><file>spectrometer.bob</file><target>window</target><description>Spectrometer</description></action></actions><text>Spectrometer...</text><visible>$(SPEC=false)</visible><tooltip>Beam energy and energy spread on this screen, and centring the spot with the dipole</tooltip>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>SNAP:MSG</name><x>120</x><y>58</y><width>146</width><height>26</height>
+    <name>SNAP:MSG</name><x>22</x><y>322</y><width>390</width><height>26</height>
     <pv_name>$(P):$(S):SNAP:MSG</pv_name><font><font family="Liberation Sans" style="REGULAR" size="11"/></font><format>6</format>
-    <foreground_color><color red="110" green="116" blue="126"/></foreground_color><transparent>true</transparent><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+    <foreground_color><color red="255" green="255" blue="255"/></foreground_color><transparent>true</transparent><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
     <tooltip>$(pv_value)</tooltip>
     <rules><rule name="Failed in red" prop_id="foreground_color" out_exp="false"><exp bool_exp="pv0==3"><value><color red="200" green="40" blue="40"/></value></exp><pv_name>$(P):$(S):SNAP:STATE</pv_name></rule></rules>
   </widget>
   <widget type="spinner" version="2.0.0">
-    <name>SNAP:SHOTS</name><x>270</x><y>58</y><width>52</width><height>26</height>
+    <name>SNAP:SHOTS</name><x>224</x><y>58</y><width>46</width><height>26</height>
     <pv_name>$(P):$(S):SNAP:SHOTS</pv_name><format>1</format><precision>0</precision><minimum>1</minimum><maximum>100</maximum><limits_from_pv>false</limits_from_pv>
     <tooltip>Images saved each time</tooltip>
   </widget>
   <widget type="action_button" version="3.0.0">
-    <name>Save image</name><x>326</x><y>57</y><width>92</width><height>28</height>
+    <name>Save image</name><x>274</x><y>57</y><width>144</width><height>28</height>
     <actions><action type="write_pv"><pv_name>$(P):$(S):SNAP</pv_name><value>1</value><description>Save image</description></action></actions>
     <text>Save image</text>
     <tooltip>The camera's TIFF plugin writes the next images, full size and raw, in &lt;scan TIFF folder&gt;/snapshots/&lt;day&gt;, as &lt;screen&gt;_&lt;time&gt;_001.tiff, with a row in index.csv (fit, charge, magnets). Not while a scan writes images.</tooltip>
     <rules><rule name="Not while saving" prop_id="enabled" out_exp="false"><exp bool_exp="pv0==1"><value>false</value></exp><pv_name>$(P):$(S):SNAP:STATE</pv_name></rule></rules>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>SNAP:NAME</name><x>114</x><y>58</y><width>106</width><height>26</height>
+    <pv_name>$(P):$(S):SNAP:NAME</pv_name><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><format>6</format>
+    <tooltip>Name of the saved image files: &lt;name&gt;_&lt;time&gt;_001.tiff. The screen's name until changed; letters, digits, - . _ (anything else becomes _)</tooltip>
   </widget>
 </display>

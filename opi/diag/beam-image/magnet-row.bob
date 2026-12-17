@@ -8,8 +8,9 @@
   <height>30</height>
   <widget type="label" version="2.0.0">
     <name>Name</name>
+    <x>0</x>
     <text>$(N)</text>
-    <width>70</width>
+    <width>76</width>
     <height>28</height>
     <font><font family="Liberation Sans" style="BOLD" size="14"/></font>
     <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
@@ -19,9 +20,9 @@
   <widget type="textupdate" version="2.0.0">
     <name>State</name>
     <pv_name>$(M):STATE_RB</pv_name>
-    <x>72</x>
+    <x>78</x>
     <y>3</y>
-    <width>74</width>
+    <width>50</width>
     <height>22</height>
     <font><font family="Liberation Sans" style="BOLD" size="11"/></font>
     <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
@@ -43,9 +44,9 @@
   <widget type="textupdate" version="2.0.0">
     <name>Readback</name>
     <pv_name>$(M):CURRENT_RB</pv_name>
-    <x>150</x>
+    <x>130</x>
     <y>1</y>
-    <width>80</width>
+    <width>76</width>
     <height>26</height>
     <font><font family="Liberation Sans" style="BOLD" size="14"/></font>
     <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
@@ -71,20 +72,28 @@
   <widget type="spinner" version="2.0.0">
     <name>Setpoint</name>
     <pv_name>$(M):CURRENT_SP</pv_name>
-    <x>234</x>
+    <x>208</x>
     <y>1</y>
-    <width>110</width>
+    <width>92</width>
     <height>26</height>
     <format>1</format>
     <precision>3</precision>
     <show_units>false</show_units>
     <increment>$(STEP=0.1)</increment>
+    <rules>
+      <rule name="Step from the row" prop_id="increment" out_exp="true">
+        <exp bool_exp="pv0 &gt; 0">
+          <expression>pv0</expression>
+        </exp>
+        <pv_name>loc://beam_image_step_$(N)&lt;VDouble&gt;($(STEP=0.1))</pv_name>
+      </rule>
+    </rules>
     <limits_from_pv>$(PVLIMITS=true)</limits_from_pv>
     <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
     <minimum>$(MIN=-1000000)</minimum>
     <maximum>$(MAX=1000000)</maximum>
-    <tooltip>Setpoint of $(N), within $(LIMITS=the limits of its power supply). The arrows (or arrow keys) change it by $(STEP=0.1).</tooltip>
+    <tooltip>Setpoint of $(N), within $(LIMITS=the limits of its power supply). The arrows (or arrow keys) change it by the step on the right.</tooltip>
   </widget>
   <widget type="action_button" version="3.0.0">
     <name>Scan</name>
@@ -112,5 +121,20 @@
         <description>Scan $(N)</description>
       </action>
     </actions>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Step</name>
+    <x>302</x>
+    <y>1</y>
+    <width>44</width>
+    <height>26</height>
+    <pv_name>loc://beam_image_step_$(N)&lt;VDouble&gt;($(STEP=0.1))</pv_name>
+    <font><font family="Liberation Sans" style="REGULAR" size="11"/></font>
+    <format>0</format>
+    <precision>-1</precision>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Step of the setpoint arrows for $(N). It starts from $(STEP=0.1) (its step in values.yaml, else its type's), and is kept for $(N) on every screen of this Phoebus until it is closed</tooltip>
   </widget>
 </display>

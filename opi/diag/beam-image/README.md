@@ -55,8 +55,9 @@ They act on the IOC, so they change what **every** console sees.
 - **Subtract it**: uses the dark image or not. The dark image is lost when the IOC restarts.
 - **Save image** (in the *Real image* box): the camera writes the next images (how many: the number beside it) as
   TIFF, full size and raw, in `snapshots/<yyyymmdd>/` inside the scans' camera image folder (by default
-  `/nfs/data/scans`), named `<screen>_<hhmmss>_001.tiff`; `index.csv` there gets a row with the time, the fit, the
-  charge and every magnet's readback. The text beside it says when it saved, or why not (red). It works without beam
+  `/nfs/data/scans`), named `<name>_<hhmmss>_001.tiff`, `<name>` from the field beside it (the screen's name until
+  changed, for every console); `index.csv` there gets a row with the time, the fit, the
+  charge and every magnet's readback. The text at the bottom of the image says when it saved, or why not (red). It works without beam
   too, but not while a scan is saving images.
 
 ## Charge and magnets (right column)
@@ -73,7 +74,8 @@ order. The rows are built by the panel from what the IOC publishes (`ELEM:JSON`)
 | name | hover for the type and the PV of the power supply |
 | state | green: on; grey: off; red: anything else (standby, interlock, error) |
 | readback | yellow when far from the setpoint |
-| setpoint | write it, or step it with the arrows (by 0.05 for correctors, 0.2 quadrupoles, 0.5 solenoids, 0.1 dipoles, or the magnet's own `step`). Limited to the magnet's `min` and `max` from `values.yaml` if set, otherwise to the power supply's own |
+| setpoint | write it, or step it with the arrows (or arrow keys) by the row's *Step*. Limited to the magnet's `min` and `max` from `values.yaml` if set, otherwise to the power supply's own |
+| Step | how much the arrows change the setpoint. It starts from the magnet's `step` in `values.yaml` (if missing: 0.05 for correctors, 0.2 quadrupoles, 0.5 solenoids, 0.1 dipoles); change it here, for this console only: it holds for that magnet on every screen until Phoebus is closed |
 | Scan | chooses this screen and magnet in the scan window, and opens it |
 
 The red line above the rows lists the magnets with a problem: not on, not answering, setpoint outside its `min`/`max`,
