@@ -1,8 +1,9 @@
 """Fills the menu with the screens of the beam image IOCs in values.yaml, and shows the one chosen.
 
 Runs on the embedded display when it opens (nothing chosen yet) and at every choice. An IOC is taken when its devtype is
-"beamimage"; each of its devices is a screen. Macros: CONFFILE, the YAML relative to this display; SCREEN, the one shown
-first (optional, otherwise the first of the YAML).
+"beamimage"; each of its devices is a screen, named "<screen> SIM" when the IOC simulates (simulate: true).
+Macros: CONFFILE, the YAML relative to this display; SCREEN, the one shown first (optional, otherwise the first of
+the YAML).
 """
 from org.csstudio.display.builder.runtime.script import ScriptUtil, PVUtil
 from java.io import FileInputStream, InputStreamReader
@@ -27,7 +28,7 @@ def screens(path):
             continue
         prefix = ioc.get("iocprefix") or (defaults.get("beamimage") or {}).get("iocprefix")
         for device in ioc.get("devices") or []:
-            name = str(device.get("name"))
+            name = str(device.get("name")) + (" SIM" if ioc.get("simulate") else "")
             found.append((name, {"P": str(prefix), "S": name, "U": "mm" if device.get("um_per_px") else "px"}))
     names = [n for n, _ in found]
     # the same name in two IOCs: show the prefix too
