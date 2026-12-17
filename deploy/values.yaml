@@ -608,12 +608,16 @@ epicsConfiguration:
       iocbin: "/opt/libera-ioc/bin/liberaIOC"
       devices:
         - name: "BPM01"
+          geo: 70
           channel: 3
         - name: "BPM02"
+          geo: 170
           channel: 4
         - name: "BPM03"
+          geo: 240
           channel: 5
         - name: "BPM04"
+          geo: 270
           channel: 6
     
       host: "bdelilibera03.int.eli-np.ro" # "10.16.4.69" ## "" "bdelilibera01.int.eli-np.ro" non va spe
@@ -636,6 +640,7 @@ epicsConfiguration:
       pva: false
       devices:
         - name: "BPM05"
+          geo: 340
           channel: 3
         
       host: "bdelilibera02.int.eli-np.ro"
@@ -919,6 +924,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN01:CAM01"
+          geo: 60
           id: "10.16.4.21" # Basler-a2A1920-51gmBAS-40458493
           
         
@@ -951,6 +957,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN02:CAM01"
+          geo: 160
           id: "10.16.4.22" ## Basler-a2A1920-51gmBAS-40458497
           
           
@@ -986,6 +993,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN03:CAM01"
+          geo: 250
           id: "10.16.4.36" ## Basler-a2A1920-51gmBAS-40458491
           
           
@@ -1021,6 +1029,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN04:CAM01"
+          geo: 260
           id: "10.16.4.37"  # Basler-a2A1920-51gmBAS-40458491
           
           
@@ -1055,6 +1064,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN05:CAM01"
+          geo: 350
           id: "10.16.4.38" ## Basler-a2A1920-51gmBAS-40458491
           
           
@@ -1087,6 +1097,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN06:CAM01"
+          geo: 370
           id: "10.16.4.41" ## Basler-a2A1920-51gmBAS-40458491
           
           
@@ -1118,6 +1129,7 @@ epicsConfiguration:
           value: true
       devices:
         - name: "SCN07:CAM01"
+          geo: 380
           id: "10.16.4.29" #sostituita  
           
               
@@ -1489,6 +1501,7 @@ epicsConfiguration:
         type: "cifs"
       devices:
           - name: "DIA:FCT01"
+            geo: 30
             devtype: "m9210"
             dev: "PCI::INSTR0"
             buffer: 2059
@@ -1521,6 +1534,7 @@ epicsConfiguration:
               - name: "MSGS"
                 value: "ON"
           - name: "DIA:FCT02"
+            geo: 330
             devtype: "m9210"
             dev: "PCI::INSTR1"
             buffer: 2059
@@ -2797,6 +2811,7 @@ epicsConfiguration:
           value: "lel-mag-spsu01.int.eli-np.ro" # 10.16.4.45
       devices:
           - name: "SOL01:COIL01"
+            geo: 10
             ps:
               current:
                 max: 176
@@ -2817,6 +2832,7 @@ epicsConfiguration:
       opi: "sigmaphi/sigmaPhiStart.bob"
       devices:
           - name: "SOL01:COIL02"
+            geo: 20
             ps:
               current:
                 max: 176
@@ -2843,26 +2859,32 @@ epicsConfiguration:
           max: 10
       devices:
           - name: "HCOR01"
+            geo: 40
             channel: 1
             zones:
               - M1
           - name: "VCOR01"
+            geo: 50
             channel: 2
             zones:
               - M1
           - name: "HCOR02"
+            geo: 80
             channel: 3
             zones:
               - M2
           - name: "VCOR02"
+            geo: 90
             channel: 5
             zones:
               - M2
           - name: "HCOR03"
+            geo: 140
             channel: 7
             zones:
               - M2
           - name: "VCOR03"
+            geo: 150
             channel: 9
             zones:
               - M2
@@ -2882,6 +2904,7 @@ epicsConfiguration:
           value: "lel-mag-spsu03.int.eli-np.ro." # 10.16.4.46
       devices:
           - name: "SOL02:COIL0103"
+            geo: 100
             ps:
               current:
                 max: 176
@@ -2902,6 +2925,7 @@ epicsConfiguration:
           value: "lel-mag-spsu04.int.eli-np.ro" # 10.16.4.47
       devices:
           - name: "SOL02:COIL0406"
+            geo: 110
             ps:
               current:
                 max: 176
@@ -2922,6 +2946,7 @@ epicsConfiguration:
           value: "lel-mag-spsu05.int.eli-np.ro" # 10.16.4.42
       devices:
           - name: "SOL02:COIL0709"
+            geo: 120
             ps:
               current:
                 max: 176
@@ -2943,6 +2968,7 @@ epicsConfiguration:
           value: "lel-mag-spsu06.int.eli-np.ro" # 10.16.4.43
       devices:
           - name: "SOL02:COIL1012"
+            geo: 130
             ps:
               current:
                 max: 176
@@ -2968,18 +2994,22 @@ epicsConfiguration:
           max: 10
       devices:
           - name: "HCOR04"
+            geo: 180
             channel: 1
             zones:
               - M3
           - name: "VCOR04"
+            geo: 190
             channel: 3
             zones:
               - M3
           - name: "HCOR05"
+            geo: 200
             channel: 5
             zones:
               - M3
           - name: "VCOR05"
+            geo: 210
             channel: 7
             zones:
               - M3
@@ -3004,18 +3034,22 @@ epicsConfiguration:
           max: 10
       devices:
           - name: "HCOR06"
+            geo: 220
             channel: 1
             zones:
               - M4
           - name: "VCOR06"
+            geo: 230
             channel: 2
             zones:
               - M4
           - name: "HCOR07"
+            geo: 310
             channel: 3
             zones:
               - M4
           - name: "VCOR07"
+            geo: 320
             channel: 4
             zones:
               - M4
@@ -3038,6 +3072,7 @@ epicsConfiguration:
           value: "lel-mag-qpsu01.int.eli-np.ro" # 10.16.4.50
       devices:
           - name: "QUAD01"
+            geo: 280
             ps:
               current:
                 max: 50
@@ -3059,6 +3094,7 @@ epicsConfiguration:
           value: "lel-mag-qpsu02.int.eli-np.ro" #10.16.4.51
       devices:
           - name: "QUAD02"
+            geo: 290
             ps:
               current:
                 max: 50
@@ -3080,6 +3116,7 @@ epicsConfiguration:
           value: "lel-mag-qpsu03.int.eli-np.ro" # 10.16.4.52
       devices:
           - name: "QUAD03"
+            geo: 300
             ps:
               current:
                 max: 50
@@ -3101,6 +3138,7 @@ epicsConfiguration:
           value: "lel-mag-dpsu01.int.eli-np.ro" # 10.16.4.53
       devices:
           - name: "DIP01"
+            geo: 360
             ps:
               current:
                 max: 138
@@ -3189,21 +3227,27 @@ epicsConfiguration:
       devices:
         - axid: 1
           name: SCN01:MOT01
+          geo: 60
           
         - axid: 2
           name: SCN02:MOT01
+          geo: 160
           
         - axid: 3
           name: SCN03:MOT01
+          geo: 250
           
         - axid: 4
           name: SCN04:MOT01
+          geo: 260
          
         - axid: 5
           name: SCN05:MOT01
+          geo: 350
           
         - axid: 6
           name: SCN06:MOT01
+          geo: 370
 
         # - axid: 7
         #   name: SCN07:MOT01
@@ -3235,6 +3279,7 @@ epicsConfiguration:
   
         - axid: 7
           name: SCN07:MOT01      
+          geo: 380
     plcs:
       name: "plcs"
       asset: ""
