@@ -16,6 +16,34 @@ How it calculates them: <https://github.com/infn-epics/beam-image>.
 In `diagnostics_demo.bob`, button **Beam image** in the **Camera** tab or in the **Orbit** tab. Choose the screen from
 the menu at the top right.
 
+### From another display
+
+Open `beam-image.bob` with the macro `SCREEN` set to the screen to show first; leave it out (or empty, or `AUTO`) for
+AUTO, the screen the beam is on. Nothing else is needed. For example, a button next to SCN06 in a synoptic, with the
+path from that display's folder:
+
+```xml
+<widget type="action_button" version="3.0.0">
+  <name>Beam image SCN06</name>
+  <actions>
+    <action type="open_display">
+      <file>diag/beam-image/beam-image.bob</file>
+      <macros><SCREEN>SCN06</SCREEN></macros>
+      <target>window</target>
+      <description>Beam image SCN06</description>
+    </action>
+  </actions>
+  <text>SCN06</text>
+</widget>
+```
+
+| Macro | Default | Meaning |
+|---|---|---|
+| `SCREEN` | AUTO | screen shown when the window opens: its name (`SCN06`, case does not matter) or the menu label (`SCN06 SIM`). An unknown name gives AUTO, and the title says `no screen <name>`. The menu can still change it; each window keeps its own |
+| `CONFFILE` | `../../../deploy/values.yaml` | the configuration, relative to this folder |
+| `SIM` | `false` | `true`: the simulated screens in the menu too |
+| `BEAMP` | `LEL:BEAM` | the beam image IOC whose `ACTIVE:NAME` AUTO follows |
+
 The panel does not insert screens, start cameras or change gain and exposure: use their own panels. It does set the
 magnets acting on the screen, and can start automatic scans of them.
 
@@ -173,5 +201,4 @@ State on 16 December 2026:
 | `Scripts/magnet_rows.py` | builds the magnet rows from `ELEM:JSON` of the screen shown |
 | `Scripts/scan_magnets.py` | fills the scan window's *Magnet* menu from `SCAN:ELEMENTS` |
 
-Macros of `beam-image.bob`: `CONFFILE`, the path of `values.yaml` relative to this folder (`../../../deploy/values.yaml`),
-and `SCREEN`, the screen shown first (optional, otherwise the first of the list).
+Macros of `beam-image.bob`: see [From another display](#from-another-display).
