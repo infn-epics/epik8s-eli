@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <display version="2.0.0">
   <name>CameraFull</name>
   <width>900</width>
@@ -34,5 +34,33 @@
       </color>
     </background_color>
     <items_from_pv>false</items_from_pv>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open Beam image for selected camera</name>
+    <text>Beam image</text>
+    <x>286</x>
+    <y>608</y>
+    <width>158</width>
+    <height>34</height>
+    <tooltip>Open Beam image for the screen selected in this camera window</tooltip>
+    <actions>
+      <action type="execute">
+        <description>Open Beam image for selected camera</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[import re
+from org.csstudio.display.builder.runtime.script import PVUtil, ScriptUtil
+
+menu = ScriptUtil.findWidgetByName(widget, "CamMenu")
+camera = PVUtil.getString(ScriptUtil.getPrimaryPV(menu)) if menu is not None else ""
+match = re.match(r"^(SCN[0-9]{2}):CAM[0-9]{2}(?: \(|$)", camera or "")
+if match:
+    macros = {"SCREEN": match.group(1), "CONFFILE": "../../../deploy/values.yaml"}
+    ScriptUtil.openDisplay(widget, "../../diag/beam-image/beam-image.bob", "WINDOW", macros)
+else:
+    ScriptUtil.showMessageDialog(widget, "Select a screen camera before opening Beam image.")
+]]></text>
+        </script>
+      </action>
+    </actions>
   </widget>
 </display>

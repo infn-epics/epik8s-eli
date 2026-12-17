@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>SCN Control</name>
+  <width>66</width>
+  <height>168</height>
+  <background_color>
+    <color red="240" green="240" blue="240"/>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>SCN heading</name>
+    <text>$(SCN=SCN?)</text>
+    <x>2</x>
+    <y>1</y>
+    <width>62</width>
+    <height>24</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0"/>
+    </font>
+    <foreground_color>
+      <color red="25" green="82" blue="136"/>
+    </foreground_color>
+    <background_color>
+      <color red="255" green="255" blue="255" alpha="0"/>
+    </background_color>
+    <tooltip>$(P):$(R)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Aperto</name>
+    <height>13</height>
+    <width>13</width>
+    <pv_name>$(P):$(R):MSTA.BD</pv_name>
+    <x>6</x>
+    <y>36</y>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Chiuso</name>
+    <height>13</height>
+    <width>13</width>
+    <pv_name>$(P):$(R):MSTA.B2</pv_name>
+    <x>6</x>
+    <y>51</y>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Moving</name>
+    <height>13</height>
+    <width>13</width>
+    <pv_name>$(P):$(R):MSTA.BA</pv_name>
+    <x>6</x>
+    <y>66</y>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Error</name>
+    <height>13</height>
+    <width>13</width>
+    <pv_name>$(P):$(R):MSTA.B9</pv_name>
+    <x>6</x>
+    <y>81</y>
+    <on_color>
+      <color name="MAJOR" red="255" green="0" blue="0">
+        </color>
+    </on_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_1</name>
+    <vertical_alignment>1</vertical_alignment>
+    <horizontal_alignment>0</horizontal_alignment>
+    <height>15</height>
+    <text>OUT</text>
+    <x>23</x>
+    <y>35</y>
+    <width>36</width>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="10.0">
+        </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_2</name>
+    <vertical_alignment>1</vertical_alignment>
+    <horizontal_alignment>0</horizontal_alignment>
+    <height>15</height>
+    <text>IN</text>
+    <x>23</x>
+    <y>50</y>
+    <width>36</width>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="10.0">
+        </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_3</name>
+    <vertical_alignment>1</vertical_alignment>
+    <horizontal_alignment>0</horizontal_alignment>
+    <height>15</height>
+    <text>RUN</text>
+    <x>23</x>
+    <y>65</y>
+    <width>36</width>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="10.0">
+        </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_4</name>
+    <vertical_alignment>1</vertical_alignment>
+    <horizontal_alignment>0</horizontal_alignment>
+    <height>15</height>
+    <text>ERR</text>
+    <x>23</x>
+    <y>80</y>
+    <width>36</width>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="10.0">
+        </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button</name>
+    <height>19</height>
+    <x>7</x>
+    <actions execute_as_one="true">
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(P):$(R):ACT</pv_name>
+        <value>3</value>
+      </action>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(P):$(R):ACTX_SP</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>OUT</text>
+    <y>101</y>
+    <width>51</width>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12.0">
+        </font>
+    </font>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_4</name>
+    <height>19</height>
+    <actions execute_as_one="true">
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(P):$(R):ACT</pv_name>
+        <value>4</value>
+      </action>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(P):$(R):ACTX_SP</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>IN</text>
+    <x>7</x>
+    <y>122</y>
+    <width>51</width>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12.0">
+        </font>
+    </font>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_5</name>
+    <height>19</height>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>$(P):$(R):ACTX_SP</pv_name>
+        <value>2</value>
+      </action>
+    </actions>
+    <text>STOP</text>
+    <x>7</x>
+    <y>143</y>
+    <width>51</width>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12.0">
+        </font>
+    </font>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+</display>

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0"><name>ELI Diagnostics - ICT</name><width>1400</width><height>730</height><widget type="textupdate" version="2.0.0">
+            <name>Text Update</name>
+            <pv_name>LEL:DIA:FCT01:AI0:CHARGE_FINAL</pv_name>
+            <x>150</x>
+            <y>15</y>
+          <width>220</width><height>32</height><font><font family="Liberation Sans" style="BOLD" size="20.0"/></font></widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_1</name>
+            <pv_name>LEL:DIA:FCT02:AI0:CHARGE_FINAL</pv_name>
+            <x>850</x>
+            <y>15</y>
+            <width>220</width>
+          <height>32</height><font><font family="Liberation Sans" style="BOLD" size="20.0"/></font></widget>
+          <widget type="stripchart" version="2.1.0">
+            <name>Strip Chart</name>
+            <x>20</x>
+            <y>70</y>
+            <width>1340</width>
+            <start>3 minute</start>
+            <traces>
+              <trace>
+                <name>$(traces[0].y_pv)</name>
+                <y_pv>LEL:DIA:FCT01:AI0:CHARGE_FINAL</y_pv>
+                <axis>0</axis>
+                <trace_type>2</trace_type>
+                <color>
+                  <color red="0" green="0" blue="255">
+                  </color>
+                </color>
+                <line_width>2</line_width>
+                <point_type>0</point_type>
+                <point_size>10</point_size>
+                <visible>true</visible>
+              </trace>
+              <trace>
+                <name>$(traces[1].y_pv)</name>
+                <y_pv>LEL:DIA:FCT02:AI0:CHARGE_FINAL</y_pv>
+                <axis>0</axis>
+                <trace_type>2</trace_type>
+                <color>
+                  <color red="255" green="0" blue="0">
+                  </color>
+                </color>
+                <line_width>2</line_width>
+                <point_type>0</point_type>
+                <point_size>10</point_size>
+                <visible>true</visible>
+              </trace>
+            </traces>
+          <height>550</height></widget>
+          <widget type="label" version="2.0.0">
+            <name>Label</name>
+            <text>Charge ICT1</text>
+            <x>20</x>
+            <y>15</y>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="16.0">
+              </font>
+            </font>
+          <width>125</width><height>32</height><vertical_alignment>1</vertical_alignment></widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_3</name>
+            <text>Charge ICT2</text>
+            <x>720</x>
+            <y>15</y>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="16.0">
+              </font>
+            </font>
+          <width>125</width><height>32</height><vertical_alignment>1</vertical_alignment></widget>
+        </display>

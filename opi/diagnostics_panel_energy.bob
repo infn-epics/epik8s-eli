@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0"><name>ELI Diagnostics - Energy</name><width>1400</width><height>730</height><widget type="embedded" version="2.0.0">
+            <name>Embedded Display</name>
+            <file>diag/energy/energy.bob</file>
+            <x>8</x>
+            <y>17</y>
+            <width>990</width>
+            <height>700</height>
+          </widget>
+          <widget type="image" version="2.0.0">
+            <name>CameraImage</name>
+            <pv_name>pva://$(DEVICE):$(CAM):PVA:OUTPUT</pv_name>
+            <x>988</x>
+            <y>117</y>
+            <height>505</height>
+            <show_toolbar>true</show_toolbar>
+            <rules>
+              <rule name="interactive" prop_id="rois[0].interactive" out_exp="false">
+                <exp bool_exp="pv0&lt;1">
+                  <value>false</value>
+                </exp>
+                <pv_name>loc://roi_interactive(1)</pv_name>
+              </rule>
+            </rules>
+            <scripts>
+              <script file="Scripts/ImageScale.py">
+                <pv_name>loc://max_cmap</pv_name>
+              </script>
+              <script file="EmbeddedPy">
+                <text><![CDATA[# Embedded python script
+from org.csstudio.display.builder.runtime.script import PVUtil, ScriptUtil
+
+# Get the value from the PV (first in the PV bindings list)
+show_roi = PVUtil.getDouble(pvs[0])
+
+# Set visibility
+if show_roi==0: 
+	 widget.setPropertyValue('rois[0].visible', False)
+else:
+	 widget.setPropertyValue('rois[0].visible', True)]]></text>
+                <pv_name>loc://showROI</pv_name>
+              </script>
+              <script file="EmbeddedPy">
+                <text><![CDATA[# Embedded python script
+from org.csstudio.display.builder.runtime.script import PVUtil, ScriptUtil
+
+autoscale_value = PVUtil.getDouble(pvs[0])
+# Set auto-scale based on PV
+if autoscale_value==0: 
+	widget.setPropertyValue("autoscale", False)
+else:
+	widget.setPropertyValue("autoscale", True)
+]]></text>
+                <pv_name>loc://autoScale</pv_name>
+              </script>
+            </scripts>
+            <limits_from_pv>true</limits_from_pv>
+            <unsigned>true</unsigned>
+            <autoscale>false</autoscale>
+            <maximum>4095.0</maximum>
+            <cursor_info_pv>loc://cursor_info</cursor_info_pv>
+            <x_pv>loc://cursor_x</x_pv>
+            <y_pv>loc://cursor_y</y_pv>
+            <rois>
+              <roi>
+                <name>imageROI</name>
+                <color>
+                  <color red="255" green="168" blue="0">
+                  </color>
+                </color>
+                <visible>true</visible>
+                <interactive>true</interactive>
+                <x_pv>loc://roi_x(20)</x_pv>
+                <y_pv>loc://roi_y(20)</y_pv>
+                <width_pv>loc://roi_w(100)</width_pv>
+                <height_pv>loc://roi_h(100)</height_pv>
+                <file/>
+              </roi>
+            </rois>
+          </widget>
+        </display>

@@ -1,406 +1,83 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
+<!--Saved on 2026-11-13 16:53:15 by georg-->
 <display version="2.0.0">
   <name>diagnostics_demo</name>
-  <width>1380</width>
-  <height>650</height>
+  <width>1400</width>
+  <height>760</height>
   <widget type="tabs" version="2.0.0">
     <name>DiagTools</name>
     <tabs>
       <tab>
-        <name>Flags</name>
+        <name>Overview</name>
         <children>
           <widget type="picture" version="2.0.0">
-            <name>Synoptic_2</name>
-            <file>img/eli-layout2-SCN.png</file>
+            <name>Overview beamline</name>
+            <file>img/eli-layout2-diagnostics-overview.png</file>
             <width>1388</width>
-            <height>707</height>
+            <height>413</height>
+            <x>0</x>
+            <y>0</y>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Overview ICT1</name>
             <actions>
               <action type="open_display">
+                <file>common/m9210/m9210_Main.bob</file>
+                <macros>
+                  <DEVICE>LEL:DIA:FCT01</DEVICE>
+                </macros>
+                <target>window</target>
                 <description>Open Display</description>
-                <file>diag/libera-bpm-opi/GUI/LiberaSinglePassE/opi/main.bob</file>
-                <target>replace</target>
               </action>
             </actions>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>MotorController</name>
-            <actions>
-              <action type="open_display">
-                <description>Motor Controller</description>
-                <file>common/motor-tml/TML.bob</file>
-                <macros>
-                  <PREFIX>LEL:</PREFIX>
-                  <CONFFILE>mot_list.ini</CONFFILE>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <x>73</x>
-            <y>570</y>
-            <width>200</width>
-            <height>40</height>
+            <text>ICT1
+Open</text>
+            <x>95</x>
+            <y>276</y>
+            <width>82</width>
+            <height>37</height>
+            <tooltip>Open ICT1 - LEL:DIA:FCT01</tooltip>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="18.0">
-              </font>
+              <font family="Liberation Sans" style="BOLD" size="13.0"/>
             </font>
-            <tooltip>$(actions)</tooltip>
-          </widget>
-          <widget type="template" version="2.0.0">
-            <name>Template/Instance</name>
-            <x>192</x>
-            <y>138</y>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_20</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN01:MOT01</R>
-              <SCN>SCN01</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>49</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_21</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN02:MOT01</R>
-              <SCN>SCN02</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>299</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_22</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN03:MOT01</R>
-              <SCN>SCN03</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>589</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_23</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN04:MOT01</R>
-              <SCN>SCN04</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>763</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_26</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN05:MOT01</R>
-              <SCN>SCN05</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>928</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_27</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN06:MOT01</R>
-              <SCN>SCN06</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>1091</x>
-            <y>373</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-          <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_28</name>
-            <macros>
-              <P>LEL</P>
-              <R>SCN07:MOT01</R>
-              <SCN>SCN07</SCN>
-            </macros>
-            <file>common/motor-tml/flag-simple.bob</file>
-            <x>1208</x>
-            <y>525</y>
-            <width>160</width>
-            <height>130</height>
-            <resize>1</resize>
-          </widget>
-        </children>
-      </tab>
-      <tab>
-        <name>Camera</name>
-        <children>
-          <widget type="action_button" version="3.0.0">
-            <name>cameraInterfaceBase</name>
-            <actions>
-              <action type="open_display">
-                <description>Camera APP</description>
-                <file>common/camera/Camera.bob</file>
-                <macros>
-                  <DEVICE>LEL</DEVICE>
-                  <CAM></CAM>
-                  <CONFFILE>cam_list.ini</CONFFILE>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>CAMERA APP</text>
-            <x>52</x>
-            <y>368</y>
-            <width>160</width>
-            <height>110</height>
-            <visible>false</visible>
-            <tooltip>$(actions)</tooltip>
+            <foreground_color>
+              <color red="18" green="74" blue="103"/>
+            </foreground_color>
+            <background_color>
+              <color red="145" green="212" blue="233"/>
+            </background_color>
           </widget>
           <widget type="action_button" version="3.0.0">
-            <name>cameraInterfaceBase_1</name>
+            <name>Overview ICT2</name>
             <actions>
               <action type="open_display">
-                <description>Camera Scren APP</description>
-                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <file>common/m9210/m9210_Main.bob</file>
                 <macros>
-                  <DEVICE>LEL</DEVICE>
-                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <DEVICE>LEL:DIA:FCT02</DEVICE>
                 </macros>
                 <target>window</target>
-              </action>
-            </actions>
-            <text>CAMERA Screen</text>
-            <x>52</x>
-            <y>58</y>
-            <width>190</width>
-            <height>130</height>
-            <tooltip>$(actions)</tooltip>
-          </widget>
-          <widget type="group" version="3.0.0">
-            <name>Light</name>
-            <x>122</x>
-            <y>298</y>
-            <width>220</width>
-            <height>120</height>
-            <widget type="bool_button" version="2.0.0">
-              <name>Boolean Button</name>
-              <pv_name>LEL:ILLUM:ICPDAS:CAMILLUM:RLY_SP</pv_name>
-              <x>72</x>
-              <y>12</y>
-              <height>50</height>
-            </widget>
-            <widget type="led" version="2.0.0">
-              <name>LED</name>
-              <pv_name>LEL:ILLUM:ICPDAS:CAMILLUM:RLY_RB</pv_name>
-              <x>12</x>
-              <y>12</y>
-              <width>50</width>
-              <height>50</height>
-            </widget>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImageCamera</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image: real and virtual</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>Beam image</text>
-            <x>342</x>
-            <y>58</y>
-            <width>190</width>
-            <height>130</height>
-            <tooltip>$(actions)</tooltip>
-          </widget>
-          <widget type="label" version="2.0.0">
-            <name>Label_BeamImageScreens</name>
-            <text>Beam image on a screen</text>
-            <x>342</x>
-            <y>200</y>
-            <width>400</width>
-            <height>24</height>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="14.0">
-              </font>
-            </font>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN01</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN01</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN01</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN01</text>
-            <x>342</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN01 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN02</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN02</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN02</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN02</text>
-            <x>442</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN02 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN03</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN03</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN03</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN03</text>
-            <x>542</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN03 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN04</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN04</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN04</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN04</text>
-            <x>642</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN04 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN05</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN05</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN05</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN05</text>
-            <x>742</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN05 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN06</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN06</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN06</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN06</text>
-            <x>842</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN06 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_BeamImage_SCN07</name>
-            <actions>
-              <action type="open_display">
-                <description>Beam image SCN07</description>
-                <file>diag/beam-image/beam-image.bob</file>
-                <macros>
-                  <SCREEN>SCN07</SCREEN>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>SCN07</text>
-            <x>942</x>
-            <y>228</y>
-            <width>90</width>
-            <height>40</height>
-            <tooltip>Beam image: real and virtual, on SCN07 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
-          </widget>
-        </children>
-      </tab>
-      <tab>
-        <name>BPM</name>
-        <children>
-          <widget type="picture" version="2.0.0">
-            <name>Synoptic_3</name>
-            <file>img/eli-layout2-BPM.png</file>
-            <width>1388</width>
-            <height>707</height>
-            <actions>
-              <action type="open_display">
                 <description>Open Display</description>
-                <file>diag/libera-bpm-opi/GUI/LiberaSinglePassE/opi/main.bob</file>
-                <target>replace</target>
               </action>
             </actions>
+            <text>ICT2
+Open</text>
+            <x>950</x>
+            <y>276</y>
+            <width>82</width>
+            <height>37</height>
+            <tooltip>Open ICT2 - LEL:DIA:FCT02</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="13.0"/>
+            </font>
+            <foreground_color>
+              <color red="18" green="74" blue="103"/>
+            </foreground_color>
+            <background_color>
+              <color red="145" green="212" blue="233"/>
+            </background_color>
           </widget>
           <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_14</name>
+            <name>Overview BPM01</name>
             <macros>
               <P>LEL:DIA:BPM01</P>
               <BPM1>BPM01</BPM1>
@@ -411,10 +88,10 @@
               <BOARD>$(BPM)</BOARD>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
-            <x>121</x>
-            <y>328</y>
-            <width>64</width>
-            <height>36</height>
+            <x>169</x>
+            <y>336</y>
+            <width>82</width>
+            <height>37</height>
             <resize>4</resize>
             <transparent>true</transparent>
             <actions>
@@ -427,9 +104,10 @@
                 <target>replace</target>
               </action>
             </actions>
+            <tooltip>Open BPM01 measurements - Libera SPE</tooltip>
           </widget>
           <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_15</name>
+            <name>Overview BPM02</name>
             <macros>
               <P>LEL:DIA:BPM01</P>
               <BPM1>BPM01</BPM1>
@@ -440,10 +118,10 @@
               <BOARD>$(BPM)</BOARD>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
-            <x>381</x>
-            <y>328</y>
-            <width>64</width>
-            <height>36</height>
+            <x>413</x>
+            <y>336</y>
+            <width>82</width>
+            <height>37</height>
             <resize>4</resize>
             <transparent>true</transparent>
             <actions>
@@ -456,9 +134,10 @@
                 <target>replace</target>
               </action>
             </actions>
+            <tooltip>Open BPM02 measurements - Libera SPE</tooltip>
           </widget>
           <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_16</name>
+            <name>Overview BPM03</name>
             <macros>
               <P>LEL:DIA:BPM01</P>
               <BPM1>BPM01</BPM1>
@@ -469,10 +148,10 @@
               <BOARD>$(BPM)</BOARD>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
-            <x>702</x>
-            <y>328</y>
-            <width>64</width>
-            <height>36</height>
+            <x>651</x>
+            <y>336</y>
+            <width>82</width>
+            <height>37</height>
             <resize>4</resize>
             <transparent>true</transparent>
             <actions>
@@ -485,9 +164,10 @@
                 <target>replace</target>
               </action>
             </actions>
+            <tooltip>Open BPM03 measurements - Libera SPE</tooltip>
           </widget>
           <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_17</name>
+            <name>Overview BPM04</name>
             <macros>
               <P>LEL:DIA:BPM01</P>
               <BPM1>BPM01</BPM1>
@@ -498,10 +178,10 @@
               <BOARD>$(BPM)</BOARD>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
-            <x>911</x>
-            <y>328</y>
-            <width>64</width>
-            <height>36</height>
+            <x>861</x>
+            <y>336</y>
+            <width>82</width>
+            <height>37</height>
             <resize>4</resize>
             <transparent>true</transparent>
             <actions>
@@ -514,9 +194,10 @@
                 <target>replace</target>
               </action>
             </actions>
+            <tooltip>Open BPM04 measurements - Libera SPE</tooltip>
           </widget>
           <widget type="embedded" version="2.0.0">
-            <name>Embedded Display_18</name>
+            <name>Overview BPM05</name>
             <macros>
               <P>LEL:DIA:BPM02</P>
               <BPM1>BPM05</BPM1>
@@ -527,10 +208,10 @@
               <BOARD>$(BPM)</BOARD>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
-            <x>1025</x>
-            <y>328</y>
-            <width>64</width>
-            <height>36</height>
+            <x>1008</x>
+            <y>336</y>
+            <width>82</width>
+            <height>37</height>
             <resize>4</resize>
             <transparent>true</transparent>
             <actions>
@@ -543,6 +224,322 @@
                 <target>replace</target>
               </action>
             </actions>
+            <tooltip>Open BPM05 measurements - Libera SPE</tooltip>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_20</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN01:MOT01</R>
+              <SCN>SCN01</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>56</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_21</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN02:MOT01</R>
+              <SCN>SCN02</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>348</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_22</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN03:MOT01</R>
+              <SCN>SCN03</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>710</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_23</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN04:MOT01</R>
+              <SCN>SCN04</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>810</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_26</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN05:MOT01</R>
+              <SCN>SCN05</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>1071</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_28</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN07:MOT01</R>
+              <SCN>SCN07</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>1172</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Embedded Display_27</name>
+            <macros>
+              <P>LEL</P>
+              <R>SCN06:MOT01</R>
+              <SCN>SCN06</SCN>
+            </macros>
+            <file>diag/comp/diagnostics_scn_control.bob</file>
+            <x>1251</x>
+            <y>414</y>
+            <width>66</width>
+            <height>168</height>
+            <resize>1</resize>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN01:CAM01 camera</name>
+            <text>CAMERA01
+Open</text>
+            <x>52</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN01:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN01:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN01:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN02:CAM01 camera</name>
+            <text>CAMERA02
+Open</text>
+            <x>344</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN02:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN02:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN02:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN03:CAM01 camera</name>
+            <text>CAMERA03
+Open</text>
+            <x>706</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN03:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN03:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN03:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN04:CAM01 camera</name>
+            <text>CAMERA04
+Open</text>
+            <x>806</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN04:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN04:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN04:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN05:CAM01 camera</name>
+            <text>CAMERA05
+Open</text>
+            <x>1067</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN05:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN05:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN05:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN07:CAM01 camera</name>
+            <text>CAMERA07
+Open</text>
+            <x>1168</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN07:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN07:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN07:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN06:CAM01 camera</name>
+            <text>CAMERA06
+Open</text>
+            <x>1247</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
+            <tooltip>Open LEL:SCN06:CAM01 in a new window</tooltip>
+            <actions>
+              <action type="open_display">
+                <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+                <macros>
+                  <DEVICE>LEL</DEVICE>
+                  <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+                  <INITIAL_CAMERA>SCN06:CAM01</INITIAL_CAMERA>
+                </macros>
+                <target>window</target>
+                <description>Open LEL:SCN06:CAM01</description>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124"/>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252"/>
+            </background_color>
           </widget>
         </children>
       </tab>
@@ -587,6 +584,151 @@
             <height>80</height>
             <tooltip>$(actions)</tooltip>
           </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_BeamImageScreens</name>
+            <text>Beam image on a screen</text>
+            <x>249</x>
+            <y>137</y>
+            <width>400</width>
+            <height>24</height>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="14.0">
+              </font>
+            </font>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN01</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN01</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN01</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN01</text>
+            <x>249</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN01 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN02</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN02</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN02</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN02</text>
+            <x>349</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN02 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN03</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN03</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN03</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN03</text>
+            <x>449</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN03 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN04</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN04</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN04</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN04</text>
+            <x>549</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN04 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN05</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN05</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN05</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN05</text>
+            <x>649</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN05 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN06</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN06</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN06</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN06</text>
+            <x>749</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN06 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN07</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN07</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN07</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN07</text>
+            <x>849</x>
+            <y>169</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN07 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
           <widget type="group" version="3.0.0">
             <name>Orbit Control</name>
             <x>39</x>
@@ -625,67 +767,63 @@
               <y>78</y>
             </widget>
           </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open Orbit separately</name>
+            <text>Open Orbit ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
+            <tooltip>Open only Orbit in a separate window</tooltip>
+            <actions>
+              <action type="open_display">
+                <description>Open Orbit in new window</description>
+                <file>diagnostics_panel_orbit.bob</file>
+                <target>window</target>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+            </font>
+            <foreground_color>
+              <color red="30" green="63" blue="92"/>
+            </foreground_color>
+            <background_color>
+              <color red="234" green="242" blue="248"/>
+            </background_color>
+          </widget>
         </children>
       </tab>
       <tab>
         <name>ICT</name>
         <children>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_4</name>
-            <actions>
-              <action type="open_display">
-                <description>Open Display</description>
-                <file>common/m9210/m9210_Main.bob</file>
-                <macros>
-                  <DEVICE>LEL:DIA:FCT01</DEVICE>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>ICT1</text>
-            <x>38</x>
-            <y>47</y>
-            <width>120</width>
-            <height>120</height>
-            <tooltip>$(actions)</tooltip>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Action Button_5</name>
-            <actions>
-              <action type="open_display">
-                <description>Open Display</description>
-                <file>common/m9210/m9210_Main.bob</file>
-                <macros>
-                  <DEVICE>LEL:DIA:FCT02</DEVICE>
-                </macros>
-                <target>window</target>
-              </action>
-            </actions>
-            <text>ICT2</text>
-            <x>618</x>
-            <y>57</y>
-            <width>120</width>
-            <height>120</height>
-            <tooltip>$(actions)</tooltip>
-          </widget>
           <widget type="textupdate" version="2.0.0">
             <name>Text Update</name>
             <pv_name>LEL:DIA:FCT01:AI0:CHARGE_FINAL</pv_name>
-            <x>138</x>
-            <y>247</y>
+            <x>150</x>
+            <y>15</y>
+            <width>220</width>
+            <height>32</height>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="20.0"/>
+            </font>
           </widget>
           <widget type="textupdate" version="2.0.0">
             <name>Text Update_1</name>
             <pv_name>LEL:DIA:FCT02:AI0:CHARGE_FINAL</pv_name>
-            <x>618</x>
-            <y>247</y>
-            <width>120</width>
+            <x>850</x>
+            <y>15</y>
+            <width>220</width>
+            <height>32</height>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="20.0"/>
+            </font>
           </widget>
           <widget type="stripchart" version="2.1.0">
             <name>Strip Chart</name>
-            <x>38</x>
-            <y>267</y>
-            <width>700</width>
+            <x>20</x>
+            <y>70</y>
+            <width>1340</width>
             <start>3 minute</start>
             <traces>
               <trace>
@@ -717,26 +855,58 @@
                 <visible>true</visible>
               </trace>
             </traces>
+            <height>550</height>
           </widget>
           <widget type="label" version="2.0.0">
             <name>Label</name>
             <text>Charge ICT1</text>
-            <x>18</x>
-            <y>245</y>
+            <x>20</x>
+            <y>15</y>
             <font>
               <font family="Liberation Sans" style="BOLD" size="16.0">
               </font>
             </font>
+            <width>125</width>
+            <height>32</height>
+            <vertical_alignment>1</vertical_alignment>
           </widget>
           <widget type="label" version="2.0.0">
             <name>Label_3</name>
             <text>Charge ICT2</text>
-            <x>498</x>
-            <y>247</y>
+            <x>720</x>
+            <y>15</y>
             <font>
               <font family="Liberation Sans" style="BOLD" size="16.0">
               </font>
             </font>
+            <width>125</width>
+            <height>32</height>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open ICT separately</name>
+            <text>Open ICT ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
+            <tooltip>Open only ICT in a separate window</tooltip>
+            <actions>
+              <action type="open_display">
+                <description>Open ICT in new window</description>
+                <file>diagnostics_panel_ict.bob</file>
+                <target>window</target>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+            </font>
+            <foreground_color>
+              <color red="30" green="63" blue="92"/>
+            </foreground_color>
+            <background_color>
+              <color red="234" green="242" blue="248"/>
+            </background_color>
           </widget>
         </children>
       </tab>
@@ -818,9 +988,193 @@ else:
                 <y_pv>loc://roi_y(20)</y_pv>
                 <width_pv>loc://roi_w(100)</width_pv>
                 <height_pv>loc://roi_h(100)</height_pv>
-                <file></file>
+                <file/>
               </roi>
             </rois>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open Energy separately</name>
+            <text>Open Energy ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
+            <tooltip>Open only Energy in a separate window</tooltip>
+            <actions>
+              <action type="open_display">
+                <description>Open Energy in new window</description>
+                <file>diagnostics_panel_energy.bob</file>
+                <target>window</target>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+            </font>
+            <foreground_color>
+              <color red="30" green="63" blue="92"/>
+            </foreground_color>
+            <background_color>
+              <color red="234" green="242" blue="248"/>
+            </background_color>
+          </widget>
+        </children>
+      </tab>
+      <tab>
+        <name>Motor Controller</name>
+        <children>
+          <widget type="rectangle" version="2.0.0">
+            <name>Motor Controller background</name>
+            <x>0</x>
+            <y>38</y>
+            <width>766</width>
+            <height>647</height>
+            <line_width>0</line_width>
+            <background_color>
+              <color red="237" green="236" blue="235">
+    </color>
+            </background_color>
+          </widget>
+          <widget type="embedded" version="2.0.0">
+            <name>Diagnostics motor controls</name>
+            <file/>
+            <width>766</width>
+            <height>647</height>
+            <resize>2</resize>
+            <transparent>true</transparent>
+            <actions>
+    </actions>
+            <scripts>
+              <script file="EmbeddedPy" check_connections="true">
+                <text><![CDATA[from org.csstudio.display.builder.runtime.script import PVUtil
+
+motor = PVUtil.getString(pvs[0])
+prefix = widget.getEffectiveMacros().getValue("PREFIX")
+if motor and prefix:
+    device = prefix.rstrip(":") + ":" + motor
+    macros = widget.getPropertyValue("macros")
+    if macros.getValue("DEVICE") != device:
+        widget.setPropertyValue("file", "")
+        macros.add("DEVICE", device)
+        widget.setPropertyValue("file", "common/motor-tml/TML_Main.bob")
+]]></text>
+                <pv_name>loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+              </script>
+            </scripts>
+            <border_color>
+              <color name="IO Border" red="215" green="215" blue="215">
+      </color>
+            </border_color>
+            <y>38</y>
+            <macros>
+              <PREFIX>LEL:</PREFIX>
+            </macros>
+          </widget>
+          <widget type="combo" version="2.0.0">
+            <name>Diagnostics motor selector</name>
+            <pv_name>loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+            <x>175</x>
+            <y>83</y>
+            <width>231</width>
+            <height>38</height>
+            <font>
+              <font family="Sans" style="BOLD" size="10.891089108910892">
+      </font>
+            </font>
+            <foreground_color>
+              <color name="IO Foreground" red="0" green="0" blue="0">
+      </color>
+            </foreground_color>
+            <background_color>
+              <color name="IO OutputPV Fg" red="255" green="255" blue="255">
+      </color>
+            </background_color>
+            <actions>
+    </actions>
+            <items_from_pv>false</items_from_pv>
+            <scripts>
+              <script file="EmbeddedPy" check_connections="true">
+                <text><![CDATA[from org.csstudio.display.builder.runtime.script import ScriptUtil, PVUtil
+import os
+
+model = widget.getDisplayModel()
+folder = os.path.dirname(model.getUserData(model.USER_DATA_INPUT_FILE))
+config = PVUtil.getString(pvs[0])
+combo = widget
+devices = []
+try:
+    with open(os.path.join(folder, config), "r") as stream:
+        for line in stream:
+            name = line.strip()
+            if name and not name.startswith(("#", ";")):
+                devices.append(name)
+except (IOError, OSError) as exc:
+    ScriptUtil.showMessageDialog(widget, "Cannot read motor list %s: %s" % (config, exc))
+
+combo.setItems(devices)
+if devices:
+    selection_pv = pvs[1]
+    initial = widget.getEffectiveMacros().getValue("INITIAL_MOTOR")
+    if initial:
+        if initial in devices:
+            selection_pv.write(initial)
+        else:
+            selection_pv.write("")
+            ScriptUtil.showMessageDialog(widget, "Motor %s is not listed in %s." % (initial, config))
+    elif selection_pv.read() is None or PVUtil.getString(selection_pv) not in devices:
+        selection_pv.write(devices[0])
+]]></text>
+                <pv_name>loc://DiagnosticsMotorList_$(DID)&lt;VString&gt;("common/motor-tml/mot_list.ini")</pv_name>
+                <pv_name trigger="false">loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+              </script>
+            </scripts>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_85</name>
+            <text>Device Selection</text>
+            <x>10</x>
+            <y>94</y>
+            <width>176</width>
+            <height>25</height>
+            <font>
+              <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+            </font>
+            <foreground_color>
+              <color name="IO Label" red="0" green="0" blue="0">
+      </color>
+            </foreground_color>
+            <vertical_alignment>1</vertical_alignment>
+            <wrap_words>false</wrap_words>
+            <actions>
+    </actions>
+            <border_color>
+              <color red="0" green="128" blue="255">
+      </color>
+            </border_color>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open Motor Controller separately</name>
+            <text>Open Motor Controller ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
+            <tooltip>Open only Motor Controller in a separate window</tooltip>
+            <actions>
+              <action type="execute">
+                <description>Open Motor Controller in new window</description>
+                <script file="diag/comp/diagnostics_open_panel.py"/>
+              </action>
+            </actions>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+            </font>
+            <foreground_color>
+              <color red="30" green="63" blue="92"/>
+            </foreground_color>
+            <background_color>
+              <color red="234" green="242" blue="248"/>
+            </background_color>
           </widget>
         </children>
       </tab>
@@ -831,7 +1185,17 @@ else:
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
-    <active_tab>1</active_tab>
     <tab_height>25</tab_height>
+    <actions>
+      <action type="execute">
+        <description>Open current tab in new window</description>
+        <script file="diag/comp/diagnostics_open_panel.py"/>
+      </action>
+    </actions>
+    <scripts>
+      <script file="diag/comp/diagnostics_style_motor_tab.py">
+        <pv_name>loc://DiagnosticsMotorTabStyle_$(DID)&lt;VLong&gt;(1)</pv_name>
+      </script>
+    </scripts>
   </widget>
 </display>

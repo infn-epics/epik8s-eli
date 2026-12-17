@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <display version="2.0.0">
   <name>CompactCamera</name>
   <width>990</width>
@@ -79,7 +79,7 @@
                   <pv_name>$(DEVICE):$(CAM):Acquire_RBV</pv_name>
                 </rule>
               </rules>
-              <tooltip></tooltip>
+              <tooltip/>
             </widget>
             <widget type="textupdate" version="2.0.0">
               <name>Text Update Template</name>
@@ -150,7 +150,7 @@
                   <pv_name>$(DEVICE):$(CAM):Acquire_RBV</pv_name>
                 </rule>
               </rules>
-              <tooltip></tooltip>
+              <tooltip/>
             </widget>
             <widget type="label" version="2.0.0">
               <name>Label Template_2</name>
@@ -878,7 +878,7 @@ else:
                 <file>genicam/ADAravis.bob</file>
                 <macros>
                   <P>$(DEVICE):$(CAM):</P>
-                  <R></R>
+                  <R/>
                   <C>$(HW)</C>
                 </macros>
                 <target>window</target>
@@ -1201,19 +1201,19 @@ else:
   </widget>
   <widget type="label" version="2.0.0">
     <name>text #9</name>
-    <text>Compact Camera - $(DEVICE):$(CAM)</text>
+    <text>$(CAMERA_LABEL=Camera)</text>
     <x>270</x>
     <width>628</width>
     <height>50</height>
     <font>
-      <font family="Liberation Sans" style="BOLD" size="30.0">
+      <font family="Liberation Sans" style="BOLD" size="42.0">
       </font>
     </font>
     <foreground_color>
       <color red="10" green="0" blue="184">
       </color>
     </foreground_color>
-    <horizontal_alignment>2</horizontal_alignment>
+    <horizontal_alignment>1</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="led" version="2.0.0">
@@ -1364,7 +1364,7 @@ else:
         <y_pv>loc://roi_y(20)</y_pv>
         <width_pv>loc://roi_w(100)</width_pv>
         <height_pv>loc://roi_h(100)</height_pv>
-        <file></file>
+        <file/>
       </roi>
     </rois>
   </widget>

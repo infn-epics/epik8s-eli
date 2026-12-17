@@ -2713,7 +2713,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="214" green="60" blue="50"/>
+          <color red="45" green="105" blue="190"/>
         </color>
         <line_width>2</line_width>
         <line_style>0</line_style>
@@ -2729,7 +2729,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="45" green="105" blue="190"/>
+          <color red="214" green="60" blue="50"/>
         </color>
         <line_width>2</line_width>
         <line_style>0</line_style>
@@ -2745,7 +2745,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="226" green="140" blue="132"/>
+          <color red="130" green="165" blue="215"/>
         </color>
         <line_width>1</line_width>
         <line_style>2</line_style>
@@ -2761,7 +2761,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="130" green="165" blue="215"/>
+          <color red="226" green="140" blue="132"/>
         </color>
         <line_width>1</line_width>
         <line_style>2</line_style>
@@ -2777,7 +2777,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="240" green="140" blue="40"/>
+          <color red="70" green="123" blue="202"/>
         </color>
         <line_width>1</line_width>
         <line_style>0</line_style>
@@ -2793,7 +2793,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="0" green="150" blue="170"/>
+          <color red="211" green="92" blue="86"/>
         </color>
         <line_width>1</line_width>
         <line_style>0</line_style>
@@ -2809,7 +2809,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="120" green="40" blue="40"/>
+          <color red="20" green="50" blue="110"/>
         </color>
         <line_width>1</line_width>
         <line_style>1</line_style>
@@ -2825,7 +2825,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="20" green="50" blue="110"/>
+          <color red="120" green="40" blue="40"/>
         </color>
         <line_width>1</line_width>
         <line_style>1</line_style>
@@ -2841,7 +2841,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="214" green="60" blue="50"/>
+          <color red="45" green="105" blue="190"/>
         </color>
         <line_width>1</line_width>
         <line_style>0</line_style>
@@ -2857,7 +2857,7 @@
         <axis>0</axis>
         <trace_type>1</trace_type>
         <color>
-          <color red="45" green="105" blue="190"/>
+          <color red="214" green="60" blue="50"/>
         </color>
         <line_width>1</line_width>
         <line_style>0</line_style>
