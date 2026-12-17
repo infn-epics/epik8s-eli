@@ -1,33 +1,36 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!--Saved on 2026-11-13 16:53:15 by georg-->
+<?xml version="1.0" encoding="UTF-8"?>
 <display version="2.0.0">
   <name>diagnostics_demo</name>
   <width>1400</width>
   <height>760</height>
   <widget type="tabs" version="2.0.0">
     <name>DiagTools</name>
+    <macros>
+      <CAMLIGHT>LEL:ILLUM:ICPDAS:CAMILLUM</CAMLIGHT>
+    </macros>
     <tabs>
       <tab>
         <name>Overview</name>
         <children>
           <widget type="picture" version="2.0.0">
             <name>Overview beamline</name>
+            <macros>
+              <CAMLIGHT>PIPPO</CAMLIGHT>
+            </macros>
             <file>img/eli-layout2-diagnostics-overview.png</file>
             <width>1388</width>
             <height>413</height>
-            <x>0</x>
-            <y>0</y>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Overview ICT1</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>common/m9210/m9210_Main.bob</file>
                 <macros>
                   <DEVICE>LEL:DIA:FCT01</DEVICE>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>ICT1
@@ -36,27 +39,30 @@ Open</text>
             <y>276</y>
             <width>82</width>
             <height>37</height>
-            <tooltip>Open ICT1 - LEL:DIA:FCT01</tooltip>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="13.0"/>
+              <font family="Liberation Sans" style="BOLD" size="13.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="18" green="74" blue="103"/>
+              <color red="18" green="74" blue="103">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="145" green="212" blue="233"/>
+              <color red="145" green="212" blue="233">
+              </color>
             </background_color>
+            <tooltip>Open ICT1 - LEL:DIA:FCT01</tooltip>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Overview ICT2</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>common/m9210/m9210_Main.bob</file>
                 <macros>
                   <DEVICE>LEL:DIA:FCT02</DEVICE>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>ICT2
@@ -65,16 +71,19 @@ Open</text>
             <y>276</y>
             <width>82</width>
             <height>37</height>
-            <tooltip>Open ICT2 - LEL:DIA:FCT02</tooltip>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="13.0"/>
+              <font family="Liberation Sans" style="BOLD" size="13.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="18" green="74" blue="103"/>
+              <color red="18" green="74" blue="103">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="145" green="212" blue="233"/>
+              <color red="145" green="212" blue="233">
+              </color>
             </background_color>
+            <tooltip>Open ICT2 - LEL:DIA:FCT02</tooltip>
           </widget>
           <widget type="embedded" version="2.0.0">
             <name>Overview BPM01</name>
@@ -326,15 +335,9 @@ Open</text>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Open SCN01:CAM01 camera</name>
-            <text>CAMERA01
-Open</text>
-            <x>52</x>
-            <y>590</y>
-            <width>74</width>
-            <height>35</height>
-            <tooltip>Open LEL:SCN01:CAM01 in a new window</tooltip>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN01:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -342,30 +345,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN01:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN01:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN02:CAM01 camera</name>
-            <text>CAMERA02
+            <text>CAMERA01
 Open</text>
-            <x>344</x>
+            <x>52</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN02:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN01:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN02:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN02:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -373,30 +379,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN02:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN02:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN03:CAM01 camera</name>
-            <text>CAMERA03
+            <text>CAMERA02
 Open</text>
-            <x>706</x>
+            <x>344</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN03:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN02:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN03:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN03:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -404,30 +413,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN03:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN03:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN04:CAM01 camera</name>
-            <text>CAMERA04
+            <text>CAMERA03
 Open</text>
-            <x>806</x>
+            <x>706</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN04:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN03:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN04:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN04:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -435,30 +447,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN04:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN04:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN05:CAM01 camera</name>
-            <text>CAMERA05
+            <text>CAMERA04
 Open</text>
-            <x>1067</x>
+            <x>806</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN05:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN04:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN05:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN05:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -466,30 +481,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN05:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN05:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN07:CAM01 camera</name>
-            <text>CAMERA07
+            <text>CAMERA05
 Open</text>
-            <x>1168</x>
+            <x>1067</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN07:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN05:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN07:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN07:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -497,30 +515,33 @@ Open</text>
                   <INITIAL_CAMERA>SCN07:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN07:CAM01</description>
               </action>
             </actions>
-            <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
-            </font>
-            <foreground_color>
-              <color red="31" green="82" blue="124"/>
-            </foreground_color>
-            <background_color>
-              <color red="233" green="241" blue="252"/>
-            </background_color>
-          </widget>
-          <widget type="action_button" version="3.0.0">
-            <name>Open SCN06:CAM01 camera</name>
-            <text>CAMERA06
+            <text>CAMERA07
 Open</text>
-            <x>1247</x>
+            <x>1168</x>
             <y>590</y>
             <width>74</width>
             <height>35</height>
-            <tooltip>Open LEL:SCN06:CAM01 in a new window</tooltip>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
+            </font>
+            <foreground_color>
+              <color red="31" green="82" blue="124">
+              </color>
+            </foreground_color>
+            <background_color>
+              <color red="233" green="241" blue="252">
+              </color>
+            </background_color>
+            <tooltip>Open LEL:SCN07:CAM01 in a new window</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Open SCN06:CAM01 camera</name>
             <actions>
               <action type="open_display">
+                <description>Open LEL:SCN06:CAM01</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -528,18 +549,27 @@ Open</text>
                   <INITIAL_CAMERA>SCN06:CAM01</INITIAL_CAMERA>
                 </macros>
                 <target>window</target>
-                <description>Open LEL:SCN06:CAM01</description>
               </action>
             </actions>
+            <text>CAMERA06
+Open</text>
+            <x>1247</x>
+            <y>590</y>
+            <width>74</width>
+            <height>35</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="10.0"/>
+              <font family="Liberation Sans" style="BOLD" size="10.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="31" green="82" blue="124"/>
+              <color red="31" green="82" blue="124">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="233" green="241" blue="252"/>
+              <color red="233" green="241" blue="252">
+              </color>
             </background_color>
+            <tooltip>Open LEL:SCN06:CAM01 in a new window</tooltip>
           </widget>
         </children>
       </tab>
@@ -769,12 +799,6 @@ Open</text>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Open Orbit separately</name>
-            <text>Open Orbit ↗</text>
-            <x>1198</x>
-            <y>4</y>
-            <width>170</width>
-            <height>26</height>
-            <tooltip>Open only Orbit in a separate window</tooltip>
             <actions>
               <action type="open_display">
                 <description>Open Orbit in new window</description>
@@ -782,15 +806,24 @@ Open</text>
                 <target>window</target>
               </action>
             </actions>
+            <text>Open Orbit ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+              <font family="Liberation Sans" style="BOLD" size="11.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="30" green="63" blue="92"/>
+              <color red="30" green="63" blue="92">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="234" green="242" blue="248"/>
+              <color red="234" green="242" blue="248">
+              </color>
             </background_color>
+            <tooltip>Open only Orbit in a separate window</tooltip>
           </widget>
         </children>
       </tab>
@@ -805,7 +838,8 @@ Open</text>
             <width>220</width>
             <height>32</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="20.0"/>
+              <font family="Liberation Sans" style="BOLD" size="20.0">
+              </font>
             </font>
           </widget>
           <widget type="textupdate" version="2.0.0">
@@ -816,7 +850,8 @@ Open</text>
             <width>220</width>
             <height>32</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="20.0"/>
+              <font family="Liberation Sans" style="BOLD" size="20.0">
+              </font>
             </font>
           </widget>
           <widget type="stripchart" version="2.1.0">
@@ -824,6 +859,7 @@ Open</text>
             <x>20</x>
             <y>70</y>
             <width>1340</width>
+            <height>550</height>
             <start>3 minute</start>
             <traces>
               <trace>
@@ -855,19 +891,18 @@ Open</text>
                 <visible>true</visible>
               </trace>
             </traces>
-            <height>550</height>
           </widget>
           <widget type="label" version="2.0.0">
             <name>Label</name>
             <text>Charge ICT1</text>
             <x>20</x>
             <y>15</y>
+            <width>125</width>
+            <height>32</height>
             <font>
               <font family="Liberation Sans" style="BOLD" size="16.0">
               </font>
             </font>
-            <width>125</width>
-            <height>32</height>
             <vertical_alignment>1</vertical_alignment>
           </widget>
           <widget type="label" version="2.0.0">
@@ -875,22 +910,16 @@ Open</text>
             <text>Charge ICT2</text>
             <x>720</x>
             <y>15</y>
+            <width>125</width>
+            <height>32</height>
             <font>
               <font family="Liberation Sans" style="BOLD" size="16.0">
               </font>
             </font>
-            <width>125</width>
-            <height>32</height>
             <vertical_alignment>1</vertical_alignment>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Open ICT separately</name>
-            <text>Open ICT ↗</text>
-            <x>1198</x>
-            <y>4</y>
-            <width>170</width>
-            <height>26</height>
-            <tooltip>Open only ICT in a separate window</tooltip>
             <actions>
               <action type="open_display">
                 <description>Open ICT in new window</description>
@@ -898,15 +927,24 @@ Open</text>
                 <target>window</target>
               </action>
             </actions>
+            <text>Open ICT ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+              <font family="Liberation Sans" style="BOLD" size="11.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="30" green="63" blue="92"/>
+              <color red="30" green="63" blue="92">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="234" green="242" blue="248"/>
+              <color red="234" green="242" blue="248">
+              </color>
             </background_color>
+            <tooltip>Open only ICT in a separate window</tooltip>
           </widget>
         </children>
       </tab>
@@ -988,18 +1026,12 @@ else:
                 <y_pv>loc://roi_y(20)</y_pv>
                 <width_pv>loc://roi_w(100)</width_pv>
                 <height_pv>loc://roi_h(100)</height_pv>
-                <file/>
+                <file></file>
               </roi>
             </rois>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Open Energy separately</name>
-            <text>Open Energy ↗</text>
-            <x>1198</x>
-            <y>4</y>
-            <width>170</width>
-            <height>26</height>
-            <tooltip>Open only Energy in a separate window</tooltip>
             <actions>
               <action type="open_display">
                 <description>Open Energy in new window</description>
@@ -1007,15 +1039,24 @@ else:
                 <target>window</target>
               </action>
             </actions>
+            <text>Open Energy ↗</text>
+            <x>1198</x>
+            <y>4</y>
+            <width>170</width>
+            <height>26</height>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+              <font family="Liberation Sans" style="BOLD" size="11.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="30" green="63" blue="92"/>
+              <color red="30" green="63" blue="92">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="234" green="242" blue="248"/>
+              <color red="234" green="242" blue="248">
+              </color>
             </background_color>
+            <tooltip>Open only Energy in a separate window</tooltip>
           </widget>
         </children>
       </tab>
@@ -1024,27 +1065,29 @@ else:
         <children>
           <widget type="rectangle" version="2.0.0">
             <name>Motor Controller background</name>
-            <x>0</x>
             <y>38</y>
             <width>766</width>
             <height>647</height>
             <line_width>0</line_width>
             <background_color>
               <color red="237" green="236" blue="235">
-    </color>
+              </color>
             </background_color>
           </widget>
           <widget type="embedded" version="2.0.0">
             <name>Diagnostics motor controls</name>
-            <file/>
-            <width>766</width>
-            <height>647</height>
+            <macros>
+              <PREFIX>LEL:</PREFIX>
+            </macros>
+            <y>38</y>
+            <width>800</width>
+            <height>600</height>
             <resize>2</resize>
             <transparent>true</transparent>
             <actions>
-    </actions>
+            </actions>
             <scripts>
-              <script file="EmbeddedPy" check_connections="true">
+              <script file="EmbeddedPy">
                 <text><![CDATA[from org.csstudio.display.builder.runtime.script import PVUtil
 
 motor = PVUtil.getString(pvs[0])
@@ -1062,12 +1105,8 @@ if motor and prefix:
             </scripts>
             <border_color>
               <color name="IO Border" red="215" green="215" blue="215">
-      </color>
+              </color>
             </border_color>
-            <y>38</y>
-            <macros>
-              <PREFIX>LEL:</PREFIX>
-            </macros>
           </widget>
           <widget type="combo" version="2.0.0">
             <name>Diagnostics motor selector</name>
@@ -1078,21 +1117,20 @@ if motor and prefix:
             <height>38</height>
             <font>
               <font family="Sans" style="BOLD" size="10.891089108910892">
-      </font>
+              </font>
             </font>
             <foreground_color>
               <color name="IO Foreground" red="0" green="0" blue="0">
-      </color>
+              </color>
             </foreground_color>
             <background_color>
               <color name="IO OutputPV Fg" red="255" green="255" blue="255">
-      </color>
+              </color>
             </background_color>
             <actions>
-    </actions>
-            <items_from_pv>false</items_from_pv>
+            </actions>
             <scripts>
-              <script file="EmbeddedPy" check_connections="true">
+              <script file="EmbeddedPy">
                 <text><![CDATA[from org.csstudio.display.builder.runtime.script import ScriptUtil, PVUtil
 import os
 
@@ -1127,6 +1165,7 @@ if devices:
                 <pv_name trigger="false">loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
               </script>
             </scripts>
+            <items_from_pv>false</items_from_pv>
           </widget>
           <widget type="label" version="2.0.0">
             <name>Label_85</name>
@@ -1137,44 +1176,48 @@ if devices:
             <height>25</height>
             <font>
               <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
-      </font>
+              </font>
             </font>
             <foreground_color>
               <color name="IO Label" red="0" green="0" blue="0">
-      </color>
+              </color>
             </foreground_color>
             <vertical_alignment>1</vertical_alignment>
             <wrap_words>false</wrap_words>
             <actions>
-    </actions>
+            </actions>
             <border_color>
               <color red="0" green="128" blue="255">
-      </color>
+              </color>
             </border_color>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Open Motor Controller separately</name>
+            <actions>
+              <action type="execute">
+                <description>Open Motor Controller in new window</description>
+                <script file="diag/comp/diagnostics_open_panel.py">
+                </script>
+              </action>
+            </actions>
             <text>Open Motor Controller ↗</text>
             <x>1198</x>
             <y>4</y>
             <width>170</width>
             <height>26</height>
-            <tooltip>Open only Motor Controller in a separate window</tooltip>
-            <actions>
-              <action type="execute">
-                <description>Open Motor Controller in new window</description>
-                <script file="diag/comp/diagnostics_open_panel.py"/>
-              </action>
-            </actions>
             <font>
-              <font family="Liberation Sans" style="BOLD" size="11.0"/>
+              <font family="Liberation Sans" style="BOLD" size="11.0">
+              </font>
             </font>
             <foreground_color>
-              <color red="30" green="63" blue="92"/>
+              <color red="30" green="63" blue="92">
+              </color>
             </foreground_color>
             <background_color>
-              <color red="234" green="242" blue="248"/>
+              <color red="234" green="242" blue="248">
+              </color>
             </background_color>
+            <tooltip>Open only Motor Controller in a separate window</tooltip>
           </widget>
         </children>
       </tab>
@@ -1189,7 +1232,8 @@ if devices:
     <actions>
       <action type="execute">
         <description>Open current tab in new window</description>
-        <script file="diag/comp/diagnostics_open_panel.py"/>
+        <script file="diag/comp/diagnostics_open_panel.py">
+        </script>
       </action>
     </actions>
     <scripts>
