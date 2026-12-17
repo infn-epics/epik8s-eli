@@ -37,7 +37,7 @@
     <width>185</width>
     <height>30</height>
     <items_from_pv>false</items_from_pv>
-    <tooltip>The screens of the beam image IOC in values.yaml</tooltip>
+    <tooltip>AUTO: the screen the beam is on, followed as the screens move. Or one screen of values.yaml</tooltip>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Message</name>
@@ -57,8 +57,9 @@
     <resize>0</resize>
     <transparent>true</transparent>
     <scripts>
-      <script file="Scripts/select_screen.py">
+      <script file="Scripts/select_screen.py" check_connections="false">
         <pv_name>loc://beam_image_screen_$(DID)&lt;VString&gt;("")</pv_name>
+        <pv_name>$(BEAMP=LEL:BEAM):ACTIVE:NAME</pv_name>
       </script>
     </scripts>
   </widget>

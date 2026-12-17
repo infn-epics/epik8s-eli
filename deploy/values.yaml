@@ -32,7 +32,7 @@ iocDefaults:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devtype: beamimage
     devgroup: diag
-    image: ghcr.io/infn-epics/beam-image:0.2.0
+    image: ghcr.io/infn-epics/beam-image:0.3.0
     start: pyioc-run
     resources: ## 0.1.0 peaked at 236 Mi of the default 256 Mi; the simulation (beamimage-sim) needs about 600 Mi
       limits:
@@ -675,6 +675,7 @@ epicsConfiguration:
       ## on the screen holder are 92.2 px apart on SCN05 and 45.4 px on SCN07 (camera binned 2x2)
       ## Order: along the beam (mad-x/eli_linac_approx.madx). SCN07 is not in that model: it is straight on after DIP01
       ## (beam on it with DIP01 at 0 A, 17 Dec 2026); SCN06 is the spectrometer screen of the 18 deg line.
+      ## path_pv: with both in, the dipole current says which one the beam is on (and gets the charge, and AUTO shows).
       ## charge_pv: the FCT before the screen, from the archive: FCT01 reads 0 while SCN01 is in (16 Dec 08:35-08:40)
       ## and beam with SCN02-04 in: it is between SCN01 and SCN02, so SCN01 has none. FCT02 reads 0 with SCN02-04 in and
       ## beam with SCN05-06 in: between SCN04 and SCN05. Electrons: negative charge, hence charge_scale -1.
@@ -725,7 +726,17 @@ epicsConfiguration:
              {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5},
              {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5}
            ]}
-        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+        ## SCN06 is a spectrometer (SPEC:*: energy, peak, spread; SPEC:CENTER moves DIP01 alone to centre the spot).
+        ## Dipole calibration as config/iocs/calculation (energy.m): field integral measured up and down, k the mean
+        ## of int_b/I, 24 deg, c 300: the same E0 as LEL:CALC:ENERGY:E_KIN. Centre and dispersion from
+        ## docs/procedures/energy-tuning-scn06.md (1 % of momentum = 235 px). sigma0 0: the spread includes the
+        ## betatron size, an upper limit until it is measured.
+        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", path_pv: "LEL:MAG:DPSU01:DIP01:CURRENT_RB", path_min: 5, aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+           spectrometer: &spectrometer_scn06 {dipole: DIP01, angle_deg: 24, mass_mev: 0.511, c: 300,
+             calibration: {method: ratio,
+               current: [12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 125, 130, 135, 140, 145, 150, 155, 150, 145, 140, 135, 130, 125, 120, 108, 96, 84, 72, 60, 48, 36, 24, 12],
+               int_b: [0.0200, 0.0382, 0.0568, 0.0755, 0.0943, 0.1130, 0.1316, 0.1499, 0.1678, 0.1852, 0.1921, 0.1989, 0.2057, 0.2122, 0.2185, 0.2246, 0.2304, 0.2255, 0.2203, 0.2148, 0.2091, 0.2029, 0.1962, 0.1893, 0.1714, 0.1531, 0.1346, 0.1159, 0.0971, 0.0783, 0.0594, 0.0405, 0.0215]},
+             x0: 1109, dispersion: -23500, sigma0: 0, tolerance: 10, max_step: 1, settle: 2},
            elements: [
              {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138},
              {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25},
@@ -734,7 +745,7 @@ epicsConfiguration:
              {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5},
              {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5}
            ]}
-        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", path_pv: "LEL:MAG:DPSU01:DIP01:CURRENT_RB", path_max: 1, aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
            elements: [
              {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25},
              {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25},
@@ -801,7 +812,8 @@ epicsConfiguration:
              {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5, sim: {i0: -4.1, dx: 55, ramp: 2}},
              {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5, sim: {i0: 0.15, dy: 55, ramp: 2}}
            ]}
-        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 50, sy: 35, charge: 100},
+        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", path_pv: "LEL:MAG:DPSU01:DIP01:CURRENT_RB", path_min: 5, aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+           spectrometer: *spectrometer_scn06, sim: {sx: 50, sy: 35, charge: 100, energy: 106, energy_spread: 0.003},
            elements: [
              {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138, sim: {i0: 0, dx: 4, ramp: 5}},
              {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 9, focus_x: 12, waist_y: 1, focus_y: 10, ramp: 5, noise: 0.002}},
@@ -810,7 +822,7 @@ epicsConfiguration:
              {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5, sim: {i0: -4.1, dx: 55, ramp: 2}},
              {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5, sim: {i0: 0.15, dy: 55, ramp: 2}}
            ]}
-        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 30, sy: 15, peak: 2000, noise: 20, charge: 100},
+        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", path_pv: "LEL:MAG:DPSU01:DIP01:CURRENT_RB", path_max: 1, aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 30, sy: 15, peak: 2000, noise: 20, charge: 100},
            elements: [
              {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 9, focus_x: 12, waist_y: 1, focus_y: 10, ramp: 5, noise: 0.002}},
              {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25, sim: {i0: 12, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
