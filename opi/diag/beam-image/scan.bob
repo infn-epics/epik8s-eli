@@ -1,0 +1,1093 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>Automatic scan</name>
+  <width>1200</width>
+  <height>732</height>
+  <background_color>
+    <color red="237" green="239" blue="242" />
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>44</height>
+    <text>Automatic scan</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="22" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <background_color>
+      <color red="207" green="151" blue="207" />
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Settings panel</name>
+    <x>10</x>
+    <y>54</y>
+    <width>340</width>
+    <height>488</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Settings</name>
+    <x>22</x>
+    <y>58</y>
+    <width>316</width>
+    <height>26</height>
+    <text>What to scan</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Screen</name>
+    <x>22</x>
+    <y>90</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Screen</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>SCREEN</name>
+    <x>196</x>
+    <y>91</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:SCREEN</pv_name>
+    <tooltip>Screen measuring the beam: it must be inserted, with a spot</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Magnet</name>
+    <x>22</x>
+    <y>124</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Magnet</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>ELEMENT</name>
+    <x>196</x>
+    <y>125</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:ELEMENT</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>Name of a magnet listed for that screen in values.yaml (Scan button of its row)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>From</name>
+    <x>22</x>
+    <y>158</y>
+    <width>170</width>
+    <height>30</height>
+    <text>From</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>FROM</name>
+    <x>196</x>
+    <y>159</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:FROM</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>First setpoint. Within the magnet's min and max, if values.yaml sets them</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>To</name>
+    <x>22</x>
+    <y>192</y>
+    <width>170</width>
+    <height>30</height>
+    <text>To</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>TO</name>
+    <x>196</x>
+    <y>193</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:TO</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>Last setpoint</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Steps</name>
+    <x>22</x>
+    <y>226</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Steps</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>STEPS</name>
+    <x>196</x>
+    <y>227</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:STEPS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>Setpoints, From and To included (2 to 101)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Wait at each step</name>
+    <x>22</x>
+    <y>260</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Wait at each step</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>SETTLE</name>
+    <x>196</x>
+    <y>261</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:SETTLE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>Seconds after the readback reaches the setpoint, before the images are taken</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Images per step</name>
+    <x>22</x>
+    <y>294</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Images per step</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>SHOTS</name>
+    <x>196</x>
+    <y>295</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:SHOTS</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <tooltip>Images averaged at each step</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Setpoint back at the end</name>
+    <x>22</x>
+    <y>328</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Setpoint back at the end</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>RESTORE</name>
+    <x>196</x>
+    <y>329</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:RESTORE</pv_name>
+    <tooltip>YES: the magnet goes back where it was. Stopped or failed scans always put it back</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Start</name>
+    <x>22</x>
+    <y>436</y>
+    <width>150</width>
+    <height>40</height>
+    <actions>
+      <action type="write_pv">
+        <pv_name>$(P):SCAN:START</pv_name>
+        <value>1</value>
+        <description>Start</description>
+      </action>
+    </actions>
+    <text>Start</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16" />
+    </font>
+    <background_color>
+      <color red="190" green="230" blue="195" />
+    </background_color>
+    <tooltip>Moves the magnet: other consoles see it too. Disabled while anything blocks the scan (the red text)</tooltip>
+    <confirm_dialog>true</confirm_dialog>
+    <confirm_message>Start the scan? It moves the magnet chosen from From to To.</confirm_message>
+    <rules>
+      <rule name="Ready" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):SCAN:READY</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Stop</name>
+    <x>188</x>
+    <y>436</y>
+    <width>150</width>
+    <height>40</height>
+    <actions>
+      <action type="write_pv">
+        <pv_name>$(P):SCAN:STOP</pv_name>
+        <value>1</value>
+        <description>Stop</description>
+      </action>
+    </actions>
+    <text>Stop</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16" />
+    </font>
+    <background_color>
+      <color red="245" green="180" blue="175" />
+    </background_color>
+    <tooltip>Stops the scan and puts the magnet back where it was</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BLOCK</name>
+    <x>22</x>
+    <y>482</y>
+    <width>316</width>
+    <height>54</height>
+    <pv_name>$(P):SCAN:BLOCK</pv_name>
+    <format>6</format>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="12" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <background_color>
+      <color red="245" green="180" blue="175" />
+    </background_color>
+    <transparent>true</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>0</vertical_alignment>
+    <wrap_words>true</wrap_words>
+    <tooltip>Why a scan cannot start or go on: every fault or error of the screen and its magnets. Stop or a failure always puts the magnet back.</tooltip>
+    <rules>
+      <rule name="Blocked" prop_id="transparent" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):SCAN:READY</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>State panel</name>
+    <x>10</x>
+    <y>552</y>
+    <width>340</width>
+    <height>170</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>STATE</name>
+    <x>22</x>
+    <y>558</y>
+    <width>120</width>
+    <height>30</height>
+    <pv_name>$(P):SCAN:STATE</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>false</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <background_color>
+      <color red="222" green="225" blue="230" />
+    </background_color>
+    <rules>
+      <rule name="Colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color red="190" green="215" blue="245" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0==2">
+          <value>
+            <color red="190" green="230" blue="195" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0==3">
+          <value>
+            <color red="255" green="225" blue="150" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0==4">
+          <value>
+            <color red="245" green="180" blue="175" />
+          </value>
+        </exp>
+        <pv_name>$(P):SCAN:STATE</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>WHAT</name>
+    <x>150</x>
+    <y>558</y>
+    <width>188</width>
+    <height>30</height>
+    <pv_name>$(P):SCAN:WHAT</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MSG</name>
+    <x>22</x>
+    <y>592</y>
+    <width>316</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:MSG</pv_name>
+    <format>6</format>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="progressbar" version="2.0.0">
+    <name>PROGRESS</name>
+    <x>22</x>
+    <y>626</y>
+    <width>316</width>
+    <height>22</height>
+    <pv_name>$(P):SCAN:PROGRESS</pv_name>
+    <limits_from_pv>false</limits_from_pv>
+    <minimum>0</minimum>
+    <maximum>100</maximum>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Step label</name>
+    <x>22</x>
+    <y>654</y>
+    <width>120</width>
+    <height>26</height>
+    <text>Steps done</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>STEP</name>
+    <x>150</x>
+    <y>654</y>
+    <width>188</width>
+    <height>26</height>
+    <pv_name>$(P):SCAN:STEP</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Results panel</name>
+    <x>360</x>
+    <y>552</y>
+    <width>830</width>
+    <height>170</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="200" green="204" blue="210" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <corner_width>6</corner_width>
+    <corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Results</name>
+    <x>372</x>
+    <y>556</y>
+    <width>400</width>
+    <height>26</height>
+    <text>Results of the last scan</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Centroid X per unit</name>
+    <x>372</x>
+    <y>586</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Centroid X per unit</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Slope of centroid X against the setpoint: response of the screen to the magnet</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>DX_DI</name>
+    <x>572</x>
+    <y>586</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:DX_DI</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Slope of centroid X against the setpoint: response of the screen to the magnet</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Centroid Y per unit</name>
+    <x>782</x>
+    <y>586</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Centroid Y per unit</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Slope of centroid Y against the setpoint</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>DY_DI</name>
+    <x>982</x>
+    <y>586</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:DY_DI</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Slope of centroid Y against the setpoint</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Waist X at</name>
+    <x>372</x>
+    <y>618</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Waist X at</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Setpoint of the smallest sigma X, from a parabola through sigma squared. Empty: not crossed, or sigma X does not change</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BEST_X</name>
+    <x>572</x>
+    <y>618</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:BEST_X</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Setpoint of the smallest sigma X, from a parabola through sigma squared. Empty: not crossed, or sigma X does not change</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Waist Y at</name>
+    <x>782</x>
+    <y>618</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Waist Y at</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Setpoint of the smallest sigma Y. Empty: not crossed, or sigma Y does not change</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>BEST_Y</name>
+    <x>982</x>
+    <y>618</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:BEST_Y</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Setpoint of the smallest sigma Y. Empty: not crossed, or sigma Y does not change</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Smallest sigma X</name>
+    <x>372</x>
+    <y>650</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Smallest sigma X</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Sigma X at the waist, fitted</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MIN_SX</name>
+    <x>572</x>
+    <y>650</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:MIN_SX</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Sigma X at the waist, fitted</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Smallest sigma Y</name>
+    <x>782</x>
+    <y>650</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Smallest sigma Y</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Sigma Y at the waist, fitted</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MIN_SY</name>
+    <x>982</x>
+    <y>650</y>
+    <width>190</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:MIN_SY</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Sigma Y at the waist, fitted</tooltip>
+  </widget>
+  <widget type="xyplot" version="3.0.0">
+    <name>Centroid</name>
+    <x>360</x>
+    <y>54</y>
+    <width>410</width>
+    <height>488</height>
+    <title>Centroid</title>
+    <show_toolbar>false</show_toolbar>
+    <show_legend>true</show_legend>
+    <x_axis>
+      <title>Setpoint of the magnet</title>
+      <autoscale>true</autoscale>
+      <log_scale>false</log_scale>
+      <minimum>0.0</minimum>
+      <maximum>100.0</maximum>
+      <show_grid>true</show_grid>
+      <visible>true</visible>
+    </x_axis>
+    <y_axes>
+      <y_axis>
+        <title>Centroid [px or mm]</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>true</show_grid>
+        <visible>true</visible>
+        <on_right>false</on_right>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>X</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:X</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>0</trace_type>
+        <color>
+          <color red="45" green="105" blue="190" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>2</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>Y</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:Y</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>0</trace_type>
+        <color>
+          <color red="230" green="120" blue="20" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>2</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+    </traces>
+  </widget>
+  <widget type="xyplot" version="3.0.0">
+    <name>Sigma</name>
+    <x>780</x>
+    <y>54</y>
+    <width>410</width>
+    <height>488</height>
+    <title>Sigma</title>
+    <show_toolbar>false</show_toolbar>
+    <show_legend>true</show_legend>
+    <x_axis>
+      <title>Setpoint of the magnet</title>
+      <autoscale>true</autoscale>
+      <log_scale>false</log_scale>
+      <minimum>0.0</minimum>
+      <maximum>100.0</maximum>
+      <show_grid>true</show_grid>
+      <visible>true</visible>
+    </x_axis>
+    <y_axes>
+      <y_axis>
+        <title>Sigma [px or mm]</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>true</show_grid>
+        <visible>true</visible>
+        <on_right>false</on_right>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>X</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:SX</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>0</trace_type>
+        <color>
+          <color red="45" green="105" blue="190" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>2</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>Y</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:SY</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>0</trace_type>
+        <color>
+          <color red="230" green="120" blue="20" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>2</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>X fitted</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:FIT:SX</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="140" green="170" blue="220" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>0</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>Y fitted</name>
+        <x_pv>$(P):SCAN:I</x_pv>
+        <y_pv>$(P):SCAN:FIT:SY</y_pv>
+        <err_pv />
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="240" green="180" blue="120" />
+        </color>
+        <line_width>2</line_width>
+        <line_style>0</line_style>
+        <point_type>0</point_type>
+        <point_size>9</point_size>
+        <visible>true</visible>
+      </trace>
+    </traces>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Simulation</name>
+    <x>1010</x>
+    <y>8</y>
+    <width>170</width>
+    <height>28</height>
+    <text>SIMULATION</text>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14" />
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <background_color>
+      <color red="200" green="90" blue="20" />
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <visible>false</visible>
+    <tooltip>The beam image IOC simulates cameras, screens, charge and magnets: nothing real is read or moved</tooltip>
+    <rules>
+      <rule name="Shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>true</value>
+        </exp>
+        <pv_name>$(P):SIMULATED</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Save TIFF label</name>
+    <x>22</x>
+    <y>362</y>
+    <width>170</width>
+    <height>30</height>
+    <text>Save camera images (TIFF)</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>TIFF</name>
+    <x>196</x>
+    <y>363</y>
+    <width>142</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:TIFF</pv_name>
+    <tooltip>The camera's TIFF plugin writes every image the scan averages, full size, in a folder of the scan, with index.csv; afterwards the plugin is put back as it was</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Folder label</name>
+    <x>22</x>
+    <y>396</y>
+    <width>60</width>
+    <height>30</height>
+    <text>Folder</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>TIFF:PATH</name>
+    <x>86</x>
+    <y>397</y>
+    <width>252</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:TIFF:PATH</pv_name>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <show_units>true</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <tooltip>As the camera IOCs see it: a folder per scan is made inside, e.g. 20261217-101552_SCN01_QUAD01</tooltip>
+    <format>6</format>
+    <rules>
+      <rule name="Only when saving" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):SCAN:TIFF</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Images label</name>
+    <x>372</x>
+    <y>682</y>
+    <width>200</width>
+    <height>28</height>
+    <text>Images saved in</text>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="14" />
+    </font>
+    <foreground_color>
+      <color red="110" green="116" blue="126" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Sigma X at the waist, fitted</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TIFF:DIR</name>
+    <x>572</x>
+    <y>682</y>
+    <width>480</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:TIFF:DIR</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>true</show_units>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Folder of the last scan that saved images, as the cameras see it; index.csv in it lists each step's setpoint, fit and files</tooltip>
+    <format>6</format>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TIFF:FILES</name>
+    <x>1060</x>
+    <y>682</y>
+    <width>112</width>
+    <height>28</height>
+    <pv_name>$(P):SCAN:TIFF:FILES</pv_name>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15" />
+    </font>
+    <foreground_color>
+      <color red="40" green="44" blue="52" />
+    </foreground_color>
+    <transparent>true</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Images written</tooltip>
+  </widget>
+</display>

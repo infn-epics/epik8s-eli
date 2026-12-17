@@ -16,7 +16,10 @@ How it calculates them: <https://github.com/infn-epics/beam-image>.
 In `diagnostics_demo.bob`, button **Beam image** in the **Camera** tab or in the **Orbit** tab. Choose the screen from
 the menu at the top right.
 
-The panel does not insert screens, start cameras or change gain and exposure: use their own panels.
+The panel does not insert screens, start cameras or change gain and exposure: use their own panels. It does set the
+magnets acting on the screen, and can start automatic scans of them.
+
+The window is 1690 pixels wide: on a smaller screen, zoom out (the menu at the top right of Phoebus).
 
 ## Read it
 
@@ -50,6 +53,56 @@ They act on the IOC, so they change what **every** console sees.
 - **Virtual image from**: `CAMERA` or `FIT`. It changes the pictures and profiles; both columns of numbers stay.
 - **Use this image as dark**: takes the image shown as background. Do it with the beam off and the screen inserted.
 - **Subtract it**: uses the dark image or not. The dark image is lost when the IOC restarts.
+
+## Charge and magnets (right column)
+
+**Charge on this screen**: the last shot, and the charge summed while the screen was inserted, from the `charge_pv` set
+in `values.yaml` for this screen. *Reset the total* sets it back to 0 for every console, after a confirmation.
+
+**Magnets acting on this screen**: one row per magnet listed in `elements` for this screen in `values.yaml`, in that
+order. The rows are built by the panel from what the IOC publishes (`ELEM:JSON`): to add a magnet, add it in
+`values.yaml` and restart the IOC; the panel needs no change.
+
+| In a row | What it is |
+|---|---|
+| name | hover for the type and the PV of the power supply |
+| state | green: on; grey: off; red: anything else (standby, interlock, error) |
+| readback | yellow when far from the setpoint |
+| setpoint | write it, or step it with the arrows (by 0.05 for correctors, 0.2 quadrupoles, 0.5 solenoids, 0.1 dipoles, or the magnet's own `step`). Limited to the magnet's `min` and `max` from `values.yaml` if set, otherwise to the power supply's own |
+| Scan | chooses this screen and magnet in the scan window, and opens it |
+
+The red line above the rows lists the magnets with a problem: not on, not answering, setpoint outside its `min`/`max`,
+or readback far from the setpoint. At most 15 rows fit; the panel says so if there are more.
+
+Switching a power supply on or off is not done here: use its own panel.
+
+## Automatic scans
+
+*Scans...* (or *Scan* in a magnet row) opens the scan window. The scan steps one magnet from *From* to *To* and measures
+the beam on the screen at each step; the plots fill in as it goes.
+
+- It moves a magnet, for every console: *Start* asks for a confirmation.
+- *Stop* stops it and puts the magnet back where it was. A failed scan (beam lost, screen pulled out, magnet off or not
+  arriving) puts it back too. At the end it goes back if *Setpoint back at the end* is `YES`.
+- It runs only if `scan_enable: true` is set for the beam image IOC in `values.yaml`.
+- *Save camera images* = YES: the camera writes every image of each step as TIFF, full size, in a new folder of the
+  scan inside *Folder* (a path as the camera IOCs see it, by default `/nfs/data/scans`), with `index.csv` giving
+  each step's setpoint and fit. *Images saved in* shows where the last scan put them, and how many.
+- **Any fault or error blocks it**: the red text under *Start* lists every reason (the screen without a usable spot,
+  not inserted, charge not answering, any magnet of the screen off, in interlock, not answering, outside its limits, or
+  with readback away from setpoint), and *Start* stays greyed out until it is empty. A fault during a scan stops it at
+  once and puts the magnet back.
+
+Results: for a corrector, *Centroid X / Y per unit*, how far the spot moves per ampere. For a quadrupole or solenoid,
+*Waist at*, the setpoint that makes the spot smallest, and that smallest sigma. Empty (NaN) means the scan did not
+cross the waist, or the magnet does not change that sigma.
+
+## Simulation
+
+An orange **SIMULATION** label (in the magnets column and in the scan window) means the beam image IOC runs with
+`simulate: true`: cameras, screens, charge and magnets are simulated inside it, and nothing real is read or moved. The
+magnet rows then drive the simulated power supplies (`<prefix>:SIM:<magnet>`). Faults to try the panel with are set
+by PV, e.g. `<prefix>:SIM:QUAD01:FAULT` = `INTERLOCK`: see the IOC's README.
 
 ## Screens
 
@@ -86,7 +139,10 @@ State on 16 December 2026:
 |---|---|
 | `beam-image.bob` | the window: title, menu, and the panel embedded in it. Open this one |
 | `beam-image-panel.bob` | the panel of one screen. Macros `P` (IOC prefix), `S` (screen), `U` (unit), set by the script |
+| `magnet-row.bob` | one magnet. Macros set by `Scripts/magnet_rows.py` |
+| `scan.bob` | the automatic scan window. Macro `P` |
 | `Scripts/select_screen.py` | reads `values.yaml`, fills the menu and loads the panel |
+| `Scripts/magnet_rows.py` | builds the magnet rows from `ELEM:JSON` of the screen shown |
 
 Macros of `beam-image.bob`: `CONFFILE`, the path of `values.yaml` relative to this folder (`../../../deploy/values.yaml`),
 and `SCREEN`, the screen shown first (optional, otherwise the first of the list).

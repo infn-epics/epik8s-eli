@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <display version="2.0.0">
   <name>Beam image $(S)</name>
-  <width>1280</width>
+  <width>1690</width>
   <height>806</height>
   <background_color><color red="237" green="239" blue="242"/></background_color>
   <widget type="rectangle" version="2.0.0">
@@ -435,5 +435,180 @@
     <width>390</width>
     <height>28</height>
     <text>For display only: not for protection or feedback.</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Charge panel</name>
+    <x>1280</x>
+    <y>0</y>
+    <width>400</width>
+    <height>176</height>
+    <line_width>1</line_width><line_color><color red="200" green="204" blue="210"/></line_color><background_color><color red="255" green="255" blue="255"/></background_color><corner_width>6</corner_width><corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Charge on this screen</name>
+    <x>1292</x>
+    <y>4</y>
+    <width>376</width>
+    <height>26</height>
+    <text>Charge on this screen</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Last shot</name>
+    <x>1292</x>
+    <y>34</y>
+    <width>180</width>
+    <height>26</height>
+    <text>Last shot</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CHARGE</name>
+    <x>1480</x>
+    <y>34</y>
+    <width>188</width>
+    <height>26</height>
+    <pv_name>$(P):$(S):CHARGE</pv_name><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>true</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words><tooltip>Charge of the last shot reaching the screen (charge_pv in values.yaml)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Total while inserted</name>
+    <x>1292</x>
+    <y>62</y>
+    <width>180</width>
+    <height>26</height>
+    <text>Total while inserted</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CHARGE:ACC</name>
+    <x>1480</x>
+    <y>62</y>
+    <width>188</width>
+    <height>26</height>
+    <pv_name>$(P):$(S):CHARGE:ACC</pv_name><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>true</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words><tooltip>Charge summed over the shots while the screen was in</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Shots</name>
+    <x>1292</x>
+    <y>90</y>
+    <width>180</width>
+    <height>26</height>
+    <text>Shots</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CHARGE:SHOTS</name>
+    <x>1480</x>
+    <y>90</y>
+    <width>188</width>
+    <height>26</height>
+    <pv_name>$(P):$(S):CHARGE:SHOTS</pv_name><font><font family="Liberation Sans" style="BOLD" size="15"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>false</show_units><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words><tooltip>Shots summed in the total</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CHARGE:SINCE</name>
+    <x>1292</x>
+    <y>118</y>
+    <width>376</width>
+    <height>22</height>
+    <pv_name>$(P):$(S):CHARGE:SINCE</pv_name><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><transparent>true</transparent><show_units>false</show_units><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Reset charge</name>
+    <x>1292</x>
+    <y>142</y>
+    <width>190</width>
+    <height>28</height>
+    <actions><action type="write_pv"><pv_name>$(P):$(S):CHARGE:RESET</pv_name><value>1</value><description>Reset the total</description></action></actions><text>Reset the total</text><tooltip>Total and shots of $(S) back to 0, for every console</tooltip><confirm_dialog>true</confirm_dialog><confirm_message>Set the charge total of $(S) back to 0?</confirm_message>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>Magnets panel</name>
+    <x>1280</x>
+    <y>186</y>
+    <width>400</width>
+    <height>610</height>
+    <line_width>1</line_width><line_color><color red="200" green="204" blue="210"/></line_color><background_color><color red="255" green="255" blue="255"/></background_color><corner_width>6</corner_width><corner_height>6</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Magnets acting on this screen</name>
+    <x>1292</x>
+    <y>190</y>
+    <width>376</width>
+    <height>26</height>
+    <text>Magnets acting on this screen</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ELEM:BAD</name>
+    <x>1292</x>
+    <y>218</y>
+    <width>376</width>
+    <height>26</height>
+    <pv_name>$(P):$(S):ELEM:BAD</pv_name><format>6</format><font><font family="Liberation Sans" style="BOLD" size="12"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><background_color><color red="245" green="180" blue="175"/></background_color><transparent>true</transparent><show_units>false</show_units><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>false</wrap_words><tooltip>Magnets not on, not answering, outside their limits, or with the readback far from the setpoint</tooltip><rules><rule name="Show" prop_id="transparent" out_exp="false"><exp bool_exp="pv0&gt;0"><value>false</value></exp><pv_name>$(P):$(S):ELEM:NBAD</pv_name></rule></rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Header Name</name>
+    <x>1297</x>
+    <y>248</y>
+    <width>70</width>
+    <height>22</height>
+    <text>Name</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Header State</name>
+    <x>1369</x>
+    <y>248</y>
+    <width>74</width>
+    <height>22</height>
+    <text>State</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Header Readback</name>
+    <x>1447</x>
+    <y>248</y>
+    <width>80</width>
+    <height>22</height>
+    <text>Readback</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Header Setpoint</name>
+    <x>1531</x>
+    <y>248</y>
+    <width>110</width>
+    <height>22</height>
+    <text>Setpoint</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Magnets</name>
+    <x>1283</x>
+    <y>272</y>
+    <width>396</width>
+    <height>488</height>
+    <style>3</style>
+    <transparent>true</transparent>
+    <scripts>
+      <script file="Scripts/magnet_rows.py">
+        <pv_name>$(P):$(S):ELEM:JSON</pv_name>
+      </script>
+    </scripts>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Magnets message</name>
+    <x>1292</x>
+    <y>764</y>
+    <width>220</width>
+    <height>26</height>
+    <text></text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open scans</name>
+    <x>1518</x>
+    <y>762</y>
+    <width>150</width>
+    <height>28</height>
+    <actions><action type="open_display"><file>scan.bob</file><target>window</target><description>Scans</description></action></actions><text>Scans...</text><tooltip>The automatic scan of a magnet, and its results</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Simulation</name>
+    <x>1500</x>
+    <y>4</y>
+    <width>170</width>
+    <height>26</height>
+    <text>SIMULATION</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="255" green="255" blue="255"/></foreground_color><background_color><color red="200" green="90" blue="20"/></background_color><transparent>false</transparent><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment><visible>false</visible><tooltip>The beam image IOC simulates cameras, screens, charge and magnets: nothing real is read or moved</tooltip>
+    <rules><rule name="Shown" prop_id="visible" out_exp="false"><exp bool_exp="pv0==1"><value>true</value></exp><pv_name>$(P):SIMULATED</pv_name></rule></rules>
   </widget>
 </display>
