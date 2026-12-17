@@ -7,7 +7,7 @@
   <scroll>true</scroll>
   <start>-1 hours</start>
   <end>now</end>
-  <archive_rescale>STAGGER</archive_rescale>
+  <archive_rescale>NONE</archive_rescale>
   <foreground>
     <red>0</red>
     <green>0</green>
@@ -35,9 +35,9 @@
         <blue>0</blue>
       </color>
       <min>1.0E-10</min>
-      <max>1.0E-6</max>
+      <max>1.0E-7</max>
       <grid>true</grid>
-      <autoscale>true</autoscale>
+      <autoscale>false</autoscale>
       <log_scale>true</log_scale>
     </axis>
   </axes>
