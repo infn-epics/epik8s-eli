@@ -87,8 +87,8 @@ def main():
         first = wanted(macro(macros, "SCREEN"), found)
         if first is None:
             widget.setUserData("beam_image_unknown", macro(macros, "SCREEN"))
-        pvs[0].write(first or AUTO)         # this script runs again
-        return
+        chosen = first or AUTO
+        pvs[0].write(chosen)    # the menu shows it; go on here: the write does not always run this script again
     unknown = widget.getUserData("beam_image_unknown")
     note = ("SCREEN=" + unknown + " is not in the list: AUTO") if unknown and chosen == AUTO else ""
     if chosen == AUTO:      # the screen the IOC sees the beam on (ACTIVE:NAME, second PV of this script)
@@ -105,7 +105,7 @@ def main():
                                ("; no screen " + unknown + ")" if note else ")"))
     else:
         chosen_macros = dict(found)[chosen]
-        widget.setUserData("beam_image_unknown", None)
+        widget.setUserData("beam_image_unknown", "")    # not None: Phoebus refuses null user data
         message.setPropertyValue("text", "")
         title.setPropertyValue("text", TITLE)
     key = chosen + "|" + chosen_macros["P"] + ":" + chosen_macros["S"]
