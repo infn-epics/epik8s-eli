@@ -660,30 +660,94 @@ epicsConfiguration:
         - {name: BPM04, pv: "LEL:DIA:BPM01:BPM04", zone: M4, s: 11.176}
         - {name: BPM05, pv: "LEL:DIA:BPM02:BPM05", zone: M4, s: 12.522}
 
-    beamimage: ## real and virtual beam image, reads the cameras only: https://github.com/infn-epics/beam-image
+    beamimage: ## real and virtual beam image of the screens: https://github.com/infn-epics/beam-image
       name: "beamimage"
       devtype: beamimage
       iocprefix: "LEL:BEAM"
       autosync: false ## restart automatically on changes
       usegateway: false
+      trigger: "LEL:TIM:EVR-BPMCAM:Event-1-Cnt-I"   # one count per shot (10 Hz), as the FCT IOC uses it
+      scan_enable: true          # scans move one magnet, only on request from the panel; any fault stops them
+      element_tolerance: 0.15    # A: SOL02 coils read up to 0.10 A with setpoint 0
+      ## aperture [px]: the part of the image looked at, inside the bright ring of the screen (its radius is about 525).
+      ## Measured on the images of 16 Dec 2026, SCN02 on one of 24 June. Measure again if a camera or lens is moved.
+      ## um_per_px is missing: it is the size of a pixel on the screen, not the 3.45 um of the sensor. The marks engraved
+      ## on the screen holder are 92.2 px apart on SCN05 and 45.4 px on SCN07 (camera binned 2x2)
+      ## Order: along the beam (mad-x/eli_linac_approx.madx). SCN07 is not in that model: it is straight on after DIP01
+      ## (beam on it with DIP01 at 0 A, 17 Dec 2026); SCN06 is the spectrometer screen of the 18 deg line.
+      ## charge_pv: the FCT before the screen, from the archive: FCT01 reads 0 while SCN01 is in (16 Dec 08:35-08:40)
+      ## and beam with SCN02-04 in: it is between SCN01 and SCN02, so SCN01 has none. FCT02 reads 0 with SCN02-04 in and
+      ## beam with SCN05-06 in: between SCN04 and SCN05. Electrons: negative charge, hence charge_scale -1.
+      ## elements: the magnets between the previous screen and this one, and the focusing ones before. min/max limit
+      ## the panel and the scans: a proposal inside the power supplies' ranges, around the setpoints of 17 Dec 2026.
       devices:
-        ## aperture [px]: the part of the image looked at, inside the bright ring of the screen (its radius is about 525).
-        ## Measured on the images of 16 Dec 2026, SCN02 on one of 24 June. Measure again if a camera or lens is moved.
-        ## um_per_px is missing: it is the size of a pixel on the screen, not the 3.45 um of the sensor. The marks engraved
-        ## on the screen holder are 92.2 px apart on SCN05 and 45.4 px on SCN07 (camera binned 2x2)
-        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 597, aperture_r: 500}
-        - {name: SCN02, pv: "LEL:SCN02:CAM01", inserted_pv: "LEL:SCN02:MOT01.HLS", aperture_x: 1041, aperture_y: 518, aperture_r: 490}
-        ## SCN03, SCN04: ring never seen. Smaller circle, inside the ring at every position found on the other cameras
-        - {name: SCN03, pv: "LEL:SCN03:CAM01", inserted_pv: "LEL:SCN03:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420}
-        - {name: SCN04, pv: "LEL:SCN04:CAM01", inserted_pv: "LEL:SCN04:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420}
-        - {name: SCN05, pv: "LEL:SCN05:CAM01", inserted_pv: "LEL:SCN05:MOT01.HLS", aperture_x: 980, aperture_y: 537, aperture_r: 470}
-        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500}
-        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095}
+        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 597, aperture_r: 500,
+           elements: [
+             {name: SOL01C01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 150},
+             {name: SOL01C02, pv: "LEL:MAG:SPSU02:SOL01:COIL02", type: sol, min: 0, max: 150},
+             {name: HCOR01, pv: "LEL:MAG:CPSU01:HCOR01", type: hcor, min: -5, max: 5},
+             {name: VCOR01, pv: "LEL:MAG:CPSU01:VCOR01", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN02, pv: "LEL:SCN02:CAM01", inserted_pv: "LEL:SCN02:MOT01.HLS", aperture_x: 1041, aperture_y: 518, aperture_r: 490, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: SOL01C01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 150},
+             {name: SOL01C02, pv: "LEL:MAG:SPSU02:SOL01:COIL02", type: sol, min: 0, max: 150},
+             {name: HCOR02, pv: "LEL:MAG:CPSU01:HCOR02", type: hcor, min: -5, max: 5},
+             {name: VCOR02, pv: "LEL:MAG:CPSU01:VCOR02", type: vcor, min: -5, max: 5},
+             {name: SOL02C0103, pv: "LEL:MAG:SPSU03:SOL02:COIL0103", type: sol, min: 0, max: 150},
+             {name: SOL02C0406, pv: "LEL:MAG:SPSU04:SOL02:COIL0406", type: sol, min: 0, max: 150},
+             {name: SOL02C0709, pv: "LEL:MAG:SPSU05:SOL02:COIL0709", type: sol, min: 0, max: 150},
+             {name: SOL02C1012, pv: "LEL:MAG:SPSU06:SOL02:COIL1012", type: sol, min: 0, max: 150},
+             {name: HCOR03, pv: "LEL:MAG:CPSU01:HCOR03", type: hcor, min: -5, max: 5},
+             {name: VCOR03, pv: "LEL:MAG:CPSU01:VCOR03", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN03, pv: "LEL:SCN03:CAM01", inserted_pv: "LEL:SCN03:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: HCOR04, pv: "LEL:MAG:CPSU02:HCOR04", type: hcor, min: -5, max: 5},
+             {name: VCOR04, pv: "LEL:MAG:CPSU02:VCOR04", type: vcor, min: -5, max: 5},
+             {name: HCOR05, pv: "LEL:MAG:CPSU02:HCOR05", type: hcor, min: -5, max: 5},
+             {name: VCOR05, pv: "LEL:MAG:CPSU02:VCOR05", type: vcor, min: -5, max: 5},
+             {name: HCOR06, pv: "LEL:MAG:CPSU03:HCOR06", type: hcor, min: -5, max: 5},
+             {name: VCOR06, pv: "LEL:MAG:CPSU03:VCOR06", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN04, pv: "LEL:SCN04:CAM01", inserted_pv: "LEL:SCN04:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: HCOR05, pv: "LEL:MAG:CPSU02:HCOR05", type: hcor, min: -5, max: 5},
+             {name: VCOR05, pv: "LEL:MAG:CPSU02:VCOR05", type: vcor, min: -5, max: 5},
+             {name: HCOR06, pv: "LEL:MAG:CPSU03:HCOR06", type: hcor, min: -5, max: 5},
+             {name: VCOR06, pv: "LEL:MAG:CPSU03:VCOR06", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN05, pv: "LEL:SCN05:CAM01", inserted_pv: "LEL:SCN05:MOT01.HLS", aperture_x: 980, aperture_y: 537, aperture_r: 470, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138},
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5}
+           ]}
+        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1,
+           elements: [
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5},
+             {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138}
+           ]}
 
     beamimage-sim: ## the same IOC simulating everything: cameras, screens, charge, magnets. Never reads or writes a real PV
       ## (every PV below becomes LEL:BEAMSIM:SIM:...). In the beam image panel its screens are "SCN01 SIM"...
       ## Faults to try: LEL:BEAMSIM:SIM:<magnet>:FAULT, LEL:BEAMSIM:SIM:<screen>:FAULT. Screen motors: LEL:BEAMSIM:SIM:<screen>:IN.
-      ## The magnets and charge monitors of each screen, and their responses, are ILLUSTRATIVE: not the real ELI mapping.
+      ## Screens, magnets and charge monitors as in beamimage; the beam and the magnets' effects (sim:) are made up.
       name: "beamimage-sim"
       devtype: beamimage
       iocprefix: "LEL:BEAMSIM"
@@ -693,91 +757,68 @@ epicsConfiguration:
       autosync: false
       usegateway: false
       devices:
-        - name: SCN01
-          pv: "LEL:SCN01:CAM01"
-          inserted_pv: "LEL:SCN01:MOT01.HLS"
-          charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL"
-          aperture_x: 1008
-          aperture_y: 597
-          aperture_r: 500
-          sim: {sx: 60, sy: 50, charge: 100}
-          elements:
-            - {name: SOL01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 176, sim: {i0: 100, waist_x: 110, focus_x: 3, waist_y: 110, focus_y: 3, ramp: 10, noise: 0.01}}
-            - {name: HCOR01, pv: "LEL:MAG:CPSU01:HCOR01", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 30, ramp: 2}}
-            - {name: VCOR01, pv: "LEL:MAG:CPSU01:VCOR01", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 30, ramp: 2}}
-        - name: SCN02
-          pv: "LEL:SCN02:CAM01"
-          inserted_pv: "LEL:SCN02:MOT01.HLS"
-          charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL"
-          aperture_x: 1041
-          aperture_y: 518
-          aperture_r: 490
-          sim: {sx: 70, sy: 55, charge: 90}
-          elements:
-            - {name: SOL01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 176, sim: {i0: 100, waist_x: 110, focus_x: 3, waist_y: 110, focus_y: 3, ramp: 10, noise: 0.01}}
-            - {name: HCOR02, pv: "LEL:MAG:CPSU01:HCOR02", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 40, ramp: 2}}
-            - {name: VCOR02, pv: "LEL:MAG:CPSU01:VCOR02", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 40, ramp: 2}}
-        - name: SCN03
-          pv: "LEL:SCN03:CAM01"
-          inserted_pv: "LEL:SCN03:MOT01.HLS"
-          aperture_x: 1040
-          aperture_y: 558
-          aperture_r: 420
-          sim: {sx: 50, sy: 45}
-          elements:
-            - {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 12, focus_x: 12, waist_y: 6, focus_y: 12, ramp: 5, noise: 0.002}}
-            - {name: HCOR03, pv: "LEL:MAG:CPSU01:HCOR03", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 40, ramp: 2}}
-            - {name: VCOR03, pv: "LEL:MAG:CPSU01:VCOR03", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 40, ramp: 2}}
-        - name: SCN04
-          pv: "LEL:SCN04:CAM01"
-          inserted_pv: "LEL:SCN04:MOT01.HLS"
-          aperture_x: 1040
-          aperture_y: 558
-          aperture_r: 420
-          sim: {sx: 55, sy: 40}
-          elements:
-            - {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 14, focus_x: 10, waist_y: 8, focus_y: 10, ramp: 5, noise: 0.002}}
-            - {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 11, focus_x: 12, waist_y: 5, focus_y: 12, ramp: 5, noise: 0.002}}
-            - {name: HCOR04, pv: "LEL:MAG:CPSU02:HCOR04", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 50, ramp: 2}}
-            - {name: VCOR04, pv: "LEL:MAG:CPSU02:VCOR04", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 50, ramp: 2}}
-        - name: SCN05
-          pv: "LEL:SCN05:CAM01"
-          inserted_pv: "LEL:SCN05:MOT01.HLS"
-          aperture_x: 980
-          aperture_y: 537
-          aperture_r: 470
-          sim: {sx: 45, sy: 45}
-          elements:
-            - {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 13, focus_x: 12, waist_y: 7, focus_y: 12, ramp: 5, noise: 0.002}}
-            - {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 12, focus_x: 14, waist_y: 6, focus_y: 14, ramp: 5, noise: 0.002}}
-            - {name: HCOR05, pv: "LEL:MAG:CPSU02:HCOR05", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 50, ramp: 2}}
-            - {name: VCOR05, pv: "LEL:MAG:CPSU02:VCOR05", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 50, ramp: 2}}
-        - name: SCN06
-          pv: "LEL:SCN06:CAM01"
-          inserted_pv: "LEL:SCN06:MOT01.HLS"
-          aperture_x: 1109
-          aperture_y: 584
-          aperture_r: 500
-          sim: {sx: 50, sy: 35}
-          elements:
-            - {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: 0, max: 30, sim: {i0: 10, waist_x: 14, focus_x: 12, waist_y: 8, focus_y: 12, ramp: 5, noise: 0.002}}
-            - {name: HCOR06, pv: "LEL:MAG:CPSU03:HCOR06", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 60, ramp: 2}}
-            - {name: VCOR06, pv: "LEL:MAG:CPSU03:VCOR06", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 60, ramp: 2}}
-        - name: SCN07
-          pv: "LEL:SCN07:CAM01"
-          inserted_pv: "LEL:SCN07:MOT01.HLS"
-          aperture_x: 363
-          aperture_y: 283
-          aperture_r: 235
-          width: 968
-          height: 608
-          binning: 2
-          saturation: 4095
-          sim: {sx: 30, sy: 15, peak: 2000, noise: 20}
-          elements:
-            - {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138, sim: {i0: 100, dx: 4, ramp: 5}}
-            - {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -2, max: 2, sim: {i0: 0, dx: 20, ramp: 2}}
-            - {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -2, max: 2, sim: {i0: 0, dy: 20, ramp: 2}}
+        - {name: SCN01, pv: "LEL:SCN01:CAM01", inserted_pv: "LEL:SCN01:MOT01.HLS", aperture_x: 1008, aperture_y: 597, aperture_r: 500, sim: {sx: 60, sy: 50, charge: 150, inserted: true},
+           elements: [
+             {name: SOL01C01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 150, sim: {i0: 90, waist_x: 105, focus_x: 3, waist_y: 105, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: SOL01C02, pv: "LEL:MAG:SPSU02:SOL01:COIL02", type: sol, min: 0, max: 150, sim: {i0: 95, waist_x: 110, focus_x: 3, waist_y: 110, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: HCOR01, pv: "LEL:MAG:CPSU01:HCOR01", type: hcor, min: -5, max: 5, sim: {i0: -0.35, dx: 25, ramp: 2}},
+             {name: VCOR01, pv: "LEL:MAG:CPSU01:VCOR01", type: vcor, min: -5, max: 5, sim: {i0: 0.4, dy: 25, ramp: 2}}
+           ]}
+        - {name: SCN02, pv: "LEL:SCN02:CAM01", inserted_pv: "LEL:SCN02:MOT01.HLS", aperture_x: 1041, aperture_y: 518, aperture_r: 490, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 70, sy: 55, charge: 150},
+           elements: [
+             {name: SOL01C01, pv: "LEL:MAG:SPSU01:SOL01:COIL01", type: sol, min: 0, max: 150, sim: {i0: 90, waist_x: 105, focus_x: 3, waist_y: 105, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: SOL01C02, pv: "LEL:MAG:SPSU02:SOL01:COIL02", type: sol, min: 0, max: 150, sim: {i0: 95, waist_x: 110, focus_x: 3, waist_y: 110, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: HCOR02, pv: "LEL:MAG:CPSU01:HCOR02", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 30, ramp: 2}},
+             {name: VCOR02, pv: "LEL:MAG:CPSU01:VCOR02", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 30, ramp: 2}},
+             {name: SOL02C0103, pv: "LEL:MAG:SPSU03:SOL02:COIL0103", type: sol, min: 0, max: 150, sim: {i0: 0, waist_x: 20, focus_x: 3, waist_y: 20, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: SOL02C0406, pv: "LEL:MAG:SPSU04:SOL02:COIL0406", type: sol, min: 0, max: 150, sim: {i0: 0, waist_x: 20, focus_x: 3, waist_y: 20, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: SOL02C0709, pv: "LEL:MAG:SPSU05:SOL02:COIL0709", type: sol, min: 0, max: 150, sim: {i0: 0, waist_x: 20, focus_x: 3, waist_y: 20, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: SOL02C1012, pv: "LEL:MAG:SPSU06:SOL02:COIL1012", type: sol, min: 0, max: 150, sim: {i0: 0, waist_x: 20, focus_x: 3, waist_y: 20, focus_y: 3, ramp: 10, noise: 0.01}},
+             {name: HCOR03, pv: "LEL:MAG:CPSU01:HCOR03", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 35, ramp: 2}},
+             {name: VCOR03, pv: "LEL:MAG:CPSU01:VCOR03", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 35, ramp: 2}}
+           ]}
+        - {name: SCN03, pv: "LEL:SCN03:CAM01", inserted_pv: "LEL:SCN03:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 50, sy: 45, charge: 145},
+           elements: [
+             {name: HCOR04, pv: "LEL:MAG:CPSU02:HCOR04", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 40, ramp: 2}},
+             {name: VCOR04, pv: "LEL:MAG:CPSU02:VCOR04", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 40, ramp: 2}},
+             {name: HCOR05, pv: "LEL:MAG:CPSU02:HCOR05", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 45, ramp: 2}},
+             {name: VCOR05, pv: "LEL:MAG:CPSU02:VCOR05", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 45, ramp: 2}},
+             {name: HCOR06, pv: "LEL:MAG:CPSU03:HCOR06", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 50, ramp: 2}},
+             {name: VCOR06, pv: "LEL:MAG:CPSU03:VCOR06", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 50, ramp: 2}}
+           ]}
+        - {name: SCN04, pv: "LEL:SCN04:CAM01", inserted_pv: "LEL:SCN04:MOT01.HLS", aperture_x: 1040, aperture_y: 558, aperture_r: 420, charge_pv: "LEL:DIA:FCT01:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 55, sy: 40, charge: 140},
+           elements: [
+             {name: HCOR05, pv: "LEL:MAG:CPSU02:HCOR05", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 45, ramp: 2}},
+             {name: VCOR05, pv: "LEL:MAG:CPSU02:VCOR05", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 45, ramp: 2}},
+             {name: HCOR06, pv: "LEL:MAG:CPSU03:HCOR06", type: hcor, min: -5, max: 5, sim: {i0: 0, dx: 50, ramp: 2}},
+             {name: VCOR06, pv: "LEL:MAG:CPSU03:VCOR06", type: vcor, min: -5, max: 5, sim: {i0: 0, dy: 50, ramp: 2}}
+           ]}
+        - {name: SCN05, pv: "LEL:SCN05:CAM01", inserted_pv: "LEL:SCN05:MOT01.HLS", aperture_x: 980, aperture_y: 537, aperture_r: 470, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 45, sy: 45, charge: 110},
+           elements: [
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 9, focus_x: 12, waist_y: 1, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25, sim: {i0: 12, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5, sim: {i0: -4.1, dx: 55, ramp: 2}},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5, sim: {i0: 0.15, dy: 55, ramp: 2}}
+           ]}
+        - {name: SCN06, pv: "LEL:SCN06:CAM01", inserted_pv: "LEL:SCN06:MOT01.HLS", aperture_x: 1109, aperture_y: 584, aperture_r: 500, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 50, sy: 35, charge: 100},
+           elements: [
+             {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138, sim: {i0: 0, dx: 4, ramp: 5}},
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 9, focus_x: 12, waist_y: 1, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25, sim: {i0: 12, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5, sim: {i0: -4.1, dx: 55, ramp: 2}},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5, sim: {i0: 0.15, dy: 55, ramp: 2}}
+           ]}
+        - {name: SCN07, pv: "LEL:SCN07:CAM01", inserted_pv: "LEL:SCN07:MOT01.HLS", aperture_x: 363, aperture_y: 283, aperture_r: 235, width: 968, height: 608, binning: 2, saturation: 4095, charge_pv: "LEL:DIA:FCT02:AI0:CHARGE_FINAL", charge_scale: -1, sim: {sx: 30, sy: 15, peak: 2000, noise: 20, charge: 100},
+           elements: [
+             {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 9, focus_x: 12, waist_y: 1, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD02, pv: "LEL:MAG:QPSU02:QUAD02", type: quad, min: -25, max: 25, sim: {i0: 12, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: QUAD03, pv: "LEL:MAG:QPSU03:QUAD03", type: quad, min: -25, max: 25, sim: {i0: 6, waist_x: 10, focus_x: 12, waist_y: 2, focus_y: 10, ramp: 5, noise: 0.002}},
+             {name: HCOR07, pv: "LEL:MAG:CPSU03:HCOR07", type: hcor, min: -5, max: 5, sim: {i0: -4.1, dx: 55, ramp: 2}},
+             {name: VCOR07, pv: "LEL:MAG:CPSU03:VCOR07", type: vcor, min: -5, max: 5, sim: {i0: 0.15, dy: 55, ramp: 2}},
+             {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138, sim: {i0: 0, dx: -40, ramp: 5}}
+           ]}
 
     # camerasim:
     #   name: "camerasim"
