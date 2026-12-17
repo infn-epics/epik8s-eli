@@ -97,6 +97,17 @@ Results: for a corrector, *Centroid X / Y per unit*, how far the spot moves per 
 *Waist at*, the setpoint that makes the spot smallest, and that smallest sigma. Empty (NaN) means the scan did not
 cross the waist, or the magnet does not change that sigma.
 
+## Spectrometer
+
+On a screen with a `spectrometer` in `values.yaml` (at ELI: SCN06, after DIP01) the magnets box has a
+**Spectrometer...** button. Its window shows the beam's kinetic energy from the centroid and at the profile's peak,
+the rms energy spread (relative and in MeV), the deviation from the centre, the energy of the centre from the dipole
+readback, and the dipole current that would centre the spot. **Centre** (with confirmation) moves only the dipole,
+in steps of at most *Largest dipole step*, until the spot is within *Centred within* of the centre; *Stop* or any
+fault puts the dipole back. The dipole calibration, the centre and the dispersion are written out in `values.yaml`.
+
+With `sigma0: 0` the spread includes the betatron size of the beam: it is an upper limit.
+
 ## Simulation
 
 An orange **SIMULATION** label (in the magnets column and in the scan window) means the beam image IOC runs with
@@ -143,6 +154,7 @@ State on 16 December 2026:
 | `beam-image.bob` | the window: title, menu, and the panel embedded in it. Open this one |
 | `beam-image-panel.bob` | the panel of one screen. Macros `P` (IOC prefix), `S` (screen), `U` (unit), set by the script |
 | `magnet-row.bob` | one magnet. Macros set by `Scripts/magnet_rows.py` |
+| `spectrometer.bob` | beam energy and spread on a spectrometer screen, centring with the dipole |
 | `scan.bob` | the automatic scan window. Macro `P` |
 | `Scripts/select_screen.py` | reads `values.yaml`, fills the menu and loads the panel |
 | `Scripts/magnet_rows.py` | builds the magnet rows from `ELEM:JSON` of the screen shown |

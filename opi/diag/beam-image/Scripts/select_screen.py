@@ -35,7 +35,8 @@ def screens(path, simulated=False):
         for device in ioc.get("devices") or []:
             screen = str(device.get("name"))
             label = screen + (" SIM" if ioc.get("simulate") else "")       # in the menu only: S is the screen's name
-            found.append((label, {"P": str(prefix), "S": screen, "U": "mm" if device.get("um_per_px") else "px"}))
+            found.append((label, {"P": str(prefix), "S": screen, "U": "mm" if device.get("um_per_px") else "px",
+                                  "SPEC": "true" if device.get("spectrometer") else "false"}))
     names = [n for n, _ in found]
     # the same name in two IOCs: show the prefix too
     return [(n if names.count(n) == 1 else m["P"] + ":" + n, m) for n, m in found]

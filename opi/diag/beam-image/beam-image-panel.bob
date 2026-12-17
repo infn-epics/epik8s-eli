@@ -528,7 +528,7 @@
     <name>Magnets acting on this screen</name>
     <x>1292</x>
     <y>190</y>
-    <width>376</width>
+    <width>250</width>
     <height>26</height>
     <text>Magnets acting on this screen</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="40" green="44" blue="52"/></foreground_color><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
@@ -610,5 +610,13 @@
     <height>26</height>
     <text>SIMULATION</text><font><font family="Liberation Sans" style="BOLD" size="14"/></font><foreground_color><color red="255" green="255" blue="255"/></foreground_color><background_color><color red="200" green="90" blue="20"/></background_color><transparent>false</transparent><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment><visible>false</visible><tooltip>The beam image IOC simulates cameras, screens, charge and magnets: nothing real is read or moved</tooltip>
     <rules><rule name="Shown" prop_id="visible" out_exp="false"><exp bool_exp="pv0==1"><value>true</value></exp><pv_name>$(P):SIMULATED</pv_name></rule></rules>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open spectrometer</name>
+    <x>1540</x>
+    <y>191</y>
+    <width>128</width>
+    <height>26</height>
+    <actions><action type="open_display"><file>spectrometer.bob</file><target>window</target><description>Spectrometer</description></action></actions><text>Spectrometer...</text><visible>$(SPEC=false)</visible><tooltip>Beam energy and energy spread on this screen, and centring the spot with the dipole</tooltip>
   </widget>
 </display>
