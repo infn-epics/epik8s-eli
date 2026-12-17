@@ -104,6 +104,9 @@ An orange **SIMULATION** label (in the magnets column and in the scan window) me
 magnet rows then drive the simulated power supplies (`<prefix>:SIM:<magnet>`). Faults to try the panel with are set
 by PV, e.g. `<prefix>:SIM:QUAD01:FAULT` = `INTERLOCK`: see the IOC's README.
 
+The Screen menu lists only the real screens. To list the simulated ones too ("SCN01 SIM"...), open the panel with the
+macro `SIM=true`.
+
 ## Screens
 
 The menu is read from `deploy/values.yaml` when the panel opens: every device of every IOC with `devtype: beamimage`.

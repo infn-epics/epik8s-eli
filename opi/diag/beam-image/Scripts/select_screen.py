@@ -3,7 +3,7 @@
 Runs on the embedded display when it opens (nothing chosen yet) and at every choice. An IOC is taken when its devtype is
 "beamimage"; each of its devices is a screen, named "<screen> SIM" when the IOC simulates (simulate: true).
 Macros: CONFFILE, the YAML relative to this display; SCREEN, the one shown first (optional, otherwise the first of
-the YAML).
+the YAML); SIM=true to list the screens of simulating IOCs too (by default only the real ones).
 """
 from org.csstudio.display.builder.runtime.script import ScriptUtil, PVUtil
 from java.io import FileInputStream, InputStreamReader
@@ -13,7 +13,7 @@ import os
 PANEL = "beam-image-panel.bob"
 
 
-def screens(path):
+def screens(path, simulated=False):
     """[(name shown, {macros of the panel})], in the order of the YAML."""
     stream = InputStreamReader(FileInputStream(path), "UTF-8")
     try:
@@ -25,6 +25,8 @@ def screens(path):
     found = []
     for ioc in (iocs.values() if hasattr(iocs, "values") else iocs):
         if ioc.get("devtype") != "beamimage" or ioc.get("disable"):
+            continue
+        if ioc.get("simulate") and not simulated:     # only with SIM=true: the real screens alone otherwise
             continue
         prefix = ioc.get("iocprefix") or (defaults.get("beamimage") or {}).get("iocprefix")
         for device in ioc.get("devices") or []:
@@ -44,7 +46,7 @@ def main():
     if not os.path.exists(path):
         message.setPropertyValue("text", "Configuration not found: " + path)
         return
-    found = screens(path)
+    found = screens(path, str(macros.getValue("SIM")).lower() == "true")
     if not found:
         message.setPropertyValue("text", "No beam image IOC (devtype beamimage) in " + path)
         return
