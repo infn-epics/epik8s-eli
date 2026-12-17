@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2026-11-13 16:53:15 by georg-->
 <display version="2.0.0">
   <name>diagnostics_demo</name>
   <width>1380</width>
@@ -17,9 +16,9 @@
             <height>707</height>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaSinglePassE/opi/main.bob</file>
                 <target>replace</target>
-                <description>Open Display</description>
               </action>
             </actions>
           </widget>
@@ -27,13 +26,13 @@
             <name>MotorController</name>
             <actions>
               <action type="open_display">
+                <description>Motor Controller</description>
                 <file>common/motor-tml/TML.bob</file>
                 <macros>
                   <PREFIX>LEL:</PREFIX>
                   <CONFFILE>mot_list.ini</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Motor Controller</description>
               </action>
             </actions>
             <x>73</x>
@@ -158,6 +157,7 @@
             <name>cameraInterfaceBase</name>
             <actions>
               <action type="open_display">
+                <description>Camera APP</description>
                 <file>common/camera/Camera.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
@@ -165,7 +165,6 @@
                   <CONFFILE>cam_list.ini</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Camera APP</description>
               </action>
             </actions>
             <text>CAMERA APP</text>
@@ -180,13 +179,13 @@
             <name>cameraInterfaceBase_1</name>
             <actions>
               <action type="open_display">
+                <description>Camera Scren APP</description>
                 <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
                 <macros>
                   <DEVICE>LEL</DEVICE>
                   <CONFFILE>../../../deploy/values.yaml</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Camera Scren APP</description>
               </action>
             </actions>
             <text>CAMERA Screen</text>
@@ -222,12 +221,12 @@
             <name>Action Button_BeamImageCamera</name>
             <actions>
               <action type="open_display">
+                <description>Beam image: real and virtual</description>
                 <file>diag/beam-image/beam-image.bob</file>
                 <macros>
                   <CONFFILE>../../../deploy/values.yaml</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Beam image: real and virtual</description>
               </action>
             </actions>
             <text>Beam image</text>
@@ -236,6 +235,151 @@
             <width>190</width>
             <height>130</height>
             <tooltip>$(actions)</tooltip>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_BeamImageScreens</name>
+            <text>Beam image on a screen</text>
+            <x>342</x>
+            <y>200</y>
+            <width>400</width>
+            <height>24</height>
+            <font>
+              <font family="Liberation Sans" style="BOLD" size="14.0">
+              </font>
+            </font>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN01</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN01</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN01</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN01</text>
+            <x>342</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN01 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN02</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN02</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN02</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN02</text>
+            <x>442</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN02 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN03</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN03</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN03</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN03</text>
+            <x>542</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN03 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN04</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN04</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN04</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN04</text>
+            <x>642</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN04 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN05</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN05</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN05</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN05</text>
+            <x>742</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN05 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN06</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN06</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN06</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN06</text>
+            <x>842</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN06 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_BeamImage_SCN07</name>
+            <actions>
+              <action type="open_display">
+                <description>Beam image SCN07</description>
+                <file>diag/beam-image/beam-image.bob</file>
+                <macros>
+                  <SCREEN>SCN07</SCREEN>
+                </macros>
+                <target>window</target>
+              </action>
+            </actions>
+            <text>SCN07</text>
+            <x>942</x>
+            <y>228</y>
+            <width>90</width>
+            <height>40</height>
+            <tooltip>Beam image: real and virtual, on SCN07 (the menu can change screen; the Beam image button above opens AUTO)</tooltip>
           </widget>
         </children>
       </tab>
@@ -249,9 +393,9 @@
             <height>707</height>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaSinglePassE/opi/main.bob</file>
                 <target>replace</target>
-                <description>Open Display</description>
               </action>
             </actions>
           </widget>
@@ -275,12 +419,12 @@
             <transparent>true</transparent>
             <actions>
               <action type="open_display">
+                <description>Open Display libera sppp</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
                 <macros>
                   <DEVICE>AC1BPM01</DEVICE>
                 </macros>
                 <target>replace</target>
-                <description>Open Display libera sppp</description>
               </action>
             </actions>
           </widget>
@@ -304,12 +448,12 @@
             <transparent>true</transparent>
             <actions>
               <action type="open_display">
+                <description>Open Display libera sppp</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
                 <macros>
                   <DEVICE>AC1BPM01</DEVICE>
                 </macros>
                 <target>replace</target>
-                <description>Open Display libera sppp</description>
               </action>
             </actions>
           </widget>
@@ -333,12 +477,12 @@
             <transparent>true</transparent>
             <actions>
               <action type="open_display">
+                <description>Open Display libera sppp</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
                 <macros>
                   <DEVICE>AC1BPM01</DEVICE>
                 </macros>
                 <target>replace</target>
-                <description>Open Display libera sppp</description>
               </action>
             </actions>
           </widget>
@@ -362,12 +506,12 @@
             <transparent>true</transparent>
             <actions>
               <action type="open_display">
+                <description>Open Display libera sppp</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
                 <macros>
                   <DEVICE>AC1BPM01</DEVICE>
                 </macros>
                 <target>replace</target>
-                <description>Open Display libera sppp</description>
               </action>
             </actions>
           </widget>
@@ -391,12 +535,12 @@
             <transparent>true</transparent>
             <actions>
               <action type="open_display">
+                <description>Open Display libera sppp</description>
                 <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
                 <macros>
                   <DEVICE>AC1BPM01</DEVICE>
                 </macros>
                 <target>replace</target>
-                <description>Open Display libera sppp</description>
               </action>
             </actions>
           </widget>
@@ -409,12 +553,12 @@
             <name>Action Button_OpenOrbitSingle</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>diag/orbit/orbit.bob</file>
                 <macros>
                   <P>$(P=LEL:ORBIT)</P>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>Linac Orbit</text>
@@ -428,12 +572,12 @@
             <name>Action Button_OpenBeamImage</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>diag/beam-image/beam-image.bob</file>
                 <macros>
                   <CONFFILE>../../../deploy/values.yaml</CONFFILE>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>Beam image</text>
@@ -490,12 +634,12 @@
             <name>Action Button_4</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>common/m9210/m9210_Main.bob</file>
                 <macros>
                   <DEVICE>LEL:DIA:FCT01</DEVICE>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>ICT1</text>
@@ -509,12 +653,12 @@
             <name>Action Button_5</name>
             <actions>
               <action type="open_display">
+                <description>Open Display</description>
                 <file>common/m9210/m9210_Main.bob</file>
                 <macros>
                   <DEVICE>LEL:DIA:FCT02</DEVICE>
                 </macros>
                 <target>window</target>
-                <description>Open Display</description>
               </action>
             </actions>
             <text>ICT2</text>
@@ -687,6 +831,7 @@ else:
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
+    <active_tab>1</active_tab>
     <tab_height>25</tab_height>
   </widget>
 </display>
