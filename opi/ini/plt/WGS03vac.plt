@@ -37,7 +37,7 @@
       <min>1.0E-10</min>
       <max>1.0E-6</max>
       <grid>true</grid>
-      <autoscale>true</autoscale>
+      <autoscale>false</autoscale>
       <log_scale>true</log_scale>
     </axis>
   </axes>
