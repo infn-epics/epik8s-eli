@@ -2,13 +2,13 @@
 <!-- The screens come from CONFFILE (values.yaml): nothing to change here when one is added. -->
 <display version="2.0.0">
   <name>Beam image</name>
-  <width>1280</width>
+  <width>1690</width>
   <height>860</height>
   <background_color><color red="237" green="239" blue="242"/></background_color>
   <widget type="label" version="2.0.0">
     <name>Title</name>
     <text>Beam image: real and virtual</text>
-    <width>1280</width>
+    <width>1690</width>
     <height>44</height>
     <font><font family="Liberation Sans" style="BOLD" size="22"/></font>
     <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
@@ -20,7 +20,7 @@
   <widget type="label" version="2.0.0">
     <name>Screen label</name>
     <text>Screen</text>
-    <x>980</x>
+    <x>1390</x>
     <y>6</y>
     <width>90</width>
     <height>32</height>
@@ -32,7 +32,7 @@
   <widget type="combo" version="2.0.0">
     <name>Screen</name>
     <pv_name>loc://beam_image_screen_$(DID)&lt;VString&gt;("")</pv_name>
-    <x>1080</x>
+    <x>1490</x>
     <y>7</y>
     <width>185</width>
     <height>30</height>
@@ -44,7 +44,7 @@
     <text></text>
     <x>20</x>
     <y>60</y>
-    <width>1240</width>
+    <width>1650</width>
     <height>40</height>
     <font><font family="Liberation Sans" style="REGULAR" size="16"/></font>
     <foreground_color><color red="180" green="30" blue="30"/></foreground_color>
@@ -52,7 +52,7 @@
   <widget type="embedded" version="2.0.0">
     <name>Panel</name>
     <y>54</y>
-    <width>1280</width>
+    <width>1690</width>
     <height>806</height>
     <resize>0</resize>
     <transparent>true</transparent>

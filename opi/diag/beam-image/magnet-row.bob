@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One magnet acting on a screen. Created by Scripts/magnet_rows.py from ELEM:JSON of the beam image IOC.
+     Macros: N name, M PV prefix of the power supply, T type, STEP step of the setpoint;
+     PVLIMITS false with MIN, MAX when values.yaml sets limits for this magnet; P, S of the panel (for the scan). -->
+<display version="2.0.0">
+  <name>Magnet $(N)</name>
+  <width>390</width>
+  <height>30</height>
+  <widget type="label" version="2.0.0">
+    <name>Name</name>
+    <text>$(N)</text>
+    <width>70</width>
+    <height>28</height>
+    <font><font family="Liberation Sans" style="BOLD" size="14"/></font>
+    <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>$(N), $(T): $(M)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>State</name>
+    <pv_name>$(M):STATE_RB</pv_name>
+    <x>72</x>
+    <y>3</y>
+    <width>74</width>
+    <height>22</height>
+    <font><font family="Liberation Sans" style="BOLD" size="11"/></font>
+    <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
+    <background_color><color red="245" green="180" blue="175"/></background_color>
+    <transparent>false</transparent>
+    <show_units>false</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>State of the power supply. Switch it from its own panel.</tooltip>
+    <rules>
+      <rule name="Colour" prop_id="background_color" out_exp="false">
+        <exp bool_exp="pv0==1"><value><color red="190" green="230" blue="195"/></value></exp>
+        <exp bool_exp="pv0==0"><value><color red="222" green="225" blue="230"/></value></exp>
+        <pv_name>$(M):STATE_RB</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Readback</name>
+    <pv_name>$(M):CURRENT_RB</pv_name>
+    <x>150</x>
+    <y>1</y>
+    <width>80</width>
+    <height>26</height>
+    <font><font family="Liberation Sans" style="BOLD" size="14"/></font>
+    <foreground_color><color red="40" green="44" blue="52"/></foreground_color>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <transparent>false</transparent>
+    <format>1</format>
+    <precision>3</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <tooltip>Readback. Yellow: far from the setpoint (with the IOC's default tolerance).</tooltip>
+    <rules>
+      <rule name="Far from setpoint" prop_id="background_color" out_exp="false">
+        <exp bool_exp="abs(pv0 - pv1) &gt; 0.05 + 0.02 * abs(pv1)">
+          <value><color red="255" green="225" blue="150"/></value>
+        </exp>
+        <pv_name>$(M):CURRENT_RB</pv_name>
+        <pv_name>$(M):CURRENT_SP</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="spinner" version="2.0.0">
+    <name>Setpoint</name>
+    <pv_name>$(M):CURRENT_SP</pv_name>
+    <x>234</x>
+    <y>1</y>
+    <width>110</width>
+    <height>26</height>
+    <format>1</format>
+    <precision>3</precision>
+    <show_units>false</show_units>
+    <increment>$(STEP=0.1)</increment>
+    <limits_from_pv>$(PVLIMITS=true)</limits_from_pv>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <minimum>$(MIN=-1000000)</minimum>
+    <maximum>$(MAX=1000000)</maximum>
+    <tooltip>Setpoint of $(N), within $(LIMITS=the limits of its power supply). The arrows (or arrow keys) change it by $(STEP=0.1).</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Scan</name>
+    <x>348</x>
+    <y>1</y>
+    <width>42</width>
+    <height>26</height>
+    <text>Scan</text>
+    <font><font family="Liberation Sans" style="REGULAR" size="11"/></font>
+    <tooltip>Scan $(N) on $(S): opens the scan window with them chosen</tooltip>
+    <actions execute_as_one="true">
+      <action type="write_pv">
+        <pv_name>$(P):SCAN:SCREEN</pv_name>
+        <value>$(S)</value>
+        <description>Screen</description>
+      </action>
+      <action type="write_pv">
+        <pv_name>$(P):SCAN:ELEMENT</pv_name>
+        <value>$(N)</value>
+        <description>Magnet</description>
+      </action>
+      <action type="open_display">
+        <file>scan.bob</file>
+        <target>window</target>
+        <description>Scan $(N)</description>
+      </action>
+    </actions>
+  </widget>
+</display>
