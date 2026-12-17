@@ -2,6 +2,7 @@ from org.csstudio.display.builder.runtime.script import PVUtil, ScriptUtil
 # Jython: 'except Exception' does NOT catch Java exceptions (createPV throws
 # java.lang.Exception on timeout), so catch Throwable explicitly.
 from java.lang import Throwable
+import re
 
 # Switch the embedded CompactCamera panel to the camera picked in CamMenu.
 # The switch must never depend on a PV connecting quickly: over the VPN or
@@ -64,6 +65,9 @@ if len(vals) > 1:  # "NULL" (combo initialisation) has no "(ioc)" part
         widget.setPropertyValue("file", "")
         macros = widget.getPropertyValue("macros")
         macros.add("CAM", cam_name)
+        screen_camera = re.match(r"^SCN(0[1-7]):CAM01$", cam_name)
+        camera_label = "CAMERA" + screen_camera.group(1) if screen_camera else mydev + ":" + cam_name
+        macros.add("CAMERA_LABEL", camera_label)
         macros.add("HW", cam_model)
         widget.setPropertyValue("file", "CompactCamera.bob")
 

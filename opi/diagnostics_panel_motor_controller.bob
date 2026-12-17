@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>ELI Diagnostics - Motor Controller</name>
+  <width>1400</width>
+  <height>730</height>
+  <widget type="embedded" version="2.0.0">
+    <name>Motor Controller display</name>
+    <macros>
+      <PREFIX>LEL:</PREFIX>
+      <CONFFILE>mot_list.ini</CONFFILE>
+    </macros>
+    <file>common/motor-tml/diagnostics_tml.bob</file>
+    <x>0</x>
+    <y>0</y>
+    <width>1388</width>
+    <height>730</height>
+  </widget>
+</display>

@@ -1,0 +1,537 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>ELI Diagnostics - Overview</name>
+  <width>1400</width>
+  <height>730</height>
+  <widget type="picture" version="2.0.0">
+    <name>Overview beamline</name>
+    <file>img/eli-layout2-diagnostics-overview.png</file>
+    <width>1388</width>
+    <height>413</height>
+    <x>0</x>
+    <y>0</y>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Overview ICT1</name>
+    <actions>
+      <action type="open_display">
+        <file>common/m9210/m9210_Main.bob</file>
+        <macros>
+          <DEVICE>LEL:DIA:FCT01</DEVICE>
+        </macros>
+        <target>window</target>
+        <description>Open Display</description>
+      </action>
+    </actions>
+    <text>ICT1
+Open</text>
+    <x>95</x>
+    <y>276</y>
+    <width>82</width>
+    <height>37</height>
+    <tooltip>Open ICT1 - LEL:DIA:FCT01</tooltip>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0"/>
+    </font>
+    <foreground_color>
+      <color red="18" green="74" blue="103"/>
+    </foreground_color>
+    <background_color>
+      <color red="145" green="212" blue="233"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Overview ICT2</name>
+    <actions>
+      <action type="open_display">
+        <file>common/m9210/m9210_Main.bob</file>
+        <macros>
+          <DEVICE>LEL:DIA:FCT02</DEVICE>
+        </macros>
+        <target>window</target>
+        <description>Open Display</description>
+      </action>
+    </actions>
+    <text>ICT2
+Open</text>
+    <x>950</x>
+    <y>276</y>
+    <width>82</width>
+    <height>37</height>
+    <tooltip>Open ICT2 - LEL:DIA:FCT02</tooltip>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0"/>
+    </font>
+    <foreground_color>
+      <color red="18" green="74" blue="103"/>
+    </foreground_color>
+    <background_color>
+      <color red="145" green="212" blue="233"/>
+    </background_color>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Overview BPM01</name>
+    <macros>
+      <P>LEL:DIA:BPM01</P>
+      <BPM1>BPM01</BPM1>
+      <BPM2>BPM02</BPM2>
+      <BPM3>BPM03</BPM3>
+      <BPM4>BPM04</BPM4>
+      <BPM>BPM01</BPM>
+      <BOARD>$(BPM)</BOARD>
+    </macros>
+    <file>diag/comp/bpmspe.bob</file>
+    <x>169</x>
+    <y>336</y>
+    <width>82</width>
+    <height>37</height>
+    <resize>4</resize>
+    <transparent>true</transparent>
+    <actions>
+      <action type="open_display">
+        <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
+        <macros>
+          <DEVICE>AC1BPM01</DEVICE>
+        </macros>
+        <target>replace</target>
+        <description>Open Display libera sppp</description>
+      </action>
+    </actions>
+    <tooltip>Open BPM01 measurements - Libera SPE</tooltip>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Overview BPM02</name>
+    <macros>
+      <P>LEL:DIA:BPM01</P>
+      <BPM1>BPM01</BPM1>
+      <BPM2>BPM02</BPM2>
+      <BPM3>BPM03</BPM3>
+      <BPM4>BPM04</BPM4>
+      <BPM>BPM02</BPM>
+      <BOARD>$(BPM)</BOARD>
+    </macros>
+    <file>diag/comp/bpmspe.bob</file>
+    <x>413</x>
+    <y>336</y>
+    <width>82</width>
+    <height>37</height>
+    <resize>4</resize>
+    <transparent>true</transparent>
+    <actions>
+      <action type="open_display">
+        <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
+        <macros>
+          <DEVICE>AC1BPM01</DEVICE>
+        </macros>
+        <target>replace</target>
+        <description>Open Display libera sppp</description>
+      </action>
+    </actions>
+    <tooltip>Open BPM02 measurements - Libera SPE</tooltip>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Overview BPM03</name>
+    <macros>
+      <P>LEL:DIA:BPM01</P>
+      <BPM1>BPM01</BPM1>
+      <BPM2>BPM02</BPM2>
+      <BPM3>BPM03</BPM3>
+      <BPM4>BPM04</BPM4>
+      <BPM>BPM03</BPM>
+      <BOARD>$(BPM)</BOARD>
+    </macros>
+    <file>diag/comp/bpmspe.bob</file>
+    <x>651</x>
+    <y>336</y>
+    <width>82</width>
+    <height>37</height>
+    <resize>4</resize>
+    <transparent>true</transparent>
+    <actions>
+      <action type="open_display">
+        <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
+        <macros>
+          <DEVICE>AC1BPM01</DEVICE>
+        </macros>
+        <target>replace</target>
+        <description>Open Display libera sppp</description>
+      </action>
+    </actions>
+    <tooltip>Open BPM03 measurements - Libera SPE</tooltip>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Overview BPM04</name>
+    <macros>
+      <P>LEL:DIA:BPM01</P>
+      <BPM1>BPM01</BPM1>
+      <BPM2>BPM02</BPM2>
+      <BPM3>BPM03</BPM3>
+      <BPM4>BPM04</BPM4>
+      <BPM>BPM04</BPM>
+      <BOARD>$(BPM)</BOARD>
+    </macros>
+    <file>diag/comp/bpmspe.bob</file>
+    <x>861</x>
+    <y>336</y>
+    <width>82</width>
+    <height>37</height>
+    <resize>4</resize>
+    <transparent>true</transparent>
+    <actions>
+      <action type="open_display">
+        <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
+        <macros>
+          <DEVICE>AC1BPM01</DEVICE>
+        </macros>
+        <target>replace</target>
+        <description>Open Display libera sppp</description>
+      </action>
+    </actions>
+    <tooltip>Open BPM04 measurements - Libera SPE</tooltip>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Overview BPM05</name>
+    <macros>
+      <P>LEL:DIA:BPM02</P>
+      <BPM1>BPM05</BPM1>
+      <BPM2>BPM06</BPM2>
+      <BPM3>BPM07</BPM3>
+      <BPM4>BPM08</BPM4>
+      <BPM>BPM05</BPM>
+      <BOARD>$(BPM)</BOARD>
+    </macros>
+    <file>diag/comp/bpmspe.bob</file>
+    <x>1008</x>
+    <y>336</y>
+    <width>82</width>
+    <height>37</height>
+    <resize>4</resize>
+    <transparent>true</transparent>
+    <actions>
+      <action type="open_display">
+        <file>diag/libera-bpm-opi/GUI/LiberaBrillianceSinglePass/opi/main.bob</file>
+        <macros>
+          <DEVICE>AC1BPM01</DEVICE>
+        </macros>
+        <target>replace</target>
+        <description>Open Display libera sppp</description>
+      </action>
+    </actions>
+    <tooltip>Open BPM05 measurements - Libera SPE</tooltip>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_20</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN01:MOT01</R>
+      <SCN>SCN01</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>56</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_21</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN02:MOT01</R>
+      <SCN>SCN02</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>348</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_22</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN03:MOT01</R>
+      <SCN>SCN03</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>710</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_23</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN04:MOT01</R>
+      <SCN>SCN04</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>810</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_26</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN05:MOT01</R>
+      <SCN>SCN05</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>1071</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_28</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN07:MOT01</R>
+      <SCN>SCN07</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>1172</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="embedded" version="2.0.0">
+    <name>Embedded Display_27</name>
+    <macros>
+      <P>LEL</P>
+      <R>SCN06:MOT01</R>
+      <SCN>SCN06</SCN>
+    </macros>
+    <file>diag/comp/diagnostics_scn_control.bob</file>
+    <x>1251</x>
+    <y>414</y>
+    <width>66</width>
+    <height>168</height>
+    <resize>1</resize>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN01:CAM01 camera</name>
+    <text>SCN01:CAM01
+Open</text>
+    <x>52</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN01:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN01:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN01:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN02:CAM01 camera</name>
+    <text>SCN02:CAM01
+Open</text>
+    <x>344</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN02:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN02:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN02:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN03:CAM01 camera</name>
+    <text>SCN03:CAM01
+Open</text>
+    <x>706</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN03:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN03:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN03:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN04:CAM01 camera</name>
+    <text>SCN04:CAM01
+Open</text>
+    <x>806</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN04:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN04:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN04:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN05:CAM01 camera</name>
+    <text>SCN05:CAM01
+Open</text>
+    <x>1067</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN05:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN05:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN05:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN07:CAM01 camera</name>
+    <text>SCN07:CAM01
+Open</text>
+    <x>1168</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN07:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN07:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN07:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Open SCN06:CAM01 camera</name>
+    <text>SCN06:CAM01
+Open</text>
+    <x>1247</x>
+    <y>590</y>
+    <width>74</width>
+    <height>35</height>
+    <tooltip>Open LEL:SCN06:CAM01 in a new window</tooltip>
+    <actions>
+      <action type="open_display">
+        <file>epik8s-opi/screen-camera-opi/CameraFull.bob</file>
+        <macros>
+          <DEVICE>LEL</DEVICE>
+          <CONFFILE>../../../deploy/values.yaml</CONFFILE>
+          <INITIAL_CAMERA>SCN06:CAM01</INITIAL_CAMERA>
+        </macros>
+        <target>window</target>
+        <description>Open LEL:SCN06:CAM01</description>
+      </action>
+    </actions>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0"/>
+    </font>
+    <foreground_color>
+      <color red="31" green="82" blue="124"/>
+    </foreground_color>
+    <background_color>
+      <color red="233" green="241" blue="252"/>
+    </background_color>
+  </widget>
+</display>

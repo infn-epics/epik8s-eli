@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--Saved on 2024-05-22 20:17:42 by andreamichelotti-->
+<display version="2.0.0">
+  <name>TML</name>
+  <width>766</width>
+  <height>647</height>
+  <background_color>
+    <color red="237" green="236" blue="235">
+    </color>
+  </background_color>
+  <actions>
+  </actions>
+  <scripts>
+    <script file="EmbeddedPy" check_connections="true">
+      <text><![CDATA[from org.csstudio.display.builder.runtime.script import ScriptUtil, PVUtil
+import os
+
+model = widget.getDisplayModel()
+folder = os.path.dirname(model.getUserData(model.USER_DATA_INPUT_FILE))
+config = PVUtil.getString(pvs[0])
+combo = ScriptUtil.findWidgetByName(widget, "DeviceCombo")
+devices = []
+try:
+    with open(os.path.join(folder, config), "r") as stream:
+        for line in stream:
+            name = line.strip()
+            if name and not name.startswith(("#", ";")):
+                devices.append(name)
+except (IOError, OSError) as exc:
+    ScriptUtil.showMessageDialog(widget, "Cannot read motor list %s: %s" % (config, exc))
+
+combo.setItems(devices)
+if devices:
+    selection_pv = pvs[1]
+    initial = widget.getEffectiveMacros().getValue("INITIAL_MOTOR")
+    if initial:
+        if initial in devices:
+            selection_pv.write(initial)
+        else:
+            selection_pv.write("")
+            ScriptUtil.showMessageDialog(widget, "Motor %s is not listed in %s." % (initial, config))
+    elif selection_pv.read() is None or PVUtil.getString(selection_pv) not in devices:
+        selection_pv.write(devices[0])
+]]></text>
+      <pv_name>loc://DiagnosticsMotorList_$(DID)&lt;VString&gt;($(CONFFILE=mot_list.ini))</pv_name>
+      <pv_name trigger="false">loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+    </script>
+  </scripts>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="embedded" version="2.0.0">
+    <name>TML_AXIS</name>
+    <file/>
+    <width>766</width>
+    <height>647</height>
+    <resize>2</resize>
+    <transparent>true</transparent>
+    <actions>
+    </actions>
+    <scripts>
+      <script file="EmbeddedPy" check_connections="true">
+        <text><![CDATA[from org.csstudio.display.builder.runtime.script import PVUtil
+
+motor = PVUtil.getString(pvs[0])
+prefix = widget.getEffectiveMacros().getValue("PREFIX")
+if motor and prefix:
+    device = prefix.rstrip(":") + ":" + motor
+    macros = widget.getPropertyValue("macros")
+    if macros.getValue("DEVICE") != device:
+        widget.setPropertyValue("file", "")
+        macros.add("DEVICE", device)
+        widget.setPropertyValue("file", "TML_Main.bob")
+]]></text>
+        <pv_name>loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+      </script>
+    </scripts>
+    <border_color>
+      <color name="IO Border" red="215" green="215" blue="215">
+      </color>
+    </border_color>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>DeviceCombo</name>
+    <pv_name>loc://DiagnosticsMotorDevice_$(DID)&lt;VString&gt;("")</pv_name>
+    <x>175</x>
+    <y>45</y>
+    <width>231</width>
+    <height>38</height>
+    <font>
+      <font family="Sans" style="BOLD" size="10.891089108910892">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="IO Foreground" red="0" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color name="IO OutputPV Fg" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <actions>
+    </actions>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_85</name>
+    <text>Device Selection</text>
+    <x>10</x>
+    <y>56</y>
+    <width>176</width>
+    <height>25</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="IO Label" red="0" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+    <actions>
+    </actions>
+    <border_color>
+      <color red="0" green="128" blue="255">
+      </color>
+    </border_color>
+  </widget>
+</display>

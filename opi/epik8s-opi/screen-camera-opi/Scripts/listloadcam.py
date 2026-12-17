@@ -86,7 +86,17 @@ print("Total devices found: "+str(len(device_list)))
 #####################################
 combo = ScriptUtil.findWidgetByName(widget,"CamMenu")
 combo.setItems(device_list)
-if len(device_list): #remove the first item (pv initialization)
+initial_camera = widget.getEffectiveMacros().getValue("INITIAL_CAMERA")
+if initial_camera:
+    for item in device_list:
+        if item.split(" (", 1)[0] == initial_camera:
+            ScriptUtil.getPrimaryPV(combo).write(item)
+            break
+    else:
+        ScriptUtil.showMessageDialog(
+            widget, "Camera %s is not listed in %s." % (initial_camera, conffile)
+        )
+elif device_list:
     ScriptUtil.getPrimaryPV(combo).write(device_list[0])
 print("Cam menu updated!")
 
