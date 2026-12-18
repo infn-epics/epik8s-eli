@@ -7,6 +7,9 @@ metadata:
     deploy: {{ .Values.beamline }}
 spec:
   project: default
+  ## values.yaml is passed inline: every history entry keeps a copy (~110 KB). With the default 10
+  ## the Application passed etcd's 1.5 MB limit and syncs hung ("request is too large", 17-18 Dec 2026).
+  revisionHistoryLimit: 1
   source:
     repoURL: 'https://github.com/infn-epics/epik8s-chart.git'
     path: .
