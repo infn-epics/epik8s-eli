@@ -3321,19 +3321,42 @@ softiocDefaults:
   devgroup: global
 
 softiocs:
-  ## MPS disabled (RUF-MPS-A-001:ENABLE = Disabled) -> every LLRF still On gets rf_ctrl = Off.
-  ## Rules in config/softiocs/mps-llrf-interlock/config.yaml. A software backup of the MPS, not the protection.
+  ## Soft interlock: MPS disabled (RUF-MPS-A-001:ENABLE = Disabled) -> every LLRF still On gets rf_ctrl = Off,
+  ## again if someone switches it on while the MPS stays disabled. A software backup of the MPS, not the protection.
+  ## iocmng declarative task: ioc-chart writes this whole entry to /tmp/iocconfig.yaml and iocmng-run reads
+  ## parameters, arguments, rule_defaults and rules from it (the other keys are ignored). No config/ folder needed.
+  ## If RUF-MPS-A-001:ENABLE cannot be read the input keeps its default (1): a lost connection does not switch RF off.
+  ## PVs: LEL:SOFTINTLK:INTLK_ACT (latched until CLEAR/RESET), :INTLK_MSG, :LAST_RULE, :SYS_CONN.
   - name: mps-llrf-interlock
     iocprefix: "LEL:SOFTINTLK"
-    module: iocmng.declarative
-    className: DeclarativeTask
     description: "Soft interlock: MPS disabled -> all LLRF off"
     devgroup: mps
     autosync: false
-    gitRepoConfig:
-      url: https://github.com/infn-epics/epik8s-eli.git
-      path: config/softiocs/mps-llrf-interlock
-      branch: main
+    start: "iocmng-run --module iocmng.declarative --class-name DeclarativeTask --config /tmp/iocconfig.yaml --prefix LEL:SOFTINTLK --name mps-llrf-interlock --pva false --pvout /epics/ioc/config/pvlist.txt"
+    parameters:
+      mode: continuous
+      interval: 1.0        # seconds between scans
+      timeout: 2.0
+      pva: false
+    arguments:
+      inputs:
+        mps_enable: {type: int, value: 1, link: "RUF-MPS-A-001:ENABLE", link_mode: monitor}      # 0 Disabled, 1 Enabled
+        llrf1: {type: int, value: 0, link: "LEL-RF-LLRF01:app:rf_ctrl", link_mode: monitor}      # 0 Off, 1 On
+        llrf2: {type: int, value: 0, link: "LEL-RF-LLRF02:app:rf_ctrl", link_mode: monitor}
+        llrf3: {type: int, value: 0, link: "LEL-RF-LLRF03:app:rf_ctrl", link_mode: monitor}
+        llrf4: {type: int, value: 0, link: "LEL-RF-LLRF04:app:rf_ctrl", link_mode: monitor}
+      outputs:
+        INTLK_ACT: {type: bool, latch: true, latch_dir: rise, value: 0, znam: "OK", onam: "TRIGGERED", alarm_on: MAJOR}
+        INTLK_MSG: {type: string, value: "Initializing"}
+        LAST_RULE: {type: string, value: ""}
+        SYS_CONN: {type: string, value: "Initializing"}
+    rule_defaults:
+      INTLK_ACT: 0
+    rules:
+      - {id: MPS_LLRF1, condition: "mps_enable == 0 and llrf1 == 1", message: "MPS disabled: LLRF01 OFF", message_pv: INTLK_MSG, outputs: {INTLK_ACT: 1, LAST_RULE: "MPS_LLRF1"}, actuators: {llrf1: 0}}
+      - {id: MPS_LLRF2, condition: "mps_enable == 0 and llrf2 == 1", message: "MPS disabled: LLRF02 OFF", message_pv: INTLK_MSG, outputs: {INTLK_ACT: 1, LAST_RULE: "MPS_LLRF2"}, actuators: {llrf2: 0}}
+      - {id: MPS_LLRF3, condition: "mps_enable == 0 and llrf3 == 1", message: "MPS disabled: LLRF03 OFF", message_pv: INTLK_MSG, outputs: {INTLK_ACT: 1, LAST_RULE: "MPS_LLRF3"}, actuators: {llrf3: 0}}
+      - {id: MPS_LLRF4, condition: "mps_enable == 0 and llrf4 == 1", message: "MPS disabled: LLRF04 OFF", message_pv: INTLK_MSG, outputs: {INTLK_ACT: 1, LAST_RULE: "MPS_LLRF4"}, actuators: {llrf4: 0}}
 
 cronjobs:
     - name: "hugo-docs"
