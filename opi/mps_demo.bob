@@ -354,6 +354,71 @@
               </font>
             </font>
           </widget>
+            <widget type="rectangle" version="2.0.0">
+              <name>softintlk_box</name>
+              <x>18</x>
+              <y>455</y>
+              <width>600</width>
+              <height>40</height>
+              <line_width>1</line_width>
+              <background_color>
+                <color red="240" green="240" blue="240">
+                </color>
+              </background_color>
+            </widget>
+            <widget type="led" version="2.0.0">
+              <name>softintlk_act_summary</name>
+              <pv_name>LEL:SOFTINTLK:INTLK_ACT</pv_name>
+              <x>28</x>
+              <y>464</y>
+              <width>22</width>
+              <height>22</height>
+              <off_color>
+                <color red="0" green="255" blue="0">
+                </color>
+              </off_color>
+              <on_color>
+                <color red="255" green="0" blue="0">
+                </color>
+              </on_color>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>softintlk_label</name>
+              <text>Soft interlock</text>
+              <x>58</x>
+              <y>464</y>
+              <width>120</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </font>
+              <tooltip>MPS disabled -> all LLRF off (LEL:SOFTINTLK). Details in the Soft Interlock tab.</tooltip>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>softintlk_msg_summary</name>
+              <pv_name>LEL:SOFTINTLK:INTLK_MSG</pv_name>
+              <x>180</x>
+              <y>464</y>
+              <width>300</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>softintlk_conn_summary</name>
+              <pv_name>LEL:SOFTINTLK:SYS_CONN</pv_name>
+              <x>488</x>
+              <y>464</y>
+              <width>120</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
         </children>
       </tab>
       <tab>
@@ -1585,6 +1650,485 @@
               </color>
             </on_color>
           </widget>
+        </children>
+      </tab>
+      <tab>
+        <name>Soft Interlock</name>
+        <children>
+            <widget type="label" version="2.0.0">
+              <name>si_title</name>
+              <text>Soft interlock: MPS disabled switches every LLRF off</text>
+              <x>18</x>
+              <y>10</y>
+              <width>600</width>
+              <height>26</height>
+              <font>
+                <font family="Liberation Sans" style="BOLD" size="18.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_help</name>
+              <text>Rule: RUF-MPS-A-001:ENABLE = Disabled and an LLRF rf_ctrl = On  ->  that LLRF rf_ctrl = Off. Software backup of the MPS (IOC mps-llrf-interlock, values.yaml softiocs).</text>
+              <x>18</x>
+              <y>38</y>
+              <width>600</width>
+              <height>40</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="12.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="rectangle" version="2.0.0">
+              <name>si_status_box</name>
+              <x>18</x>
+              <y>84</y>
+              <width>600</width>
+              <height>128</height>
+              <line_width>1</line_width>
+              <background_color>
+                <color red="240" green="240" blue="240">
+                </color>
+              </background_color>
+            </widget>
+            <widget type="led" version="2.0.0">
+              <name>si_act</name>
+              <pv_name>LEL:SOFTINTLK:INTLK_ACT</pv_name>
+              <x>30</x>
+              <y>96</y>
+              <width>30</width>
+              <height>30</height>
+              <off_color>
+                <color red="0" green="255" blue="0">
+                </color>
+              </off_color>
+              <on_color>
+                <color red="255" green="0" blue="0">
+                </color>
+              </on_color>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_act_l</name>
+              <text>Interlock (latched)</text>
+              <x>70</x>
+              <y>100</y>
+              <width>160</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="action_button" version="3.0.0">
+              <name>si_clear</name>
+              <actions>
+                <action type="write_pv">
+                  <pv_name>LEL:SOFTINTLK:CLEAR</pv_name>
+                  <value>1</value>
+                  <description>CLEAR latch</description>
+                </action>
+              </actions>
+              <text>CLEAR latch</text>
+              <x>470</x>
+              <y>96</y>
+              <width>136</width>
+              <height>28</height>
+              <tooltip>Release INTLK_ACT once MPS is enabled again</tooltip>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_msg_l</name>
+              <text>Last message</text>
+              <x>30</x>
+              <y>138</y>
+              <width>110</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_msg</name>
+              <pv_name>LEL:SOFTINTLK:INTLK_MSG</pv_name>
+              <x>150</x>
+              <y>138</y>
+              <width>456</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_rule_l</name>
+              <text>Last rule</text>
+              <x>30</x>
+              <y>162</y>
+              <width>110</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_rule</name>
+              <pv_name>LEL:SOFTINTLK:LAST_RULE</pv_name>
+              <x>150</x>
+              <y>162</y>
+              <width>200</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_conn_l</name>
+              <text>Inputs</text>
+              <x>360</x>
+              <y>162</y>
+              <width>60</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_conn</name>
+              <pv_name>LEL:SOFTINTLK:SYS_CONN</pv_name>
+              <x>420</x>
+              <y>162</y>
+              <width>186</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_task_l</name>
+              <text>Task</text>
+              <x>30</x>
+              <y>186</y>
+              <width>110</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_task</name>
+              <pv_name>LEL:SOFTINTLK:STATUS</pv_name>
+              <x>150</x>
+              <y>186</y>
+              <width>120</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_taskmsg</name>
+              <pv_name>LEL:SOFTINTLK:MESSAGE</pv_name>
+              <x>280</x>
+              <y>186</y>
+              <width>326</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in_title</name>
+              <text>Inputs: live PV / as seen by the interlock</text>
+              <x>18</x>
+              <y>222</y>
+              <width>400</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in0_l</name>
+              <text>MPS enable</text>
+              <x>30</x>
+              <y>250</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in0_v</name>
+              <pv_name>RUF-MPS-A-001:ENABLE</pv_name>
+              <x>170</x>
+              <y>250</y>
+              <width>110</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in0_m</name>
+              <pv_name>LEL:SOFTINTLK:mps_enable</pv_name>
+              <x>290</x>
+              <y>250</y>
+              <width>50</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in0_pv</name>
+              <text>RUF-MPS-A-001:ENABLE</text>
+              <x>350</x>
+              <y>250</y>
+              <width>260</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in1_l</name>
+              <text>LLRF01 (Gun)</text>
+              <x>30</x>
+              <y>278</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in1_v</name>
+              <pv_name>LEL-RF-LLRF01:app:rf_ctrl</pv_name>
+              <x>170</x>
+              <y>278</y>
+              <width>110</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in1_m</name>
+              <pv_name>LEL:SOFTINTLK:llrf1</pv_name>
+              <x>290</x>
+              <y>278</y>
+              <width>50</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in1_pv</name>
+              <text>LEL-RF-LLRF01:app:rf_ctrl</text>
+              <x>350</x>
+              <y>278</y>
+              <width>260</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in2_l</name>
+              <text>LLRF02 (S1)</text>
+              <x>30</x>
+              <y>306</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in2_v</name>
+              <pv_name>LEL-RF-LLRF02:app:rf_ctrl</pv_name>
+              <x>170</x>
+              <y>306</y>
+              <width>110</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in2_m</name>
+              <pv_name>LEL:SOFTINTLK:llrf2</pv_name>
+              <x>290</x>
+              <y>306</y>
+              <width>50</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in2_pv</name>
+              <text>LEL-RF-LLRF02:app:rf_ctrl</text>
+              <x>350</x>
+              <y>306</y>
+              <width>260</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in3_l</name>
+              <text>LLRF03 (S2)</text>
+              <x>30</x>
+              <y>334</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in3_v</name>
+              <pv_name>LEL-RF-LLRF03:app:rf_ctrl</pv_name>
+              <x>170</x>
+              <y>334</y>
+              <width>110</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in3_m</name>
+              <pv_name>LEL:SOFTINTLK:llrf3</pv_name>
+              <x>290</x>
+              <y>334</y>
+              <width>50</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in3_pv</name>
+              <text>LEL-RF-LLRF03:app:rf_ctrl</text>
+              <x>350</x>
+              <y>334</y>
+              <width>260</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in4_l</name>
+              <text>LLRF04 (C1)</text>
+              <x>30</x>
+              <y>362</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in4_v</name>
+              <pv_name>LEL-RF-LLRF04:app:rf_ctrl</pv_name>
+              <x>170</x>
+              <y>362</y>
+              <width>110</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="textupdate" version="2.0.0">
+              <name>si_in4_m</name>
+              <pv_name>LEL:SOFTINTLK:llrf4</pv_name>
+              <x>290</x>
+              <y>362</y>
+              <width>50</width>
+              <height>22</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_in4_pv</name>
+              <text>LEL-RF-LLRF04:app:rf_ctrl</text>
+              <x>350</x>
+              <y>362</y>
+              <width>260</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_en_l</name>
+              <text>Interlock task</text>
+              <x>30</x>
+              <y>404</y>
+              <width>130</width>
+              <height>20</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </font>
+            </widget>
+            <widget type="bool_button" version="2.0.0">
+              <name>si_enable</name>
+              <pv_name>LEL:SOFTINTLK:ENABLE</pv_name>
+              <x>170</x>
+              <y>400</y>
+              <width>180</width>
+              <height>30</height>
+              <off_label>Disabled (no action)</off_label>
+              <on_label>Enabled</on_label>
+            </widget>
+            <widget type="label" version="2.0.0">
+              <name>si_en_help</name>
+              <text>Disable only for tests: while disabled nothing switches the LLRFs off.</text>
+              <x>360</x>
+              <y>404</y>
+              <width>250</width>
+              <height>32</height>
+              <font>
+                <font family="Liberation Sans" style="REGULAR" size="11.0">
+                </font>
+              </font>
+            </widget>
         </children>
       </tab>
     </tabs>
