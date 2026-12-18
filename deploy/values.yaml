@@ -3310,6 +3310,31 @@ epicsConfiguration:
       autosync: false
       usegateway: false
 
+## Standalone soft IOCs (iocmng-run, one ArgoCD application each), as in SPARC's values-softiocs.yaml.
+softiocDefaults:
+  charturl: https://github.com/infn-epics/ioc-chart.git
+  image: ghcr.io/infn-epics/epik8s-softioc-mng
+  ioc_version: latest
+  imagePullPolicy: Always
+  softiocType: task
+  usegateway: false
+  devgroup: global
+
+softiocs:
+  ## MPS disabled (RUF-MPS-A-001:ENABLE = Disabled) -> every LLRF still On gets rf_ctrl = Off.
+  ## Rules in config/softiocs/mps-llrf-interlock/config.yaml. A software backup of the MPS, not the protection.
+  - name: mps-llrf-interlock
+    iocprefix: "LEL:SOFTINTLK"
+    module: iocmng.declarative
+    className: DeclarativeTask
+    description: "Soft interlock: MPS disabled -> all LLRF off"
+    devgroup: mps
+    autosync: false
+    gitRepoConfig:
+      url: https://github.com/infn-epics/epik8s-eli.git
+      path: config/softiocs/mps-llrf-interlock
+      branch: main
+
 cronjobs:
     - name: "hugo-docs"
       ## schedule every hours

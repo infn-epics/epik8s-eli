@@ -1,0 +1,13 @@
+#!/bin/bash
+script_dir=$(dirname "$0")
+cd $script_dir
+echo "Starting {{iocname}}"
+iocmng-run \
+  --module {{module}} \
+  --class-name {{className}} \
+  --config config.yaml \
+  --prefix {{iocprefix}} \
+  --name {{iocname}} \
+  --pva {{pva|default("false")}} \
+  --pvout {{config_dir}}/pvlist.txt \
+  --log-level {{log_level|default("INFO")}}
