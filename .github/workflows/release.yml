@@ -22,16 +22,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install epik8s-tools
 
+      # epik8s-opigen no longer writes a README.md (since epik8s-tools 0.16): the notes are its summary of
+      # the launcher, plus the merged pull requests GitHub lists (generate_release_notes)
       - name: Generate Release Notes
         run: |
-          epik8s-opigen --yaml deploy/values.yaml --projectdir release-notes-tmp
-          cp release-notes-tmp/README.md RELEASE_NOTES.md
+          epik8s-opigen --config deploy/values.yaml --projectdir release-notes-tmp | tee opigen.log
+          {
+            echo "## ${GITHUB_REF_NAME}"
+            echo
+            echo "epik8s-tools $(pip show epik8s-tools | sed -n 's/^Version: //p'), launcher generated from \`deploy/values.yaml\`:"
+            echo
+            echo '```'
+            grep '^+ ' opigen.log || true
+            echo '```'
+            if [ -f release-notes-tmp/README.md ]; then echo; cat release-notes-tmp/README.md; fi
+          } > RELEASE_NOTES.md
+          cat RELEASE_NOTES.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md
+          generate_release_notes: true
+          files: release-notes-tmp/Launcher.bob
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   deploy:
