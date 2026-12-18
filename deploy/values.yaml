@@ -32,7 +32,7 @@ iocDefaults:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
     devtype: beamimage
     devgroup: diag
-    image: ghcr.io/infn-epics/beam-image:0.4.1
+    image: ghcr.io/infn-epics/beam-image:0.4.2
     start: pyioc-run
     resources: ## 0.1.0 peaked at 236 Mi of the default 256 Mi; the simulation (beamimage-sim) needs about 600 Mi
       limits:
@@ -742,7 +742,8 @@ epicsConfiguration:
              calibration: {method: ratio,
                current: [12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 125, 130, 135, 140, 145, 150, 155, 150, 145, 140, 135, 130, 125, 120, 108, 96, 84, 72, 60, 48, 36, 24, 12],
                int_b: [0.0200, 0.0382, 0.0568, 0.0755, 0.0943, 0.1130, 0.1316, 0.1499, 0.1678, 0.1852, 0.1921, 0.1989, 0.2057, 0.2122, 0.2185, 0.2246, 0.2304, 0.2255, 0.2203, 0.2148, 0.2091, 0.2029, 0.1962, 0.1893, 0.1714, 0.1531, 0.1346, 0.1159, 0.0971, 0.0783, 0.0594, 0.0405, 0.0215]},
-             x0: 53.86, dispersion: -1141.3, sigma0: 0, tolerance: 0.5, max_step: 1, settle: 2},  ## mm (um_per_px 48.566): 1109 px, -23500 px, ~10 px
+             x0: 53.86, dispersion: -1141.3, sigma0: 0, tolerance: 0.5, max_step: 1, settle: 2,
+             search_step: 2},  ## CENTER with no spot: DIP01 +2 A a step from its value (1 A moves the spot ~8 mm, the screen ~48 mm)  ## mm (um_per_px 48.566): 1109 px, -23500 px, ~10 px
            elements: [
              {name: DIP01, pv: "LEL:MAG:DPSU01:DIP01", type: dip, min: 0, max: 138, step: 0.1},
              {name: QUAD01, pv: "LEL:MAG:QPSU01:QUAD01", type: quad, min: -25, max: 25, step: 0.2},

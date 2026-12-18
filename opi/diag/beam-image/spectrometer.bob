@@ -2,7 +2,7 @@
 <display version="2.0.0">
   <name>Spectrometer</name>
   <width>620</width>
-  <height>596</height>
+  <height>630</height>
   <background_color><color red="238" green="239" blue="243"/></background_color>
   <widget type="label" version="2.0.0">
     <name>Title</name><x>0</x><y>0</y><width>620</width><height>44</height>
@@ -86,7 +86,7 @@
     <pv_name>$(P):$(S):SPEC:I_CENTER</pv_name><font><font family="Liberation Sans" style="BOLD" size="16"/></font><transparent>true</transparent><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><tooltip>The dipole current that would put the spot on the centre</tooltip>
   </widget>
   <widget type="rectangle" version="2.0.0">
-    <name>Centre panel</name><x>10</x><y>350</y><width>600</width><height>236</height>
+    <name>Centre panel</name><x>10</x><y>350</y><width>600</width><height>270</height>
     <line_width>1</line_width><line_color><color red="210" green="214" blue="220"/></line_color><background_color><color red="255" green="255" blue="255"/></background_color><corner_width>8</corner_width><corner_height>8</corner_height>
   </widget>
   <widget type="label" version="2.0.0">
@@ -117,6 +117,14 @@
     <name>SETTLE</name><x>280</x><y>455</y><width>150</width><height>28</height>
     <pv_name>$(P):$(S):SPEC:SETTLE</pv_name><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><horizontal_alignment>2</horizontal_alignment><tooltip>Time for the beam and camera after each move</tooltip>
   </widget>
+  <widget type="label" version="2.0.0">
+    <name>L SEARCH_STEP</name><x>22</x><y>488</y><width>250</width><height>30</height>
+    <text>Search step (no spot yet)</text><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>SEARCH_STEP</name><x>280</x><y>489</y><width>150</width><height>28</height>
+    <pv_name>$(P):$(S):SPEC:SEARCH_STEP</pv_name><font><font family="Liberation Sans" style="REGULAR" size="14"/></font><horizontal_alignment>2</horizontal_alignment><tooltip>With no light on the screen, Centre raises the dipole by this much at a time from its current value until a spot appears</tooltip>
+  </widget>
   <widget type="action_button" version="3.0.0">
     <name>Center</name><x>450</x><y>387</y><width>150</width><height>40</height>
     <actions><action type="write_pv"><pv_name>$(P):$(S):SPEC:CENTER</pv_name><value>1</value><description>Centre</description></action></actions>
@@ -130,27 +138,27 @@
     <text>Stop</text><font><font family="Liberation Sans" style="BOLD" size="16"/></font><background_color><color red="230" green="180" blue="180"/></background_color><tooltip>Stops, and puts the dipole back where it was</tooltip>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>STATE</name><x>22</x><y>494</y><width>140</width><height>30</height>
+    <name>STATE</name><x>22</x><y>528</y><width>140</width><height>30</height>
     <pv_name>$(P):$(S):SPEC:STATE</pv_name><font><font family="Liberation Sans" style="BOLD" size="16"/></font><transparent>true</transparent><horizontal_alignment>1</horizontal_alignment><vertical_alignment>1</vertical_alignment><transparent>false</transparent><background_color><color red="225" green="227" blue="232"/></background_color>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>MSG</name><x>22</x><y>530</y><width>578</width><height>48</height>
+    <name>MSG</name><x>22</x><y>564</y><width>578</width><height>48</height>
     <pv_name>$(P):$(S):SPEC:MSG</pv_name><font><font family="Liberation Sans" style="BOLD" size="13"/></font><format>6</format><transparent>true</transparent><horizontal_alignment>0</horizontal_alignment><vertical_alignment>1</vertical_alignment><wrap_words>true</wrap_words>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>L X0</name><x>170</x><y>494</y><width>60</width><height>30</height>
+    <name>L X0</name><x>170</x><y>528</y><width>60</width><height>30</height>
     <text>Centre</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>X0</name><x>230</x><y>494</y><width>110</width><height>30</height>
+    <name>X0</name><x>230</x><y>528</y><width>110</width><height>30</height>
     <pv_name>$(P):$(S):SPEC:X0</pv_name><font><font family="Liberation Sans" style="BOLD" size="13"/></font><transparent>true</transparent><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>L DISP</name><x>350</x><y>494</y><width>90</width><height>30</height>
+    <name>L DISP</name><x>350</x><y>528</y><width>90</width><height>30</height>
     <text>Dispersion</text><font><font family="Liberation Sans" style="REGULAR" size="12"/></font><foreground_color><color red="110" green="116" blue="126"/></foreground_color><vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>DISPERSION</name><x>440</x><y>494</y><width>160</width><height>30</height>
+    <name>DISPERSION</name><x>440</x><y>528</y><width>160</width><height>30</height>
     <pv_name>$(P):$(S):SPEC:DISPERSION</pv_name><font><font family="Liberation Sans" style="BOLD" size="13"/></font><transparent>true</transparent><horizontal_alignment>2</horizontal_alignment><vertical_alignment>1</vertical_alignment><tooltip>Spot shift for a relative momentum change of 1 (100 %)</tooltip>
   </widget>
 </display>
