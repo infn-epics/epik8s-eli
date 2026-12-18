@@ -7,7 +7,7 @@
     <name>Overview beamline</name>
     <file>img/eli-layout2-diagnostics-overview.png</file>
     <width>1388</width>
-    <height>413</height>
+    <height>635</height>
     <x>0</x>
     <y>0</y>
   </widget>
@@ -82,7 +82,7 @@ Open</text>
     </macros>
     <file>diag/comp/bpmspe.bob</file>
     <x>169</x>
-    <y>336</y>
+    <y>343</y>
     <width>82</width>
     <height>37</height>
     <resize>4</resize>
@@ -112,7 +112,7 @@ Open</text>
     </macros>
     <file>diag/comp/bpmspe.bob</file>
     <x>413</x>
-    <y>336</y>
+    <y>343</y>
     <width>82</width>
     <height>37</height>
     <resize>4</resize>
@@ -142,7 +142,7 @@ Open</text>
     </macros>
     <file>diag/comp/bpmspe.bob</file>
     <x>651</x>
-    <y>336</y>
+    <y>343</y>
     <width>82</width>
     <height>37</height>
     <resize>4</resize>
@@ -172,7 +172,7 @@ Open</text>
     </macros>
     <file>diag/comp/bpmspe.bob</file>
     <x>861</x>
-    <y>336</y>
+    <y>343</y>
     <width>82</width>
     <height>37</height>
     <resize>4</resize>
@@ -202,7 +202,7 @@ Open</text>
     </macros>
     <file>diag/comp/bpmspe.bob</file>
     <x>1008</x>
-    <y>336</y>
+    <y>343</y>
     <width>82</width>
     <height>37</height>
     <resize>4</resize>

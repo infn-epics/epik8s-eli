@@ -19,7 +19,7 @@
             </macros>
             <file>img/eli-layout2-diagnostics-overview.png</file>
             <width>1388</width>
-            <height>413</height>
+            <height>635</height>
           </widget>
           <widget type="action_button" version="3.0.0">
             <name>Overview ICT1</name>
@@ -98,7 +98,7 @@ Open</text>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
             <x>169</x>
-            <y>336</y>
+            <y>343</y>
             <width>82</width>
             <height>37</height>
             <resize>4</resize>
@@ -128,7 +128,7 @@ Open</text>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
             <x>413</x>
-            <y>336</y>
+            <y>343</y>
             <width>82</width>
             <height>37</height>
             <resize>4</resize>
@@ -158,7 +158,7 @@ Open</text>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
             <x>651</x>
-            <y>336</y>
+            <y>343</y>
             <width>82</width>
             <height>37</height>
             <resize>4</resize>
@@ -188,7 +188,7 @@ Open</text>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
             <x>861</x>
-            <y>336</y>
+            <y>343</y>
             <width>82</width>
             <height>37</height>
             <resize>4</resize>
@@ -218,7 +218,7 @@ Open</text>
             </macros>
             <file>diag/comp/bpmspe.bob</file>
             <x>1008</x>
-            <y>336</y>
+            <y>343</y>
             <width>82</width>
             <height>37</height>
             <resize>4</resize>
@@ -574,7 +574,7 @@ Open</text>
         </children>
       </tab>
       <tab>
-        <name>Orbit</name>
+        <name>Trajectory</name>
         <children>
           <widget type="action_button" version="3.0.0">
             <name>Action Button_OpenOrbitSingle</name>
