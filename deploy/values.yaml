@@ -39,7 +39,7 @@ iocDefaults:
         cpu: "1"
         memory: 1Gi
       requests:
-        cpu: 100m
+        cpu: 200m
         memory: 256Mi
   adcamera:
     charturl: 'https://github.com/infn-epics/ioc-chart.git'
